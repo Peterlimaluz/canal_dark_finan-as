@@ -1,0 +1,66 @@
+{
+  "canal": {
+    "nome": "Mente Estoica Diária",
+    "nicho": "estoicismo_e_disciplina",
+    "categoria_youtube": "22",
+    "idioma": "pt-BR",
+    "privacidade_padrao": "public"
+  },
+  "limites": {
+    "max_longos_dia": 1,
+    "max_shorts_dia": 2,
+    "max_uploads_por_execucao": 1
+  },
+  "captura": {
+    "fontes": ["pexels", "pixabay"],
+    "queries_longo": [
+      "ancient statue",
+      "dark clouds timelapse",
+      "mountain fog",
+      "lone person walking",
+      "ocean waves storm",
+      "library books dark"
+    ],
+    "queries_short": [
+      "statue dark",
+      "rain window night",
+      "mountain sunrise",
+      "running discipline",
+      "clock time dark"
+    ],
+    "duracao_min_clipe_seg": 5,
+    "largura_min_px": 720
+  },
+  "edicao": {
+    "fps": 30,
+    "duracao_corte_longo_seg": 5.0,
+    "qtd_clipes_longo": 18,
+    "duracao_corte_short_seg": 4.0,
+    "qtd_clipes_short": 8,
+    "filtro_cor": "eq=contrast=1.10:brightness=-0.03:saturation=0.80",
+    "aplicar_vinheta": true,
+    "fator_velocidade": 1.03,
+    "marca_dagua": "assets/logo.png",
+    "pasta_musicas": "assets/musicas",
+    "volume_musica_com_voz": 0.14,
+    "volume_musica_sem_voz": 0.45
+  },
+  "narracao": {
+    "ativar_edge_tts": true,
+    "voz_edge_tts": "pt-BR-AntonioNeural",
+    "pasta_roteiros": "content/roteiros"
+  },
+  "metadados": {
+    "titulo_padrao_longo": "A Regra Silenciosa da Disciplina que Muda Tudo",
+    "titulo_padrao_short": "Controle Sua Mente Antes Que Ela Controle Você",
+    "descricao_rodape": "Inscreva-se no canal para novas reflexões diárias sobre disciplina, foco e clareza mental.",
+    "tags_base": [
+      "estoicismo",
+      "disciplina",
+      "desenvolvimento pessoal",
+      "foco",
+      "mentalidade"
+    ],
+    "hashtags_shorts": ["#Shorts", "#estoicismo", "#disciplina"]
+  }
+}
