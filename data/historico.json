@@ -27,6 +27,24 @@
         "pixabay_212476"
       ],
       "atualizado_em": "2026-12-14T00:35:03.216580"
+    },
+    "shorts_20261214_100108": {
+      "formato": "shorts",
+      "titulo": "A Armadilha Silenciosa Que Destrói Seu Patrimônio",
+      "status": "postado",
+      "youtube_id": "7PCKZpeHUWA",
+      "url_youtube": "https://youtu.be/7PCKZpeHUWA",
+      "clipes_ids": [
+        "pixabay_299162",
+        "pixabay_303794",
+        "pixabay_223546",
+        "pixabay_201282",
+        "pixabay_287174",
+        "pixabay_200691",
+        "pixabay_354680",
+        "pixabay_381248"
+      ],
+      "atualizado_em": "2026-12-14T10:01:41.659642"
     }
   },
   "clipes_usados": {
@@ -155,6 +173,62 @@
       "query": "lone person walking",
       "pagina_origem": "https://pixabay.com/videos/id-212476/",
       "usado_em": "2026-12-14T00:35:03.215331"
+    },
+    "pixabay_299162": {
+      "fonte": "pixabay",
+      "id": "299162",
+      "query": "city night timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-299162/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_303794": {
+      "fonte": "pixabay",
+      "id": "303794",
+      "query": "city night timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-303794/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_223546": {
+      "fonte": "pixabay",
+      "id": "223546",
+      "query": "city night timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-223546/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_201282": {
+      "fonte": "pixabay",
+      "id": "201282",
+      "query": "city night timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-201282/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_287174": {
+      "fonte": "pixabay",
+      "id": "287174",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-287174/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_200691": {
+      "fonte": "pixabay",
+      "id": "200691",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-200691/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_354680": {
+      "fonte": "pixabay",
+      "id": "354680",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-354680/",
+      "usado_em": "2026-12-14T10:01:41.657817"
+    },
+    "pixabay_381248": {
+      "fonte": "pixabay",
+      "id": "381248",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-381248/",
+      "usado_em": "2026-12-14T10:01:41.657817"
     }
   },
   "roteiros_usados": [
