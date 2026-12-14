@@ -13,7 +13,8 @@ from src.database import (
     roteiro_ja_usado,
 )
 from src.capturador_midia import capturar_clipes
-from src.transformador_video import gerar_narracao_edge_tts, montar_video_unico
+from src.legendador import gerar_narracao_e_legenda
+from src.transformador_video import montar_video_unico
 from src.analisador_video import analisar_video
 from src.youtube_uploader import fazer_upload_youtube
 
@@ -39,10 +40,9 @@ def limpar_pasta_temp():
 def _selecionar_roteiro(cfg: dict, formato: str) -> tuple[str | None, str | None, str | None]:
     """
     Procura um roteiro .txt ainda não usado na pasta configurada.
-    Formato sugerido do arquivo:
+    Formato do arquivo:
       Linha 1: Título do vídeo
       Demais linhas: Texto da narração
-    Retorna (nome_arquivo, titulo, texto_narracao).
     """
     pasta = cfg.get("narracao", {}).get("pasta_roteiros", "")
     if not pasta or not os.path.isdir(pasta):
@@ -51,7 +51,6 @@ def _selecionar_roteiro(cfg: dict, formato: str) -> tuple[str | None, str | None
     prefixo = "short" if formato == "shorts" else "longo"
     arquivos = sorted(f for f in os.listdir(pasta) if f.lower().endswith(".txt"))
 
-    # Prioriza arquivos que contenham 'short' ou 'longo' no nome
     candidatos = [f for f in arquivos if prefixo in f.lower()] or arquivos
     for nome in candidatos:
         if roteiro_ja_usado(nome):
@@ -80,7 +79,6 @@ def _decidir_proximo_formato(cfg: dict, modo: str) -> str | None:
     if modo == "short":
         return "shorts" if shorts_hoje < max_shorts else None
 
-    # Modo automático: prioriza publicar o vídeo longo do dia primeiro, depois os 2 Shorts
     if longos_hoje < max_longos:
         return "longo"
     if shorts_hoje < max_shorts:
@@ -105,17 +103,26 @@ def executar_agente(modo: str = "auto", dry_run: bool = False):
             print("[ERRO] Nenhum clipe encontrado. Verifique PEXELS_API_KEY / PIXABAY_API_KEY.")
             return
 
-        # 2. Roteiro e narração original (essencial para monetização no YPP)
+        # 2. Roteiro, narração original e legenda sincronizada (.ass)
         nome_roteiro, titulo_roteiro, texto_narracao = _selecionar_roteiro(cfg, formato)
         caminho_narracao = None
+        caminho_legenda = None
+
         if texto_narracao and cfg.get("narracao", {}).get("ativar_edge_tts", True):
             os.makedirs(TEMP_DIR, exist_ok=True)
-            caminho_narracao = os.path.join(TEMP_DIR, "narracao.mp3")
+            audio_tmp = os.path.join(TEMP_DIR, "narracao.mp3")
+            ass_tmp = os.path.join(TEMP_DIR, "legenda.ass")
             voz = cfg["narracao"].get("voz_edge_tts", "pt-BR-AntonioNeural")
-            print(f" -> Gerando narração original ({voz}) a partir de {nome_roteiro}...")
-            caminho_narracao = gerar_narracao_edge_tts(texto_narracao, caminho_narracao, voz=voz)
+            print(f" -> Gerando narração ({voz}) e legenda sincronizada de {nome_roteiro}...")
+            caminho_narracao, caminho_legenda = gerar_narracao_e_legenda(
+                texto=texto_narracao,
+                caminho_audio=audio_tmp,
+                caminho_ass=ass_tmp,
+                cfg=cfg,
+                formato=formato,
+            )
 
-        # 3. Montagem e transformação única com FFmpeg
+        # 3. Montagem, transformação única e queima de legendas com FFmpeg
         producao_id = f"{formato}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         saida_final = os.path.join(TEMP_DIR, f"{producao_id}.mp4")
         print(f" -> Montando vídeo único ({formato.upper()}) com {len(clipes)} clipes...")
@@ -125,6 +132,7 @@ def executar_agente(modo: str = "auto", dry_run: bool = False):
             cfg=cfg,
             formato=formato,
             caminho_narracao=caminho_narracao,
+            caminho_legenda=caminho_legenda,
         )
 
         info_video = analisar_video(saida_final)

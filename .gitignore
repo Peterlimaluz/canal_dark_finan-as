@@ -1,0 +1,6 @@
+.env
+client_secret.json
+temp/
+__pycache__/
+*.pyc
+.DS_Store

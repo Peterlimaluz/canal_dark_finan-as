@@ -1,4 +1,3 @@
-import asyncio
 import os
 import random
 import subprocess
@@ -18,20 +17,11 @@ def _escolher_trilha_audio(pasta_musicas: str) -> str | None:
     return random.choice(arquivos) if arquivos else None
 
 
-def gerar_narracao_edge_tts(texto: str, caminho_saida: str, voz: str = "pt-BR-AntonioNeural") -> str | None:
-    """Gera narração original em MP3 usando edge-tts a partir de um roteiro."""
-    try:
-        import edge_tts  # importação local para não quebrar caso edge-tts não seja usado
-    except ImportError:
-        print("    [AVISO] edge-tts não instalado; seguindo sem narração automática.")
-        return None
-
-    async def _run():
-        communicate = edge_tts.Communicate(texto, voz)
-        await communicate.save(caminho_saida)
-
-    asyncio.run(_run())
-    return caminho_saida if os.path.exists(caminho_saida) else None
+def _escapar_caminho_ffmpeg(caminho: str) -> str:
+    """Escapa barras e dois-pontos para uso seguro no filtro ass= do FFmpeg."""
+    abs_path = os.path.abspath(caminho).replace("\\", "/")
+    abs_path = abs_path.replace(":", "\\:").replace("'", "\\'")
+    return abs_path
 
 
 def _preparar_clipe_unico(
@@ -105,10 +95,11 @@ def montar_video_unico(
     cfg: dict,
     formato: str = "shorts",
     caminho_narracao: str | None = None,
+    caminho_legenda: str | None = None,
 ) -> str:
     """
     Constrói um vídeo composto e único a partir de múltiplos clipes licenciados,
-    adicionando identidade visual do canal, narração original (se fornecida) e trilha livre.
+    adicionando identidade visual do canal, narração original, trilha livre e legenda .ass.
     """
     if not clipes:
         raise ValueError("Nenhum clipe disponível para montagem.")
@@ -146,7 +137,7 @@ def montar_video_unico(
         )
         segmentos.append(seg_path)
 
-    # 2. Concatena os segmentos sem recodificar vídeo (rápido no GitHub Actions)
+    # 2. Concatena os segmentos sem recodificar vídeo
     lista_concat = os.path.join(TEMP_BUILD_DIR, "concat_list.txt")
     with open(lista_concat, "w", encoding="utf-8") as f:
         for seg in segmentos:
@@ -166,58 +157,55 @@ def montar_video_unico(
         stderr=subprocess.DEVNULL,
     )
 
-    # 3. Mixa narração original + trilha instrumental livre de direitos
+    # 3. Mixa áudio (narração + trilha) e queima legenda .ass sincronizada (se houver)
     trilha = _escolher_trilha_audio(edicao.get("pasta_musicas", ""))
     tem_voz = bool(caminho_narracao and os.path.exists(caminho_narracao))
+    tem_legenda = bool(caminho_legenda and os.path.exists(caminho_legenda))
+
+    cmd = ["ffmpeg", "-y", "-i", video_mudo]
+    filtros_complexos = []
+
+    if tem_legenda:
+        ass_escapado = _escapar_caminho_ffmpeg(caminho_legenda)
+        filtros_complexos.append(f"[0:v]ass='{ass_escapado}'[vout]")
+        mapa_video = "[vout]"
+        codec_video = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p"]
+    else:
+        mapa_video = "0:v"
+        codec_video = ["-c:v", "copy"]
 
     if tem_voz and trilha:
         vol_mus = float(edicao.get("volume_musica_com_voz", 0.14))
-        cmd_audio = [
-            "ffmpeg", "-y",
-            "-i", video_mudo,
-            "-i", caminho_narracao,
-            "-stream_loop", "-1", "-i", trilha,
-            "-filter_complex",
+        cmd.extend(["-i", caminho_narracao, "-stream_loop", "-1", "-i", trilha])
+        filtros_complexos.append(
             f"[1:a]volume=1.0[voz];[2:a]volume={vol_mus}[mus];"
-            f"[voz][mus]amix=inputs=2:duration=first:dropout_transition=2[aout]",
-            "-map", "0:v", "-map", "[aout]",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-            "-shortest", "-movflags", "+faststart",
-            caminho_final,
-        ]
+            f"[voz][mus]amix=inputs=2:duration=first:dropout_transition=2[aout]"
+        )
+        mapa_audio = "[aout]"
     elif tem_voz:
-        cmd_audio = [
-            "ffmpeg", "-y",
-            "-i", video_mudo,
-            "-i", caminho_narracao,
-            "-map", "0:v", "-map", "1:a",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-            "-shortest", "-movflags", "+faststart",
-            caminho_final,
-        ]
+        cmd.extend(["-i", caminho_narracao])
+        mapa_audio = "1:a"
     elif trilha:
         vol_mus = float(edicao.get("volume_musica_sem_voz", 0.45))
-        cmd_audio = [
-            "ffmpeg", "-y",
-            "-i", video_mudo,
-            "-stream_loop", "-1", "-i", trilha,
-            "-filter_complex", f"[1:a]volume={vol_mus}[aout]",
-            "-map", "0:v", "-map", "[aout]",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-            "-shortest", "-movflags", "+faststart",
-            caminho_final,
-        ]
+        cmd.extend(["-stream_loop", "-1", "-i", trilha])
+        filtros_complexos.append(f"[1:a]volume={vol_mus}[aout]")
+        mapa_audio = "[aout]"
     else:
-        # Fallback: adiciona trilha silenciosa AAC para compatibilidade garantida no YouTube
-        cmd_audio = [
-            "ffmpeg", "-y",
-            "-i", video_mudo,
-            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
-            "-map", "0:v", "-map", "1:a",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
-            "-shortest", "-movflags", "+faststart",
-            caminho_final,
-        ]
+        cmd.extend(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+        mapa_audio = "1:a"
 
-    subprocess.run(cmd_audio, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if filtros_complexos:
+        cmd.extend(["-filter_complex", ";".join(filtros_complexos)])
+
+    cmd.extend([
+        "-map", mapa_video,
+        "-map", mapa_audio,
+        *codec_video,
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest",
+        "-movflags", "+faststart",
+        caminho_final,
+    ])
+
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return caminho_final

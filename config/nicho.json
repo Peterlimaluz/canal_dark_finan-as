@@ -50,6 +50,19 @@
     "voz_edge_tts": "pt-BR-AntonioNeural",
     "pasta_roteiros": "content/roteiros"
   },
+  "legendas": {
+    "ativar": true,
+    "fonte": "DejaVu Sans",
+    "tamanho_short": 62,
+    "tamanho_longo": 48,
+    "max_palavras_short": 4,
+    "max_palavras_longo": 6,
+    "caixa_alta_short": true,
+    "cor_primaria": "&H00FFFFFF",
+    "cor_contorno": "&H00000000",
+    "margem_inferior_short": 280,
+    "margem_inferior_longo": 70
+  },
   "metadados": {
     "titulo_padrao_longo": "A Regra Silenciosa da Disciplina que Muda Tudo",
     "titulo_padrao_short": "Controle Sua Mente Antes Que Ela Controle Você",
