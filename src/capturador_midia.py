@@ -5,6 +5,19 @@ from src.database import clipe_ja_usado
 
 TEMP_CLIPS_DIR = os.path.join("temp", "clipes")
 
+# Bloqueia clipes com texto pronto, datas antigas, cartões comemorativos ou intros prontas
+TAGS_BLOQUEADAS = {
+    "new year", "happy new year", "christmas", "natal", "greeting", "birthday",
+    "subscribe", "intro", "outro", "countdown", "logo", "text", "template",
+    "holiday", "sale", "promo", "banner", "lower third", "title", "typography",
+    "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025",
+}
+
+
+def _tem_tag_bloqueada(tags_str: str) -> bool:
+    texto = (tags_str or "").lower()
+    return any(termo in texto for termo in TAGS_BLOQUEADAS)
+
 
 def _buscar_pexels(query: str, orientacao: str, duracao_min: int, largura_min: int) -> list[dict]:
     api_key = os.getenv("PEXELS_API_KEY", "").strip()
@@ -43,7 +56,6 @@ def _buscar_pexels(query: str, orientacao: str, duracao_min: int, largura_min: i
         if not arquivos:
             continue
 
-        # Escolhe a melhor resolução até Full HD (evita 4K pesado no GitHub Actions)
         arquivos.sort(key=lambda x: x.get("width", 0), reverse=True)
         escolhido = arquivos[0]
 
@@ -59,7 +71,13 @@ def _buscar_pexels(query: str, orientacao: str, duracao_min: int, largura_min: i
     return resultados
 
 
-def _buscar_pixabay(query: str, orientacao: str, duracao_min: int, largura_min: int) -> list[dict]:
+def _buscar_pixabay(
+    query: str,
+    orientacao: str,
+    duracao_min: int,
+    largura_min: int,
+    aceitar_horizontal_em_short: bool = False,
+) -> list[dict]:
     api_key = os.getenv("PIXABAY_API_KEY", "").strip()
     if not api_key:
         return []
@@ -70,7 +88,8 @@ def _buscar_pixabay(query: str, orientacao: str, duracao_min: int, largura_min: 
         params={
             "key": api_key,
             "q": query,
-            "per_page": 15,
+            "video_type": "film",  # Somente filmagens reais; bloqueia animações/textos prontos
+            "per_page": 20,
             "page": pagina,
             "safesearch": "true",
         },
@@ -87,6 +106,9 @@ def _buscar_pixabay(query: str, orientacao: str, duracao_min: int, largura_min: 
         if not vid_id or duracao < duracao_min or clipe_ja_usado("pixabay", vid_id):
             continue
 
+        if _tem_tag_bloqueada(hit.get("tags", "")):
+            continue
+
         videos_dict = hit.get("videos", {})
         escolhido = videos_dict.get("medium") or videos_dict.get("large") or videos_dict.get("small")
         if not escolhido or not escolhido.get("url"):
@@ -96,8 +118,11 @@ def _buscar_pixabay(query: str, orientacao: str, duracao_min: int, largura_min: 
         h = escolhido.get("height", 0)
         if w < largura_min:
             continue
+
         if orientacao == "portrait" and w > h:
-            continue
+            # No fallback para Shorts, aceita vídeo horizontal HD (o FFmpeg recorta 1080x1920)
+            if not aceitar_horizontal_em_short or w < 1280:
+                continue
         if orientacao == "landscape" and h > w:
             continue
 
@@ -129,8 +154,8 @@ def _baixar_arquivo(url: str, destino: str) -> bool:
 
 def capturar_clipes(cfg: dict, formato: str = "shorts", qtd_desejada: int | None = None) -> list[dict]:
     """
-    Busca e baixa clipes livres de direitos comerciais (Pexels / Pixabay)
-    respeitando orientação, resolução mínima e histórico de clipes já usados.
+    Busca e baixa clipes filmados livres de direitos comerciais (Pexels / Pixabay),
+    bloqueando textos prontos/datas antigas e garantindo clipes suficientes para a narração.
     """
     os.makedirs(TEMP_CLIPS_DIR, exist_ok=True)
     captura_cfg = cfg["captura"]
@@ -150,33 +175,48 @@ def capturar_clipes(cfg: dict, formato: str = "shorts", qtd_desejada: int | None
 
     baixados: list[dict] = []
     ids_sessao: set[str] = set()
-    tentativas = 0
-    max_tentativas = max(len(queries) * 2, 6)
 
-    while len(baixados) < qtd_alvo and tentativas < max_tentativas:
-        query = queries[tentativas % len(queries)]
-        tentativas += 1
+    # Passada 1: orientação exata; Passada 2 (se faltar clipe em Short): aceita horizontal HD
+    passadas = [False, True] if eh_short else [False]
 
-        candidatos = []
-        for fonte in fontes:
-            if fonte == "pexels":
-                candidatos.extend(_buscar_pexels(query, orientacao, duracao_min, largura_min))
-            elif fonte == "pixabay":
-                candidatos.extend(_buscar_pixabay(query, orientacao, duracao_min, largura_min))
+    for aceitar_horizontal in passadas:
+        if len(baixados) >= qtd_alvo:
+            break
 
-        random.shuffle(candidatos)
-        for cand in candidatos:
-            if len(baixados) >= qtd_alvo:
-                break
-            chave = f"{cand['fonte']}_{cand['id']}"
-            if chave in ids_sessao:
-                continue
+        tentativas = 0
+        max_tentativas = max(len(queries) * 2, 6)
+        while len(baixados) < qtd_alvo and tentativas < max_tentativas:
+            query = queries[tentativas % len(queries)]
+            tentativas += 1
 
-            destino = os.path.join(TEMP_CLIPS_DIR, f"{chave}.mp4")
-            print(f" -> Baixando clipe licenciado {chave} ({cand['query']})...")
-            if _baixar_arquivo(cand["url_download"], destino):
-                cand["caminho_local"] = destino
-                baixados.append(cand)
-                ids_sessao.add(chave)
+            candidatos = []
+            for fonte in fontes:
+                if fonte == "pexels":
+                    candidatos.extend(_buscar_pexels(query, orientacao, duracao_min, largura_min))
+                elif fonte == "pixabay":
+                    candidatos.extend(
+                        _buscar_pixabay(
+                            query,
+                            orientacao,
+                            duracao_min,
+                            largura_min,
+                            aceitar_horizontal_em_short=aceitar_horizontal,
+                        )
+                    )
+
+            random.shuffle(candidatos)
+            for cand in candidatos:
+                if len(baixados) >= qtd_alvo:
+                    break
+                chave = f"{cand['fonte']}_{cand['id']}"
+                if chave in ids_sessao:
+                    continue
+
+                destino = os.path.join(TEMP_CLIPS_DIR, f"{chave}.mp4")
+                print(f" -> Baixando clipe licenciado {chave} ({cand['query']})...")
+                if _baixar_arquivo(cand["url_download"], destino):
+                    cand["caminho_local"] = destino
+                    baixados.append(cand)
+                    ids_sessao.add(chave)
 
     return baixados
