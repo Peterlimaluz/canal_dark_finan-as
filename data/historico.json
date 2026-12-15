@@ -63,6 +63,34 @@
         "pixabay_59269"
       ],
       "atualizado_em": "2026-12-14T10:16:41.848406"
+    },
+    "longo_20261215_073842": {
+      "formato": "longo",
+      "titulo": "O Que os Bancos Não Querem Que Você Saiba Sobre Seu Dinheiro",
+      "status": "postado",
+      "youtube_id": "WDt18zZETIY",
+      "url_youtube": "https://youtu.be/WDt18zZETIY",
+      "clipes_ids": [
+        "pixabay_85778",
+        "pixabay_174473",
+        "pixabay_98151",
+        "pixabay_251066",
+        "pixabay_264535",
+        "pixabay_390432",
+        "pixabay_260580",
+        "pixabay_264525",
+        "pixabay_213422",
+        "pixabay_260582",
+        "pixabay_20171",
+        "pixabay_20169",
+        "pixabay_216957",
+        "pixabay_172612",
+        "pixabay_220942",
+        "pixabay_160699",
+        "pixabay_85781",
+        "pixabay_86394"
+      ],
+      "atualizado_em": "2026-12-15T07:40:24.067923"
     }
   },
   "clipes_usados": {
@@ -303,6 +331,132 @@
       "query": "stock chart trading",
       "pagina_origem": "https://pixabay.com/videos/id-59269/",
       "usado_em": "2026-12-14T10:16:41.846681"
+    },
+    "pixabay_85778": {
+      "fonte": "pixabay",
+      "id": "85778",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-85778/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_174473": {
+      "fonte": "pixabay",
+      "id": "174473",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-174473/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_98151": {
+      "fonte": "pixabay",
+      "id": "98151",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-98151/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_251066": {
+      "fonte": "pixabay",
+      "id": "251066",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-251066/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_264535": {
+      "fonte": "pixabay",
+      "id": "264535",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-264535/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_390432": {
+      "fonte": "pixabay",
+      "id": "390432",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-390432/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_260580": {
+      "fonte": "pixabay",
+      "id": "260580",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-260580/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_264525": {
+      "fonte": "pixabay",
+      "id": "264525",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-264525/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_213422": {
+      "fonte": "pixabay",
+      "id": "213422",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-213422/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_260582": {
+      "fonte": "pixabay",
+      "id": "260582",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-260582/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_20171": {
+      "fonte": "pixabay",
+      "id": "20171",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-20171/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_20169": {
+      "fonte": "pixabay",
+      "id": "20169",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-20169/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_216957": {
+      "fonte": "pixabay",
+      "id": "216957",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-216957/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_172612": {
+      "fonte": "pixabay",
+      "id": "172612",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-172612/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_220942": {
+      "fonte": "pixabay",
+      "id": "220942",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-220942/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_160699": {
+      "fonte": "pixabay",
+      "id": "160699",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-160699/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_85781": {
+      "fonte": "pixabay",
+      "id": "85781",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-85781/",
+      "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_86394": {
+      "fonte": "pixabay",
+      "id": "86394",
+      "query": "city skyline night aerial",
+      "pagina_origem": "https://pixabay.com/videos/id-86394/",
+      "usado_em": "2026-12-15T07:40:24.067137"
     }
   },
   "roteiros_usados": [
