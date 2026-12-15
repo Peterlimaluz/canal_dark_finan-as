@@ -91,6 +91,24 @@
         "pixabay_86394"
       ],
       "atualizado_em": "2026-12-15T07:40:24.067923"
+    },
+    "shorts_20261215_100104": {
+      "formato": "shorts",
+      "titulo": "A Armadilha Silenciosa Que Destrói Seu Patrimônio",
+      "status": "postado",
+      "youtube_id": "z4GLgiBinTA",
+      "url_youtube": "https://youtu.be/z4GLgiBinTA",
+      "clipes_ids": [
+        "pixabay_285663",
+        "pixabay_250395",
+        "pixabay_214809",
+        "pixabay_36529",
+        "pixabay_68559",
+        "pixabay_93550",
+        "pixabay_34855",
+        "pixabay_50803"
+      ],
+      "atualizado_em": "2026-12-15T10:01:43.517231"
     }
   },
   "clipes_usados": {
@@ -457,6 +475,62 @@
       "query": "city skyline night aerial",
       "pagina_origem": "https://pixabay.com/videos/id-86394/",
       "usado_em": "2026-12-15T07:40:24.067137"
+    },
+    "pixabay_285663": {
+      "fonte": "pixabay",
+      "id": "285663",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-285663/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_250395": {
+      "fonte": "pixabay",
+      "id": "250395",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-250395/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_214809": {
+      "fonte": "pixabay",
+      "id": "214809",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-214809/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_36529": {
+      "fonte": "pixabay",
+      "id": "36529",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-36529/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_68559": {
+      "fonte": "pixabay",
+      "id": "68559",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-68559/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_93550": {
+      "fonte": "pixabay",
+      "id": "93550",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-93550/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_34855": {
+      "fonte": "pixabay",
+      "id": "34855",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-34855/",
+      "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_50803": {
+      "fonte": "pixabay",
+      "id": "50803",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-50803/",
+      "usado_em": "2026-12-15T10:01:43.516401"
     }
   },
   "roteiros_usados": [
