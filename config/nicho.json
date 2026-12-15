@@ -8,7 +8,7 @@
   },
   "limites": {
     "max_longos_dia": 1,
-    "max_shorts_dia": 3,
+    "max_shorts_dia": 2,
     "max_uploads_por_execucao": 1
   },
   "captura": {
