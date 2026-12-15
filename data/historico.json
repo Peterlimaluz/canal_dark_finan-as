@@ -127,6 +127,25 @@
         "pixabay_208160"
       ],
       "atualizado_em": "2026-12-15T10:16:46.544395"
+    },
+    "shorts_20261215_172953": {
+      "formato": "shorts",
+      "titulo": "O Erro de 99 Por Cento Que Engorda os Bancos",
+      "status": "postado",
+      "youtube_id": "Tt8Oa0Q1Oxo",
+      "url_youtube": "https://youtu.be/Tt8Oa0Q1Oxo",
+      "clipes_ids": [
+        "pixabay_215096",
+        "pixabay_345137",
+        "pixabay_363199",
+        "pixabay_205553",
+        "pixabay_26366",
+        "pixabay_204803",
+        "pixabay_169471",
+        "pixabay_2104",
+        "pixabay_13100"
+      ],
+      "atualizado_em": "2026-12-15T17:31:13.997924"
     }
   },
   "clipes_usados": {
@@ -605,6 +624,69 @@
       "query": "stock chart trading",
       "pagina_origem": "https://pixabay.com/videos/id-208160/",
       "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_215096": {
+      "fonte": "pixabay",
+      "id": "215096",
+      "query": "counting money",
+      "pagina_origem": "https://pixabay.com/videos/id-215096/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_345137": {
+      "fonte": "pixabay",
+      "id": "345137",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-345137/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_363199": {
+      "fonte": "pixabay",
+      "id": "363199",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-363199/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_205553": {
+      "fonte": "pixabay",
+      "id": "205553",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-205553/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_26366": {
+      "fonte": "pixabay",
+      "id": "26366",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-26366/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_204803": {
+      "fonte": "pixabay",
+      "id": "204803",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-204803/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_169471": {
+      "fonte": "pixabay",
+      "id": "169471",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-169471/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_2104": {
+      "fonte": "pixabay",
+      "id": "2104",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-2104/",
+      "usado_em": "2026-12-15T17:31:13.996668"
+    },
+    "pixabay_13100": {
+      "fonte": "pixabay",
+      "id": "13100",
+      "query": "gold coins macro",
+      "pagina_origem": "https://pixabay.com/videos/id-13100/",
+      "usado_em": "2026-12-15T17:31:13.996668"
     }
   },
   "roteiros_usados": [
