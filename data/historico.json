@@ -109,6 +109,24 @@
         "pixabay_50803"
       ],
       "atualizado_em": "2026-12-15T10:01:43.517231"
+    },
+    "shorts_20261215_101600": {
+      "formato": "shorts",
+      "titulo": "A Armadilha Silenciosa Que Destrói Seu Patrimônio",
+      "status": "postado",
+      "youtube_id": "roHHzIsUUnE",
+      "url_youtube": "https://youtu.be/roHHzIsUUnE",
+      "clipes_ids": [
+        "pixabay_145582",
+        "pixabay_92271",
+        "pixabay_211667",
+        "pixabay_216619",
+        "pixabay_206633",
+        "pixabay_39888",
+        "pixabay_23759",
+        "pixabay_208160"
+      ],
+      "atualizado_em": "2026-12-15T10:16:46.544395"
     }
   },
   "clipes_usados": {
@@ -531,6 +549,62 @@
       "query": "gold coins macro",
       "pagina_origem": "https://pixabay.com/videos/id-50803/",
       "usado_em": "2026-12-15T10:01:43.516401"
+    },
+    "pixabay_145582": {
+      "fonte": "pixabay",
+      "id": "145582",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-145582/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_92271": {
+      "fonte": "pixabay",
+      "id": "92271",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-92271/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_211667": {
+      "fonte": "pixabay",
+      "id": "211667",
+      "query": "city night timelapse",
+      "pagina_origem": "https://pixabay.com/videos/id-211667/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_216619": {
+      "fonte": "pixabay",
+      "id": "216619",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-216619/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_206633": {
+      "fonte": "pixabay",
+      "id": "206633",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-206633/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_39888": {
+      "fonte": "pixabay",
+      "id": "39888",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-39888/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_23759": {
+      "fonte": "pixabay",
+      "id": "23759",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-23759/",
+      "usado_em": "2026-12-15T10:16:46.543524"
+    },
+    "pixabay_208160": {
+      "fonte": "pixabay",
+      "id": "208160",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-208160/",
+      "usado_em": "2026-12-15T10:16:46.543524"
     }
   },
   "roteiros_usados": [
