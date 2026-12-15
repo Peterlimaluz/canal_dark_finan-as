@@ -1,9 +1,22 @@
 import json
 import os
 import re
+import time
 import requests
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODELOS_FALLBACK = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3.0-flash-lite",
+    "gemini-2.5-flash-lite",
+]
+
+
+def _obter_modelos() -> list[str]:
+    modelo_env = os.getenv("GEMINI_MODEL", "").strip()
+    if modelo_env:
+        return [modelo_env] + [m for m in MODELOS_FALLBACK if m != modelo_env]
+    return list(MODELOS_FALLBACK)
 
 
 def _extrair_json(texto: str) -> dict:
@@ -21,7 +34,7 @@ def gerar_roteiro_automatico(
 ) -> tuple[str | None, str | None]:
     """
     Gera um título único e um roteiro de narração original para o nicho configurado
-    usando a API gratuita do Gemini (GEMINI_API_KEY), evitando repetir temas recentes.
+    usando a API do Gemini (GEMINI_API_KEY) com retry em 503/429 e fallback de modelos.
     """
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -63,7 +76,6 @@ def gerar_roteiro_automatico(
         f'{{"titulo": "...", "narracao": "..."}}'
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -72,24 +84,44 @@ def gerar_roteiro_automatico(
         },
     }
 
-    try:
-        resp = requests.post(url, params={"key": api_key}, json=payload, timeout=45)
-        if resp.status_code != 200:
-            print(f"    [ERRO Gemini API] HTTP {resp.status_code}: {resp.text[:200]}")
-            return None, None
+    for modelo in _obter_modelos():
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+        for tentativa in range(1, 4):
+            try:
+                resp = requests.post(url, params={"key": api_key}, json=payload, timeout=45)
 
-        data = resp.json()
-        texto_resp = data["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = _extrair_json(texto_resp)
-        titulo = str(parsed.get("titulo", "")).strip()
-        narracao = str(parsed.get("narracao", "")).strip()
+                if resp.status_code == 404:
+                    print(f"    [AVISO Gemini API] Modelo '{modelo}' indisponível (404), tentando próximo...")
+                    break
 
-        if len(titulo) < 8 or len(narracao) < 50:
-            print("    [AVISO Gemini API] Retorno muito curto ou inválido.")
-            return None, None
+                if resp.status_code in (429, 500, 503):
+                    espera = 5 * tentativa
+                    print(
+                        f"    [AVISO Gemini API] ({modelo}) HTTP {resp.status_code} "
+                        f"(tentativa {tentativa}/3). Aguardando {espera}s..."
+                    )
+                    time.sleep(espera)
+                    continue
 
-        return titulo, narracao
+                if resp.status_code != 200:
+                    print(f"    [ERRO Gemini API] ({modelo}) HTTP {resp.status_code}: {resp.text[:250]}")
+                    return None, None
 
-    except Exception as e:
-        print(f"    [ERRO Gemini API] Falha ao gerar roteiro: {e}")
-        return None, None
+                data = resp.json()
+                texto_resp = data["candidates"][0]["content"]["parts"][0]["text"]
+                parsed = _extrair_json(texto_resp)
+                titulo = str(parsed.get("titulo", "")).strip()
+                narracao = str(parsed.get("narracao", "")).strip()
+
+                if len(titulo) < 8 or len(narracao) < 50:
+                    print(f"    [AVISO Gemini API] ({modelo}) Retorno muito curto ou inválido.")
+                    break
+
+                print(f"    [OK Gemini API] Roteiro gerado com {modelo}.")
+                return titulo, narracao
+
+            except Exception as e:
+                print(f"    [ERRO Gemini API] ({modelo}) Tentativa {tentativa}/3 falhou: {e}")
+                time.sleep(5)
+
+    return None, None
