@@ -190,6 +190,26 @@
         "pixabay_172888"
       ],
       "atualizado_em": "2026-12-16T10:09:19.284615"
+    },
+    "shorts_20261216_101603": {
+      "formato": "shorts",
+      "titulo": "O Hábito Invisível Que Esvazia Sua Conta Todo Mês",
+      "status": "postado",
+      "youtube_id": "wbTJMmicgC4",
+      "url_youtube": "https://youtu.be/wbTJMmicgC4",
+      "clipes_ids": [
+        "pixabay_24796",
+        "pixabay_231177",
+        "pixabay_23008",
+        "pixabay_110124",
+        "pixabay_272515",
+        "pixabay_129250",
+        "pixabay_308076",
+        "pixabay_24255",
+        "pixabay_379376",
+        "pixabay_138317"
+      ],
+      "atualizado_em": "2026-12-16T10:17:19.980776"
     }
   },
   "clipes_usados": {
@@ -969,6 +989,76 @@
       "query": "counting money cash dark",
       "pagina_origem": "https://pixabay.com/videos/id-172888/",
       "usado_em": "2026-12-16T10:09:19.283221"
+    },
+    "pixabay_24796": {
+      "fonte": "pixabay",
+      "id": "24796",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-24796/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_231177": {
+      "fonte": "pixabay",
+      "id": "231177",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-231177/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_23008": {
+      "fonte": "pixabay",
+      "id": "23008",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-23008/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_110124": {
+      "fonte": "pixabay",
+      "id": "110124",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-110124/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_272515": {
+      "fonte": "pixabay",
+      "id": "272515",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-272515/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_129250": {
+      "fonte": "pixabay",
+      "id": "129250",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-129250/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_308076": {
+      "fonte": "pixabay",
+      "id": "308076",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-308076/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_24255": {
+      "fonte": "pixabay",
+      "id": "24255",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-24255/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_379376": {
+      "fonte": "pixabay",
+      "id": "379376",
+      "query": "counting money",
+      "pagina_origem": "https://pixabay.com/videos/id-379376/",
+      "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_138317": {
+      "fonte": "pixabay",
+      "id": "138317",
+      "query": "counting money",
+      "pagina_origem": "https://pixabay.com/videos/id-138317/",
+      "usado_em": "2026-12-16T10:17:19.979390"
     }
   },
   "roteiros_usados": [
