@@ -210,6 +210,27 @@
         "pixabay_138317"
       ],
       "atualizado_em": "2026-12-16T10:17:19.980776"
+    },
+    "shorts_20261216_103109": {
+      "formato": "shorts",
+      "titulo": "O Custo Oculto da Sua Conta Corrente",
+      "status": "postado",
+      "youtube_id": "roLVHsDZiig",
+      "url_youtube": "https://youtu.be/roLVHsDZiig",
+      "clipes_ids": [
+        "pixabay_227113",
+        "pixabay_198887",
+        "pixabay_199623",
+        "pixabay_273927",
+        "pixabay_198890",
+        "pixabay_212698",
+        "pixabay_215751",
+        "pixabay_2303",
+        "pixabay_2106",
+        "pixabay_137250",
+        "pixabay_2338"
+      ],
+      "atualizado_em": "2026-12-16T10:32:11.983531"
     }
   },
   "clipes_usados": {
@@ -1059,6 +1080,83 @@
       "query": "counting money",
       "pagina_origem": "https://pixabay.com/videos/id-138317/",
       "usado_em": "2026-12-16T10:17:19.979390"
+    },
+    "pixabay_227113": {
+      "fonte": "pixabay",
+      "id": "227113",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-227113/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_198887": {
+      "fonte": "pixabay",
+      "id": "198887",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-198887/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_199623": {
+      "fonte": "pixabay",
+      "id": "199623",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-199623/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_273927": {
+      "fonte": "pixabay",
+      "id": "273927",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-273927/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_198890": {
+      "fonte": "pixabay",
+      "id": "198890",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-198890/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_212698": {
+      "fonte": "pixabay",
+      "id": "212698",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-212698/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_215751": {
+      "fonte": "pixabay",
+      "id": "215751",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-215751/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_2303": {
+      "fonte": "pixabay",
+      "id": "2303",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-2303/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_2106": {
+      "fonte": "pixabay",
+      "id": "2106",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-2106/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_137250": {
+      "fonte": "pixabay",
+      "id": "137250",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-137250/",
+      "usado_em": "2026-12-16T10:32:11.982245"
+    },
+    "pixabay_2338": {
+      "fonte": "pixabay",
+      "id": "2338",
+      "query": "businessman suit dark",
+      "pagina_origem": "https://pixabay.com/videos/id-2338/",
+      "usado_em": "2026-12-16T10:32:11.982245"
     }
   },
   "roteiros_usados": [
