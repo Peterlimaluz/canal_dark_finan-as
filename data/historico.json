@@ -269,6 +269,26 @@
         "pixabay_26537"
       ],
       "atualizado_em": "2026-12-17T10:06:17.429139"
+    },
+    "shorts_20261217_101605": {
+      "formato": "shorts",
+      "titulo": "O Segredo dos Bilionários Para Pagar Zero de Imposto",
+      "status": "postado",
+      "youtube_id": "Rq2JPXbmIqc",
+      "url_youtube": "https://youtu.be/Rq2JPXbmIqc",
+      "clipes_ids": [
+        "pixabay_4895",
+        "pixabay_4893",
+        "pixabay_264518",
+        "pixabay_114822",
+        "pixabay_179458",
+        "pixabay_90716",
+        "pixabay_137909",
+        "pixabay_303",
+        "pixabay_4891",
+        "pixabay_12633"
+      ],
+      "atualizado_em": "2026-12-17T10:16:59.458722"
     }
   },
   "clipes_usados": {
@@ -1391,6 +1411,76 @@
       "query": "stock market dark screen",
       "pagina_origem": "https://pixabay.com/videos/id-26537/",
       "usado_em": "2026-12-17T10:06:17.427301"
+    },
+    "pixabay_4895": {
+      "fonte": "pixabay",
+      "id": "4895",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-4895/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_4893": {
+      "fonte": "pixabay",
+      "id": "4893",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-4893/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_264518": {
+      "fonte": "pixabay",
+      "id": "264518",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-264518/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_114822": {
+      "fonte": "pixabay",
+      "id": "114822",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-114822/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_179458": {
+      "fonte": "pixabay",
+      "id": "179458",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-179458/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_90716": {
+      "fonte": "pixabay",
+      "id": "90716",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-90716/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_137909": {
+      "fonte": "pixabay",
+      "id": "137909",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-137909/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_303": {
+      "fonte": "pixabay",
+      "id": "303",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-303/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_4891": {
+      "fonte": "pixabay",
+      "id": "4891",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-4891/",
+      "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_12633": {
+      "fonte": "pixabay",
+      "id": "12633",
+      "query": "office night",
+      "pagina_origem": "https://pixabay.com/videos/id-12633/",
+      "usado_em": "2026-12-17T10:16:59.457392"
     }
   },
   "roteiros_usados": [
