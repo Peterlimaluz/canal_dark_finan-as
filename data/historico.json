@@ -289,6 +289,25 @@
         "pixabay_12633"
       ],
       "atualizado_em": "2026-12-17T10:16:59.458722"
+    },
+    "shorts_20261217_103119": {
+      "formato": "shorts",
+      "titulo": "O Botão Oculto Que Rouba Seu Saldo Sem Você Notar",
+      "status": "postado",
+      "youtube_id": "_WBEL82644c",
+      "url_youtube": "https://youtu.be/_WBEL82644c",
+      "clipes_ids": [
+        "pixabay_349086",
+        "pixabay_349089",
+        "pixabay_191305",
+        "pixabay_27453",
+        "pixabay_349088",
+        "pixabay_191304",
+        "pixabay_265249",
+        "pixabay_349085",
+        "pixabay_148596"
+      ],
+      "atualizado_em": "2026-12-17T10:32:16.982870"
     }
   },
   "clipes_usados": {
@@ -1481,6 +1500,69 @@
       "query": "office night",
       "pagina_origem": "https://pixabay.com/videos/id-12633/",
       "usado_em": "2026-12-17T10:16:59.457392"
+    },
+    "pixabay_349086": {
+      "fonte": "pixabay",
+      "id": "349086",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-349086/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_349089": {
+      "fonte": "pixabay",
+      "id": "349089",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-349089/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_191305": {
+      "fonte": "pixabay",
+      "id": "191305",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-191305/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_27453": {
+      "fonte": "pixabay",
+      "id": "27453",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-27453/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_349088": {
+      "fonte": "pixabay",
+      "id": "349088",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-349088/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_191304": {
+      "fonte": "pixabay",
+      "id": "191304",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-191304/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_265249": {
+      "fonte": "pixabay",
+      "id": "265249",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-265249/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_349085": {
+      "fonte": "pixabay",
+      "id": "349085",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-349085/",
+      "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_148596": {
+      "fonte": "pixabay",
+      "id": "148596",
+      "query": "stock chart trading",
+      "pagina_origem": "https://pixabay.com/videos/id-148596/",
+      "usado_em": "2026-12-17T10:32:16.981277"
     }
   },
   "roteiros_usados": [
