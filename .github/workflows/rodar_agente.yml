@@ -1,4 +1,4 @@
-name: Agente Canal Dark YouTube
+name: Agente Canal Dark YouTube -
 
 on:
   workflow_dispatch:
