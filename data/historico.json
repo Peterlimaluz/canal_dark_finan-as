@@ -378,6 +378,27 @@
         "pixabay_172455"
       ],
       "atualizado_em": "2026-12-18T10:17:00.696349"
+    },
+    "shorts_20261218_103119": {
+      "formato": "shorts",
+      "titulo": "O Princípio de Epicteto Para Silenciar Opiniões Alheias",
+      "status": "postado",
+      "youtube_id": "ZmD5YI9bu0E",
+      "url_youtube": "https://youtu.be/ZmD5YI9bu0E",
+      "clipes_ids": [
+        "pixabay_3899",
+        "pixabay_220133",
+        "pixabay_40797",
+        "pixabay_212725",
+        "pixabay_149927",
+        "pixabay_2336",
+        "pixabay_17902",
+        "pixabay_168313",
+        "pixabay_217105",
+        "pixabay_12866",
+        "pixabay_28412"
+      ],
+      "atualizado_em": "2026-12-18T10:32:23.804450"
     }
   },
   "clipes_usados": {
@@ -1983,6 +2004,83 @@
       "query": "ancient stone architecture",
       "pagina_origem": "https://pixabay.com/videos/id-172455/",
       "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_3899": {
+      "fonte": "pixabay",
+      "id": "3899",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-3899/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_220133": {
+      "fonte": "pixabay",
+      "id": "220133",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-220133/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_40797": {
+      "fonte": "pixabay",
+      "id": "40797",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-40797/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_212725": {
+      "fonte": "pixabay",
+      "id": "212725",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-212725/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_149927": {
+      "fonte": "pixabay",
+      "id": "149927",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-149927/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_2336": {
+      "fonte": "pixabay",
+      "id": "2336",
+      "query": "chess dark light",
+      "pagina_origem": "https://pixabay.com/videos/id-2336/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_17902": {
+      "fonte": "pixabay",
+      "id": "17902",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-17902/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_168313": {
+      "fonte": "pixabay",
+      "id": "168313",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-168313/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_217105": {
+      "fonte": "pixabay",
+      "id": "217105",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-217105/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_12866": {
+      "fonte": "pixabay",
+      "id": "12866",
+      "query": "chess dark light",
+      "pagina_origem": "https://pixabay.com/videos/id-12866/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_28412": {
+      "fonte": "pixabay",
+      "id": "28412",
+      "query": "chess dark light",
+      "pagina_origem": "https://pixabay.com/videos/id-28412/",
+      "usado_em": "2026-12-18T10:32:23.802498"
     }
   },
   "roteiros_usados": [
