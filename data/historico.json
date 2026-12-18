@@ -356,6 +356,28 @@
         "pixabay_172471"
       ],
       "atualizado_em": "2026-12-18T10:07:12.984625"
+    },
+    "shorts_20261218_101605": {
+      "formato": "shorts",
+      "titulo": "O Antídoto de Sêneca Contra a Ansiedade do Futuro",
+      "status": "postado",
+      "youtube_id": "UYgSTGXuAns",
+      "url_youtube": "https://youtu.be/UYgSTGXuAns",
+      "clipes_ids": [
+        "pixabay_33241",
+        "pixabay_20773",
+        "pixabay_163160",
+        "pixabay_33239",
+        "pixabay_6403",
+        "pixabay_24603",
+        "pixabay_132059",
+        "pixabay_46347",
+        "pixabay_85428",
+        "pixabay_15629",
+        "pixabay_19627",
+        "pixabay_172455"
+      ],
+      "atualizado_em": "2026-12-18T10:17:00.696349"
     }
   },
   "clipes_usados": {
@@ -1877,6 +1899,90 @@
       "query": "ancient greek columns architecture",
       "pagina_origem": "https://pixabay.com/videos/id-172471/",
       "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_33241": {
+      "fonte": "pixabay",
+      "id": "33241",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-33241/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_20773": {
+      "fonte": "pixabay",
+      "id": "20773",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-20773/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_163160": {
+      "fonte": "pixabay",
+      "id": "163160",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-163160/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_33239": {
+      "fonte": "pixabay",
+      "id": "33239",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-33239/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_6403": {
+      "fonte": "pixabay",
+      "id": "6403",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-6403/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_24603": {
+      "fonte": "pixabay",
+      "id": "24603",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-24603/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_132059": {
+      "fonte": "pixabay",
+      "id": "132059",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-132059/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_46347": {
+      "fonte": "pixabay",
+      "id": "46347",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-46347/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_85428": {
+      "fonte": "pixabay",
+      "id": "85428",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-85428/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_15629": {
+      "fonte": "pixabay",
+      "id": "15629",
+      "query": "watch luxury dark macro",
+      "pagina_origem": "https://pixabay.com/videos/id-15629/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_19627": {
+      "fonte": "pixabay",
+      "id": "19627",
+      "query": "watch luxury dark macro",
+      "pagina_origem": "https://pixabay.com/videos/id-19627/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_172455": {
+      "fonte": "pixabay",
+      "id": "172455",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-172455/",
+      "usado_em": "2026-12-18T10:17:00.694904"
     }
   },
   "roteiros_usados": [
