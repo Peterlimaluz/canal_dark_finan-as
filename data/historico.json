@@ -308,6 +308,97 @@
         "pixabay_148596"
       ],
       "atualizado_em": "2026-12-17T10:32:16.982870"
+    },
+    "longo_20261218_100302": {
+      "formato": "longo",
+      "titulo": "Como Marco Aurélio Lidava Com Pessoas Difíceis no Trabalho",
+      "status": "postado",
+      "youtube_id": "utQuBJ2uNao",
+      "url_youtube": "https://youtu.be/utQuBJ2uNao",
+      "clipes_ids": [
+        "pixabay_170907",
+        "pixabay_210305",
+        "pixabay_138307",
+        "pixabay_61290",
+        "pixabay_133116",
+        "pixabay_85429",
+        "pixabay_44703",
+        "pixabay_28860",
+        "pixabay_45926",
+        "pixabay_61299",
+        "pixabay_257554",
+        "pixabay_30096",
+        "pixabay_199127",
+        "pixabay_2266",
+        "pixabay_227011",
+        "pixabay_103542",
+        "pixabay_37997",
+        "pixabay_153821",
+        "pixabay_202877",
+        "pixabay_30848",
+        "pixabay_28201",
+        "pixabay_32790",
+        "pixabay_10339",
+        "pixabay_90907",
+        "pixabay_88738",
+        "pixabay_27088",
+        "pixabay_23804",
+        "pixabay_283000",
+        "pixabay_29328",
+        "pixabay_37857",
+        "pixabay_31006",
+        "pixabay_289855",
+        "pixabay_329307",
+        "pixabay_152699",
+        "pixabay_26793",
+        "pixabay_160975",
+        "pixabay_78",
+        "pixabay_172471"
+      ],
+      "atualizado_em": "2026-12-18T10:07:12.984625"
+    },
+    "shorts_20261218_101605": {
+      "formato": "shorts",
+      "titulo": "O Antídoto de Sêneca Contra a Ansiedade do Futuro",
+      "status": "postado",
+      "youtube_id": "UYgSTGXuAns",
+      "url_youtube": "https://youtu.be/UYgSTGXuAns",
+      "clipes_ids": [
+        "pixabay_33241",
+        "pixabay_20773",
+        "pixabay_163160",
+        "pixabay_33239",
+        "pixabay_6403",
+        "pixabay_24603",
+        "pixabay_132059",
+        "pixabay_46347",
+        "pixabay_85428",
+        "pixabay_15629",
+        "pixabay_19627",
+        "pixabay_172455"
+      ],
+      "atualizado_em": "2026-12-18T10:17:00.696349"
+    },
+    "shorts_20261218_103119": {
+      "formato": "shorts",
+      "titulo": "O Princípio de Epicteto Para Silenciar Opiniões Alheias",
+      "status": "postado",
+      "youtube_id": "ZmD5YI9bu0E",
+      "url_youtube": "https://youtu.be/ZmD5YI9bu0E",
+      "clipes_ids": [
+        "pixabay_3899",
+        "pixabay_220133",
+        "pixabay_40797",
+        "pixabay_212725",
+        "pixabay_149927",
+        "pixabay_2336",
+        "pixabay_17902",
+        "pixabay_168313",
+        "pixabay_217105",
+        "pixabay_12866",
+        "pixabay_28412"
+      ],
+      "atualizado_em": "2026-12-18T10:32:23.804450"
     }
   },
   "clipes_usados": {
@@ -1563,6 +1654,433 @@
       "query": "stock chart trading",
       "pagina_origem": "https://pixabay.com/videos/id-148596/",
       "usado_em": "2026-12-17T10:32:16.981277"
+    },
+    "pixabay_170907": {
+      "fonte": "pixabay",
+      "id": "170907",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-170907/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_210305": {
+      "fonte": "pixabay",
+      "id": "210305",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-210305/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_138307": {
+      "fonte": "pixabay",
+      "id": "138307",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-138307/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_61290": {
+      "fonte": "pixabay",
+      "id": "61290",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-61290/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_133116": {
+      "fonte": "pixabay",
+      "id": "133116",
+      "query": "man suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-133116/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_85429": {
+      "fonte": "pixabay",
+      "id": "85429",
+      "query": "man suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-85429/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_44703": {
+      "fonte": "pixabay",
+      "id": "44703",
+      "query": "chess pieces dark shadow",
+      "pagina_origem": "https://pixabay.com/videos/id-44703/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_28860": {
+      "fonte": "pixabay",
+      "id": "28860",
+      "query": "roman marble statue dark",
+      "pagina_origem": "https://pixabay.com/videos/id-28860/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_45926": {
+      "fonte": "pixabay",
+      "id": "45926",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-45926/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_61299": {
+      "fonte": "pixabay",
+      "id": "61299",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-61299/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_257554": {
+      "fonte": "pixabay",
+      "id": "257554",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-257554/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_30096": {
+      "fonte": "pixabay",
+      "id": "30096",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-30096/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_199127": {
+      "fonte": "pixabay",
+      "id": "199127",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-199127/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_2266": {
+      "fonte": "pixabay",
+      "id": "2266",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-2266/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_227011": {
+      "fonte": "pixabay",
+      "id": "227011",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-227011/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_103542": {
+      "fonte": "pixabay",
+      "id": "103542",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-103542/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_37997": {
+      "fonte": "pixabay",
+      "id": "37997",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-37997/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_153821": {
+      "fonte": "pixabay",
+      "id": "153821",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-153821/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_202877": {
+      "fonte": "pixabay",
+      "id": "202877",
+      "query": "roman marble statue dark",
+      "pagina_origem": "https://pixabay.com/videos/id-202877/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_30848": {
+      "fonte": "pixabay",
+      "id": "30848",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-30848/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_28201": {
+      "fonte": "pixabay",
+      "id": "28201",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-28201/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_32790": {
+      "fonte": "pixabay",
+      "id": "32790",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-32790/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_10339": {
+      "fonte": "pixabay",
+      "id": "10339",
+      "query": "roman marble statue dark",
+      "pagina_origem": "https://pixabay.com/videos/id-10339/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_90907": {
+      "fonte": "pixabay",
+      "id": "90907",
+      "query": "roman marble statue dark",
+      "pagina_origem": "https://pixabay.com/videos/id-90907/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_88738": {
+      "fonte": "pixabay",
+      "id": "88738",
+      "query": "library old books dark",
+      "pagina_origem": "https://pixabay.com/videos/id-88738/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_27088": {
+      "fonte": "pixabay",
+      "id": "27088",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-27088/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_23804": {
+      "fonte": "pixabay",
+      "id": "23804",
+      "query": "man suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-23804/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_283000": {
+      "fonte": "pixabay",
+      "id": "283000",
+      "query": "man suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-283000/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_29328": {
+      "fonte": "pixabay",
+      "id": "29328",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-29328/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_37857": {
+      "fonte": "pixabay",
+      "id": "37857",
+      "query": "roman marble statue dark",
+      "pagina_origem": "https://pixabay.com/videos/id-37857/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_31006": {
+      "fonte": "pixabay",
+      "id": "31006",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-31006/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_289855": {
+      "fonte": "pixabay",
+      "id": "289855",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-289855/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_329307": {
+      "fonte": "pixabay",
+      "id": "329307",
+      "query": "library old books dark",
+      "pagina_origem": "https://pixabay.com/videos/id-329307/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_152699": {
+      "fonte": "pixabay",
+      "id": "152699",
+      "query": "mountain fog sunrise dramatic",
+      "pagina_origem": "https://pixabay.com/videos/id-152699/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_26793": {
+      "fonte": "pixabay",
+      "id": "26793",
+      "query": "man training gym dark",
+      "pagina_origem": "https://pixabay.com/videos/id-26793/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_160975": {
+      "fonte": "pixabay",
+      "id": "160975",
+      "query": "man suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-160975/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_78": {
+      "fonte": "pixabay",
+      "id": "78",
+      "query": "roman marble statue dark",
+      "pagina_origem": "https://pixabay.com/videos/id-78/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_172471": {
+      "fonte": "pixabay",
+      "id": "172471",
+      "query": "ancient greek columns architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-172471/",
+      "usado_em": "2026-12-18T10:07:12.982791"
+    },
+    "pixabay_33241": {
+      "fonte": "pixabay",
+      "id": "33241",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-33241/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_20773": {
+      "fonte": "pixabay",
+      "id": "20773",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-20773/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_163160": {
+      "fonte": "pixabay",
+      "id": "163160",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-163160/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_33239": {
+      "fonte": "pixabay",
+      "id": "33239",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-33239/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_6403": {
+      "fonte": "pixabay",
+      "id": "6403",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-6403/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_24603": {
+      "fonte": "pixabay",
+      "id": "24603",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-24603/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_132059": {
+      "fonte": "pixabay",
+      "id": "132059",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-132059/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_46347": {
+      "fonte": "pixabay",
+      "id": "46347",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-46347/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_85428": {
+      "fonte": "pixabay",
+      "id": "85428",
+      "query": "man silhouette city night",
+      "pagina_origem": "https://pixabay.com/videos/id-85428/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_15629": {
+      "fonte": "pixabay",
+      "id": "15629",
+      "query": "watch luxury dark macro",
+      "pagina_origem": "https://pixabay.com/videos/id-15629/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_19627": {
+      "fonte": "pixabay",
+      "id": "19627",
+      "query": "watch luxury dark macro",
+      "pagina_origem": "https://pixabay.com/videos/id-19627/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_172455": {
+      "fonte": "pixabay",
+      "id": "172455",
+      "query": "ancient stone architecture",
+      "pagina_origem": "https://pixabay.com/videos/id-172455/",
+      "usado_em": "2026-12-18T10:17:00.694904"
+    },
+    "pixabay_3899": {
+      "fonte": "pixabay",
+      "id": "3899",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-3899/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_220133": {
+      "fonte": "pixabay",
+      "id": "220133",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-220133/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_40797": {
+      "fonte": "pixabay",
+      "id": "40797",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-40797/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_212725": {
+      "fonte": "pixabay",
+      "id": "212725",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-212725/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_149927": {
+      "fonte": "pixabay",
+      "id": "149927",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-149927/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_2336": {
+      "fonte": "pixabay",
+      "id": "2336",
+      "query": "chess dark light",
+      "pagina_origem": "https://pixabay.com/videos/id-2336/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_17902": {
+      "fonte": "pixabay",
+      "id": "17902",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-17902/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_168313": {
+      "fonte": "pixabay",
+      "id": "168313",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-168313/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_217105": {
+      "fonte": "pixabay",
+      "id": "217105",
+      "query": "rain window night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-217105/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_12866": {
+      "fonte": "pixabay",
+      "id": "12866",
+      "query": "chess dark light",
+      "pagina_origem": "https://pixabay.com/videos/id-12866/",
+      "usado_em": "2026-12-18T10:32:23.802498"
+    },
+    "pixabay_28412": {
+      "fonte": "pixabay",
+      "id": "28412",
+      "query": "chess dark light",
+      "pagina_origem": "https://pixabay.com/videos/id-28412/",
+      "usado_em": "2026-12-18T10:32:23.802498"
     }
   },
   "roteiros_usados": [
