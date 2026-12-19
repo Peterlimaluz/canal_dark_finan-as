@@ -437,6 +437,27 @@
         "pixabay_91678"
       ],
       "atualizado_em": "2026-12-19T10:04:18.221933"
+    },
+    "shorts_20261219_101604": {
+      "formato": "shorts",
+      "titulo": "Financiar um Carro de R$ 60 Mil Sai por Mais do Dobro no Brasil",
+      "status": "postado",
+      "youtube_id": "qvP6oHAbEkE",
+      "url_youtube": "https://youtu.be/qvP6oHAbEkE",
+      "clipes_ids": [
+        "pixabay_119",
+        "pixabay_267747",
+        "pixabay_177347",
+        "pixabay_91744",
+        "pixabay_337459",
+        "pixabay_7260",
+        "pixabay_27023",
+        "pixabay_200193",
+        "pixabay_12751",
+        "pixabay_390430",
+        "pixabay_198980"
+      ],
+      "atualizado_em": "2026-12-19T10:17:23.872711"
     }
   },
   "clipes_usados": {
@@ -2315,6 +2336,83 @@
       "query": "counting money cash closeup",
       "pagina_origem": "https://pixabay.com/videos/id-91678/",
       "usado_em": "2026-12-19T10:04:18.219941"
+    },
+    "pixabay_119": {
+      "fonte": "pixabay",
+      "id": "119",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-119/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_267747": {
+      "fonte": "pixabay",
+      "id": "267747",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-267747/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_177347": {
+      "fonte": "pixabay",
+      "id": "177347",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-177347/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_91744": {
+      "fonte": "pixabay",
+      "id": "91744",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-91744/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_337459": {
+      "fonte": "pixabay",
+      "id": "337459",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-337459/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_7260": {
+      "fonte": "pixabay",
+      "id": "7260",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-7260/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_27023": {
+      "fonte": "pixabay",
+      "id": "27023",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-27023/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_200193": {
+      "fonte": "pixabay",
+      "id": "200193",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-200193/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_12751": {
+      "fonte": "pixabay",
+      "id": "12751",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-12751/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_390430": {
+      "fonte": "pixabay",
+      "id": "390430",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-390430/",
+      "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_198980": {
+      "fonte": "pixabay",
+      "id": "198980",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-198980/",
+      "usado_em": "2026-12-19T10:17:23.869703"
     }
   },
   "roteiros_usados": [
