@@ -458,6 +458,28 @@
         "pixabay_198980"
       ],
       "atualizado_em": "2026-12-19T10:17:23.872711"
+    },
+    "shorts_20261219_103100": {
+      "formato": "shorts",
+      "titulo": "Quanto R$ 20 Mil Parados na Poupança Perdem em Três Anos",
+      "status": "postado",
+      "youtube_id": "rum1J6oqR64",
+      "url_youtube": "https://youtu.be/rum1J6oqR64",
+      "clipes_ids": [
+        "pixabay_215246",
+        "pixabay_215289",
+        "pixabay_999",
+        "pixabay_214822",
+        "pixabay_272667",
+        "pixabay_36510",
+        "pixabay_109146",
+        "pixabay_3819",
+        "pixabay_46922",
+        "pixabay_26771",
+        "pixabay_21985",
+        "pixabay_185341"
+      ],
+      "atualizado_em": "2026-12-19T10:31:51.801402"
     }
   },
   "clipes_usados": {
@@ -2413,6 +2435,90 @@
       "query": "skyscrapers financial district night",
       "pagina_origem": "https://pixabay.com/videos/id-198980/",
       "usado_em": "2026-12-19T10:17:23.869703"
+    },
+    "pixabay_215246": {
+      "fonte": "pixabay",
+      "id": "215246",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-215246/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_215289": {
+      "fonte": "pixabay",
+      "id": "215289",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-215289/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_999": {
+      "fonte": "pixabay",
+      "id": "999",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-999/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_214822": {
+      "fonte": "pixabay",
+      "id": "214822",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-214822/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_272667": {
+      "fonte": "pixabay",
+      "id": "272667",
+      "query": "calculator money desk",
+      "pagina_origem": "https://pixabay.com/videos/id-272667/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_36510": {
+      "fonte": "pixabay",
+      "id": "36510",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-36510/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_109146": {
+      "fonte": "pixabay",
+      "id": "109146",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-109146/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_3819": {
+      "fonte": "pixabay",
+      "id": "3819",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-3819/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_46922": {
+      "fonte": "pixabay",
+      "id": "46922",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-46922/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_26771": {
+      "fonte": "pixabay",
+      "id": "26771",
+      "query": "calculator money desk",
+      "pagina_origem": "https://pixabay.com/videos/id-26771/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_21985": {
+      "fonte": "pixabay",
+      "id": "21985",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-21985/",
+      "usado_em": "2026-12-19T10:31:51.799621"
+    },
+    "pixabay_185341": {
+      "fonte": "pixabay",
+      "id": "185341",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-185341/",
+      "usado_em": "2026-12-19T10:31:51.799621"
     }
   },
   "roteiros_usados": [
