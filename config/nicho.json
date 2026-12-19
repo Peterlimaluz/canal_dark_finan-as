@@ -1,7 +1,7 @@
 {
   "canal": {
-    "nome": "Senhor Estoico",
-    "nicho": "estoicismo_pratico_disciplina_masculina_autocontrole_e_filosofia_de_marco_aurelio_seneca_e_epicteto",
+    "nome": "Subsolo Financeiro",
+    "nicho": "educacao_financeira_pratica_bastidores_dos_bancos_e_construcao_de_patrimonio",
     "categoria_youtube": "27",
     "idioma": "pt-BR",
     "privacidade_padrao": "public"
@@ -16,47 +16,63 @@
       "pixabay"
     ],
     "queries_longo": [
-      "roman marble statue dark",
-      "man suit walking city night",
-      "mountain fog sunrise dramatic",
-      "ancient greek columns architecture",
-      "chess pieces dark shadow",
-      "man training gym dark",
-      "rain city street night",
-      "library old books dark"
+      "stock market chart screen dark",
+      "financial district skyscrapers night",
+      "counting money cash closeup",
+      "gold bars vault dark luxury",
+      "business executive office night",
+      "bank architecture columns city",
+      "calculator finance documents desk",
+      "wall street trading chart screen",
+      "city skyline financial center night",
+      "credit card terminal payment closeup"
     ],
     "queries_short": [
-      "marble statue shadow",
-      "man silhouette city night",
-      "chess dark light",
-      "mountain mist sunrise",
-      "rain window night dark",
-      "ancient stone architecture",
-      "man running morning fog",
-      "watch luxury dark macro"
+      "stock market chart dark",
+      "money bills cash closeup",
+      "gold bars coins dark",
+      "skyscrapers financial district night",
+      "trading graphs monitor dark",
+      "business suit walking city night",
+      "calculator money desk",
+      "luxury watch finance dark"
     ],
     "tags_obrigatorias": [
-      "statue",
-      "marble",
-      "chess",
-      "mountain",
-      "man",
-      "suit",
-      "city",
-      "night",
-      "rain",
-      "book",
-      "library",
-      "gym",
-      "architecture",
-      "watch",
-      "fog"
+      "money",
+      "finance",
+      "bank",
+      "stock",
+      "chart",
+      "gold",
+      "business",
+      "office",
+      "skyscraper",
+      "coin",
+      "currency",
+      "economy",
+      "trading",
+      "cash",
+      "investment",
+      "credit card"
     ],
     "tags_bloqueadas_extras": [
-      "party",
-      "beach",
-      "comedy",
-      "dance"
+      "wedding",
+      "bride",
+      "groom",
+      "soccer",
+      "football",
+      "stadium",
+      "butterfly",
+      "insect",
+      "flower",
+      "nature",
+      "statue",
+      "temple",
+      "ruins",
+      "rapper",
+      "bitcoin cartoon",
+      "crypto meme",
+      "beach"
     ],
     "duracao_min_clipe_seg": 5,
     "largura_min_px": 720
@@ -67,13 +83,13 @@
     "qtd_clipes_longo": 20,
     "duracao_corte_short_seg": 3.5,
     "qtd_clipes_short": 9,
-    "filtro_cor": "eq=contrast=1.18:brightness=-0.03:saturation=0.92",
+    "filtro_cor": "eq=contrast=1.16:brightness=-0.03:saturation=1.04",
     "aplicar_vinheta": true,
     "fator_velocidade": 1.02,
     "marca_dagua": "assets/logo.png",
     "pasta_musicas": "assets/musicas",
-    "volume_musica_com_voz": 0.14,
-    "volume_musica_sem_voz": 0.45
+    "volume_musica_com_voz": 0.11,
+    "volume_musica_sem_voz": 0.42
   },
   "narracao": {
     "ativar_edge_tts": true,
@@ -90,46 +106,51 @@
     "caixa_alta_short": true,
     "karaoke_short": true,
     "cor_primaria": "&H00FFFFFF",
-    "cor_destaque": "&H0037AFD4",
+    "cor_destaque": "&H0000D7FF",
     "cor_contorno": "&H00000000",
     "margem_inferior_short": 620,
     "margem_inferior_longo": 90
   },
   "thumbnail": {
-    "cor_destaque": "#D4AF37",
-    "selo": "SENHOR ESTOICO"
+    "cor_destaque": "#FFD23F",
+    "selo": "SUBSOLO FINANCEIRO"
   },
   "roteiro": {
-    "diretrizes": "Escreva reflexões práticas, firmes e elegantes de filosofia estoica aplicada à vida moderna masculina (disciplina, domínio emocional, foco, trabalho silencioso, caráter, lidar com provocações e ansiedade). SEMPRE ancore em um princípio ou autor real do estoicismo (Marco Aurélio em Meditações, Sêneca em Cartas a Lucílio, ou Epicteto). Tom sóbrio, maduro e respeitoso — nunca agressivo ou coach caricato.",
+    "diretrizes": "Fale sobre finanças pessoais no Brasil com NÚMEROS CONCRETOS em Reais (R$) e porcentagens realistas que o espectador entenda de cabeça. Alterne entre 5 pilares sem repetir seguido: (1) bastidores dos bancos (poupança, tarifas, título de capitalização, consórcio), (2) matemática de dívidas e crédito (cartão rotativo, parcelamento, financiamento de carro/imóvel), (3) juros compostos e construção de patrimônio (R$ 300/mês, R$ 10 mil no CDI vs. poupança), (4) erros da classe média e inflação real, (5) hábitos práticos de quem constrói reserva de emergência e renda passiva. Nunca recomende compra de ação específica. Encerre com uma pergunta direta de engajamento (ex: 'Você já caiu nessa conta do banco? Comente abaixo').",
     "exemplos_titulo": [
-      "A Regra de Marco Aurélio Para Não Perder a Calma Com Provocações",
-      "Sêneca Explicou Há 2 Mil Anos Por Que Sua Mente Nunca Descansa",
-      "3 Hábitos Matinais Que Separam o Homem Disciplinado do Impulsivo"
+      "Quanto R$ 10 Mil Perdem por Ano Parados na Conta Corrente",
+      "Consórcio ou Financiamento: A Conta Que o Gerente Não Mostra",
+      "Por Que o Título de Capitalização Só Enriquece o Banco",
+      "O Que Acontece Se Você Investir R$ 300 por Mês Durante 15 Anos",
+      "A Matemática Real de Financiar Um Carro de R$ 70 Mil Hoje"
     ],
     "palavras_evitar_titulo": [
       "oculto",
       "oculta",
       "secreto",
       "secreta",
-      "misterioso",
-      "alfa"
+      "segredo",
+      "silencioso",
+      "silenciosa",
+      "armadilha"
     ]
   },
   "metadados": {
-    "descricao_rodape": "Inscreva-se no Senhor Estoico para lições diárias de estoicismo prático, disciplina masculina, autocontrole e clareza mental.",
+    "descricao_rodape": "Inscreva-se no Subsolo Financeiro para entender a matemática real do dinheiro, bastidores bancários e estratégias práticas de patrimônio.",
     "hashtags_shorts": [
       "#Shorts",
-      "#estoicismo",
-      "#disciplina",
-      "#mentalidade"
+      "#financas",
+      "#dinheiro",
+      "#investimentos"
     ],
     "tags_base": [
-      "senhor estoico",
-      "estoicismo",
-      "marco aurelio",
-      "seneca",
-      "disciplina masculina",
-      "autocontrole"
+      "subsolo financeiro",
+      "educacao financeira",
+      "dinheiro",
+      "investimentos",
+      "patrimonio",
+      "bancos",
+      "juros compostos"
     ]
   }
 }
