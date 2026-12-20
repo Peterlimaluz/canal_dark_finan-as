@@ -531,6 +531,25 @@
         "pixabay_27091"
       ],
       "atualizado_em": "2026-12-20T10:06:13.899908"
+    },
+    "shorts_20261220_101609": {
+      "formato": "shorts",
+      "titulo": "O Custo Real de Pagar O Mínimo do Cartão de Crédito",
+      "status": "postado",
+      "youtube_id": "_butgHde3lk",
+      "url_youtube": "https://youtu.be/_butgHde3lk",
+      "clipes_ids": [
+        "pixabay_41520",
+        "pixabay_30978",
+        "pixabay_41315",
+        "pixabay_201281",
+        "pixabay_42489",
+        "pixabay_6388",
+        "pixabay_50629",
+        "pixabay_219339",
+        "pixabay_205792"
+      ],
+      "atualizado_em": "2026-12-20T10:17:18.334698"
     }
   },
   "clipes_usados": {
@@ -2857,6 +2876,69 @@
       "query": "calculator finance documents desk",
       "pagina_origem": "https://pixabay.com/videos/id-27091/",
       "usado_em": "2026-12-20T10:06:13.897900"
+    },
+    "pixabay_41520": {
+      "fonte": "pixabay",
+      "id": "41520",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-41520/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_30978": {
+      "fonte": "pixabay",
+      "id": "30978",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-30978/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_41315": {
+      "fonte": "pixabay",
+      "id": "41315",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-41315/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_201281": {
+      "fonte": "pixabay",
+      "id": "201281",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-201281/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_42489": {
+      "fonte": "pixabay",
+      "id": "42489",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-42489/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_6388": {
+      "fonte": "pixabay",
+      "id": "6388",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-6388/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_50629": {
+      "fonte": "pixabay",
+      "id": "50629",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-50629/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_219339": {
+      "fonte": "pixabay",
+      "id": "219339",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-219339/",
+      "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_205792": {
+      "fonte": "pixabay",
+      "id": "205792",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-205792/",
+      "usado_em": "2026-12-20T10:17:18.328109"
     }
   },
   "roteiros_usados": [
