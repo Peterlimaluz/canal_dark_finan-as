@@ -550,6 +550,27 @@
         "pixabay_205792"
       ],
       "atualizado_em": "2026-12-20T10:17:18.334698"
+    },
+    "shorts_20261220_103128": {
+      "formato": "shorts",
+      "titulo": "Quanto Custa Parcelar R$ 5 Mil no Rotativo em 12 Meses",
+      "status": "postado",
+      "youtube_id": "lkGciQSpDgA",
+      "url_youtube": "https://youtu.be/lkGciQSpDgA",
+      "clipes_ids": [
+        "pixabay_136270",
+        "pixabay_91679",
+        "pixabay_136280",
+        "pixabay_112397",
+        "pixabay_336486",
+        "pixabay_223892",
+        "pixabay_136283",
+        "pixabay_153455",
+        "pixabay_136262",
+        "pixabay_1046",
+        "pixabay_1641"
+      ],
+      "atualizado_em": "2026-12-20T10:32:40.599455"
     }
   },
   "clipes_usados": {
@@ -2939,6 +2960,83 @@
       "query": "skyscrapers financial district night",
       "pagina_origem": "https://pixabay.com/videos/id-205792/",
       "usado_em": "2026-12-20T10:17:18.328109"
+    },
+    "pixabay_136270": {
+      "fonte": "pixabay",
+      "id": "136270",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-136270/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_91679": {
+      "fonte": "pixabay",
+      "id": "91679",
+      "query": "gold bars coins dark",
+      "pagina_origem": "https://pixabay.com/videos/id-91679/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_136280": {
+      "fonte": "pixabay",
+      "id": "136280",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-136280/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_112397": {
+      "fonte": "pixabay",
+      "id": "112397",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-112397/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_336486": {
+      "fonte": "pixabay",
+      "id": "336486",
+      "query": "calculator money desk",
+      "pagina_origem": "https://pixabay.com/videos/id-336486/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_223892": {
+      "fonte": "pixabay",
+      "id": "223892",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-223892/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_136283": {
+      "fonte": "pixabay",
+      "id": "136283",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-136283/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_153455": {
+      "fonte": "pixabay",
+      "id": "153455",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-153455/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_136262": {
+      "fonte": "pixabay",
+      "id": "136262",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-136262/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_1046": {
+      "fonte": "pixabay",
+      "id": "1046",
+      "query": "calculator money desk",
+      "pagina_origem": "https://pixabay.com/videos/id-1046/",
+      "usado_em": "2026-12-20T10:32:40.596550"
+    },
+    "pixabay_1641": {
+      "fonte": "pixabay",
+      "id": "1641",
+      "query": "gold bars coins dark",
+      "pagina_origem": "https://pixabay.com/videos/id-1641/",
+      "usado_em": "2026-12-20T10:32:40.596550"
     }
   },
   "roteiros_usados": [
