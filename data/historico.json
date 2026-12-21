@@ -607,6 +607,27 @@
         "pixabay_256109"
       ],
       "atualizado_em": "2026-12-21T10:05:25.177234"
+    },
+    "shorts_20261221_101621": {
+      "formato": "shorts",
+      "titulo": "O Prejuízo de Deixar R$ 15 Mil na Caderneta de Poupança",
+      "status": "postado",
+      "youtube_id": "gDUH5_tkOmQ",
+      "url_youtube": "https://youtu.be/gDUH5_tkOmQ",
+      "clipes_ids": [
+        "pixabay_110924",
+        "pixabay_12127",
+        "pixabay_26208",
+        "pixabay_122508",
+        "pixabay_192687",
+        "pixabay_267742",
+        "pixabay_129716",
+        "pixabay_80133",
+        "pixabay_254",
+        "pixabay_136268",
+        "pixabay_44860"
+      ],
+      "atualizado_em": "2026-12-21T10:17:49.726337"
     }
   },
   "clipes_usados": {
@@ -3255,6 +3276,83 @@
       "query": "city skyline financial center night",
       "pagina_origem": "https://pixabay.com/videos/id-256109/",
       "usado_em": "2026-12-21T10:05:25.174394"
+    },
+    "pixabay_110924": {
+      "fonte": "pixabay",
+      "id": "110924",
+      "query": "money bills cash closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-110924/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_12127": {
+      "fonte": "pixabay",
+      "id": "12127",
+      "query": "gold bars coins dark",
+      "pagina_origem": "https://pixabay.com/videos/id-12127/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_26208": {
+      "fonte": "pixabay",
+      "id": "26208",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-26208/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_122508": {
+      "fonte": "pixabay",
+      "id": "122508",
+      "query": "gold bars coins dark",
+      "pagina_origem": "https://pixabay.com/videos/id-122508/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_192687": {
+      "fonte": "pixabay",
+      "id": "192687",
+      "query": "gold bars coins dark",
+      "pagina_origem": "https://pixabay.com/videos/id-192687/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_267742": {
+      "fonte": "pixabay",
+      "id": "267742",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-267742/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_129716": {
+      "fonte": "pixabay",
+      "id": "129716",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-129716/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_80133": {
+      "fonte": "pixabay",
+      "id": "80133",
+      "query": "gold bars coins dark",
+      "pagina_origem": "https://pixabay.com/videos/id-80133/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_254": {
+      "fonte": "pixabay",
+      "id": "254",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-254/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_136268": {
+      "fonte": "pixabay",
+      "id": "136268",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-136268/",
+      "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_44860": {
+      "fonte": "pixabay",
+      "id": "44860",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-44860/",
+      "usado_em": "2026-12-21T10:17:49.722811"
     }
   },
   "roteiros_usados": [
