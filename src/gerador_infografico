@@ -313,7 +313,7 @@ def renderizar_grafico_cinetico(
 
     fig = plt.figure(figsize=(largura / dpi, altura / dpi), dpi=dpi, facecolor="#0B0F17")
     ax = fig.add_axes(
-        [0.14, 0.34, 0.78, 0.42] if formato == "shorts" else [0.10, 0.16, 0.82, 0.66],
+        (0.14, 0.34, 0.78, 0.42) if formato == "shorts" else (0.10, 0.16, 0.82, 0.66),
         facecolor="#111827",
     )
 
@@ -324,11 +324,15 @@ def renderizar_grafico_cinetico(
         eased = 1.0 - (1.0 - progresso) ** 2.2
         corte = max(2, int(round(eased * len(x_dense))))
 
-        ax.plot(x_dense[:corte], y_ruim_dense[:corte], color="#EF4444", linewidth=6.5, label=serie_ruim_nome)
-        ax.fill_between(x_dense[:corte], 0, y_ruim_dense[:corte], color="#EF4444", alpha=0.14)
+        x_slice = [float(v) for v in x_dense[:corte]]
+        y_ruim_slice = [float(v) for v in y_ruim_dense[:corte]]
+        y_boa_slice = [float(v) for v in y_boa_dense[:corte]]
 
-        ax.plot(x_dense[:corte], y_boa_dense[:corte], color="#10B981", linewidth=6.0, label=serie_boa_nome)
-        ax.fill_between(x_dense[:corte], 0, y_boa_dense[:corte], color="#10B981", alpha=0.12)
+        ax.plot(x_slice, y_ruim_slice, color="#EF4444", linewidth=6.5, label=serie_ruim_nome)
+        ax.fill_between(x_slice, 0.0, y_ruim_slice, color="#EF4444", alpha=0.14)
+
+        ax.plot(x_slice, y_boa_slice, color="#10B981", linewidth=6.0, label=serie_boa_nome)
+        ax.fill_between(x_slice, 0.0, y_boa_slice, color="#10B981", alpha=0.12)
 
         # Ponto final com rótulo ao vivo
         ax.scatter([x_dense[corte - 1]], [y_ruim_dense[corte - 1]], color="#EF4444", s=160, zorder=5)
@@ -375,7 +379,7 @@ def renderizar_grafico_cinetico(
             fontsize=18,
         )
 
-        fig.savefig(pasta_tmp / f"frame_{i:04d}.png", facecolor="#0B0F17")
+        fig.savefig(str(pasta_tmp / f"frame_{i:04d}.png"), facecolor="#0B0F17")
 
     plt.close(fig)
     saida = _codificar_frames_para_mp4(pasta_tmp, caminho_saida)
@@ -559,14 +563,21 @@ def montar_cenas_infografico_v3(
         print(f"    [AVISO v3] Falha ao renderizar card fatura: {exc}")
 
     try:
-        graf = dados_visuais.get("grafico") if isinstance(dados_visuais.get("grafico"), dict) else {}
+        raw_graf = dados_visuais.get("grafico")
+        graf: dict[str, Any] = raw_graf if isinstance(raw_graf, dict) else {}
+        raw_labels = graf.get("labels")
+        labels_graf = raw_labels if isinstance(raw_labels, list) and raw_labels else ["Mês 1", "Mês 4", "Mês 8", "Mês 12"]
+        raw_ruim = graf.get("serie_ruim")
+        serie_ruim_graf = raw_ruim if isinstance(raw_ruim, list) and raw_ruim else [5000, 8200, 13100, 18420]
+        raw_boa = graf.get("serie_boa")
+        serie_boa_graf = raw_boa if isinstance(raw_boa, list) and raw_boa else [5000, 5180, 5370, 5580]
         c3 = renderizar_grafico_cinetico(
             titulo=str(graf.get("titulo", "ARMADILHA VS. ALTERNATIVA")),
-            labels=[str(x) for x in (graf.get("labels") or ["Mês 1", "Mês 4", "Mês 8", "Mês 12"])],
+            labels=[str(x) for x in labels_graf],
             serie_ruim_nome=str(graf.get("serie_ruim_nome", "Juros do Banco")),
-            serie_ruim=[float(x) for x in (graf.get("serie_ruim") or [5000, 8200, 13100, 18420])],
+            serie_ruim=[float(x) for x in serie_ruim_graf],
             serie_boa_nome=str(graf.get("serie_boa_nome", "Tesouro Selic")),
-            serie_boa=[float(x) for x in (graf.get("serie_boa") or [5000, 5180, 5370, 5580])],
+            serie_boa=[float(x) for x in serie_boa_graf],
             caminho_saida=os.path.join(pasta_temp, "v3_03_grafico.mp4"),
             duracao=5.5 if formato == "shorts" else 7.5,
             formato=formato,
@@ -576,7 +587,8 @@ def montar_cenas_infografico_v3(
         print(f"    [AVISO v3] Falha ao renderizar gráfico cinético: {exc}")
 
     try:
-        sp = dados_visuais.get("split_card") if isinstance(dados_visuais.get("split_card"), dict) else {}
+        raw_sp = dados_visuais.get("split_card")
+        sp: dict[str, Any] = raw_sp if isinstance(raw_sp, dict) else {}
         c4 = renderizar_split_card(
             ruim_titulo=str(sp.get("ruim_titulo", "O BANCO LEVA")),
             ruim_valor=str(sp.get("ruim_valor", "R$ 13.420")),
