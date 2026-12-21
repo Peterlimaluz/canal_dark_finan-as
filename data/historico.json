@@ -628,6 +628,26 @@
         "pixabay_44860"
       ],
       "atualizado_em": "2026-12-21T10:17:49.726337"
+    },
+    "shorts_20261221_103115": {
+      "formato": "shorts",
+      "titulo": "Financiar um Imóvel de R$ 400 Mil Custa Mais do Que Você Imagina",
+      "status": "postado",
+      "youtube_id": "TSpzxWOIExs",
+      "url_youtube": "https://youtu.be/TSpzxWOIExs",
+      "clipes_ids": [
+        "pixabay_148501",
+        "pixabay_49815",
+        "pixabay_1694",
+        "pixabay_180386",
+        "pixabay_215302",
+        "pixabay_1643",
+        "pixabay_14385",
+        "pixabay_31820",
+        "pixabay_21116",
+        "pixabay_107"
+      ],
+      "atualizado_em": "2026-12-21T10:32:33.659996"
     }
   },
   "clipes_usados": {
@@ -3353,6 +3373,76 @@
       "query": "business suit walking city night",
       "pagina_origem": "https://pixabay.com/videos/id-44860/",
       "usado_em": "2026-12-21T10:17:49.722811"
+    },
+    "pixabay_148501": {
+      "fonte": "pixabay",
+      "id": "148501",
+      "query": "stock market chart dark",
+      "pagina_origem": "https://pixabay.com/videos/id-148501/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_49815": {
+      "fonte": "pixabay",
+      "id": "49815",
+      "query": "trading graphs monitor dark",
+      "pagina_origem": "https://pixabay.com/videos/id-49815/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_1694": {
+      "fonte": "pixabay",
+      "id": "1694",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-1694/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_180386": {
+      "fonte": "pixabay",
+      "id": "180386",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-180386/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_215302": {
+      "fonte": "pixabay",
+      "id": "215302",
+      "query": "skyscrapers financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-215302/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_1643": {
+      "fonte": "pixabay",
+      "id": "1643",
+      "query": "stock market chart dark",
+      "pagina_origem": "https://pixabay.com/videos/id-1643/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_14385": {
+      "fonte": "pixabay",
+      "id": "14385",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-14385/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_31820": {
+      "fonte": "pixabay",
+      "id": "31820",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-31820/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_21116": {
+      "fonte": "pixabay",
+      "id": "21116",
+      "query": "business suit walking city night",
+      "pagina_origem": "https://pixabay.com/videos/id-21116/",
+      "usado_em": "2026-12-21T10:32:33.656281"
+    },
+    "pixabay_107": {
+      "fonte": "pixabay",
+      "id": "107",
+      "query": "stock market chart dark",
+      "pagina_origem": "https://pixabay.com/videos/id-107/",
+      "usado_em": "2026-12-21T10:32:33.656281"
     }
   },
   "roteiros_usados": [
