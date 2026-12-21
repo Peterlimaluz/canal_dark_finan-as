@@ -1,0 +1,14 @@
+# Subsolo Financeiro — Motor v3 Infográfico Noir
+
+## O que mudou nesta atualização v3
+1. **Frame 0 com Contador Animado em `R$` (`src/gerador_infografico.py`)**: prende o olhar nos primeiros 1,5s mesmo com o celular no mudo (sem abrir com prédios genéricos ou notas de dólar).
+2. **Card Fatura / Alerta Banco Central**: recorte editorial escuro com marca-texto animado no número-chave.
+3. **Gráfico Cinético no Matplotlib**: desenha a curva animada em modo escuro (vermelho para perda/juros vs. esmeralda para alternativa) direto em Python + FFmpeg.
+4. **Split-Card Comparativo + Filtro Noir no B-roll**: qualquer B-roll de apoio entra escurecido (`contrast=1.22, saturation=0.35, vignette`) e sem áudio original.
+5. **Títulos Virais Curtos (≤48 caracteres) e Shorts de 22–34s (`src/gerador_roteiro.py` + `config/nicho.json`)**: bloqueia títulos secos de calculadora e ajusta a cota de recuperação para **1 Short/dia** (`max_shorts_dia: 1`).
+
+## Como aplicar no repositório `canal_dark_finan-as`
+1. Extraia este ZIP na raiz do repositório `canal_dark_finan-as` substituindo `main.py`, `requirements.txt`, `config/nicho.json`, `src/gerador_roteiro.py` e adicionando `src/gerador_infografico.py`.
+2. Instale as novas dependências locais se quiser testar no PC: `pip install -r requirements.txt`.
+3. Teste sem subir pro YouTube: `python main.py --modo short --dry-run` (o vídeo sai em `temp/`).
+4. **Protocolo de recuperação:** coloque os 4 vídeos estoicos antigos como **Não Listado** no YouTube Studio, deixe 48h sem disparos em rajada e retome com 1 Short/dia entre 18h e 22h.

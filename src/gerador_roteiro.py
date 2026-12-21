@@ -1,7 +1,21 @@
+"""
+Gerador de roteiro e dados visuais v3 para o Subsolo Financeiro (Gemini + fallback Groq).
+
+Espelhado nos formatos de alta retenção de Elementar, Investidor Sardinha e Me Poupe!:
+- Títulos curtos (≤48 caracteres) com inimigo, aversão à perda ou contraste (zero tom de calculadora).
+- Shorts enxutos de 55–85 palavras (~22–34 segundos) com loop verbal no final.
+- Entrega JSON estruturado com `dados_visuais` para o Motor v3 Infográfico Noir.
+"""
+
+from __future__ import annotations
+
 import json
 import os
+import random
 import re
 import time
+from typing import Any
+
 import requests
 
 MODELOS_GEMINI = [
@@ -17,14 +31,7 @@ MODELOS_GROQ = [
 ]
 
 
-def _obter_modelos_gemini() -> list[str]:
-    modelo_env = os.getenv("GEMINI_MODEL", "").strip()
-    if modelo_env:
-        return [modelo_env] + [m for m in MODELOS_GEMINI if m != modelo_env]
-    return list(MODELOS_GEMINI)
-
-
-def _extrair_json(texto: str) -> dict:
+def _extrair_json(texto: str) -> dict[str, Any]:
     limpo = texto.strip()
     bloco = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", limpo, re.DOTALL)
     if bloco:
@@ -32,141 +39,129 @@ def _extrair_json(texto: str) -> dict:
     inicio = limpo.find("{")
     fim = limpo.rfind("}")
     if inicio != -1 and fim != -1 and fim > inicio:
-        limpo = limpo[inicio:fim + 1]
-    return json.loads(limpo)
+        limpo = limpo[inicio : fim + 1]
+    dados = json.loads(limpo)
+    return dados if isinstance(dados, dict) else {}
 
 
-def _montar_prompt(cfg: dict, formato: str, titulos_ja_usados: list[str] | None) -> str:
-    canal_nome = cfg["canal"]["nome"]
-    nicho = cfg["canal"]["nicho"]
-    roteiro_cfg = cfg.get("roteiro", {})
-    eh_short = formato == "shorts"
+def _montar_prompt_v3(cfg: dict[str, Any], formato: str, titulos_ja_usados: list[str]) -> str:
+    rot_cfg = cfg.get("roteiro", {})
+    pilares = rot_cfg.get("pilares") or ["armadilha_bancos_cartoes", "duelo_rendimentos_brasil"]
+    pilar = random.choice(pilares)
+
+    if formato == "shorts":
+        min_p = int(rot_cfg.get("palavras_short_min", 55))
+        max_p = int(rot_cfg.get("palavras_short_max", 85))
+        instrucao_duracao = (
+            f"Roteiro CURTO e elétrico de {min_p} a {max_p} palavras (duração alvo: 22 a 34 segundos). "
+            "Primeira frase precisa ser um choque financeiro imediato com número em R$ (zero saudação). "
+            "Feche com uma pergunta curta e polarizadora para gerar comentários."
+        )
+    else:
+        min_p = int(rot_cfg.get("palavras_longo_min", 520))
+        max_p = int(rot_cfg.get("palavras_longo_max", 750))
+        instrucao_duracao = (
+            f"Roteiro investigativo de {min_p} a {max_p} palavras estilo mini-documentário "
+            "(como Elementar e How Money Works): gancho de tensão, mecanismo oculto dos bancos/juros, "
+            "contas reais em R$ e ação prática."
+        )
 
     evitar = ""
     if titulos_ja_usados:
-        lista = "\n".join(f"- {t}" for t in titulos_ja_usados[-30:])
-        evitar = (
-            f"\nNÃO repita nem crie variações parecidas com estes títulos já publicados:\n{lista}\n"
-        )
-
-    diretrizes_nicho = roteiro_cfg.get("diretrizes", "").strip()
-    exemplos_titulo = roteiro_cfg.get("exemplos_titulo", [])
-    palavras_evitar = roteiro_cfg.get(
-        "palavras_evitar_titulo",
-        ["oculto", "oculta", "secreto", "secreta", "misterioso", "silencioso", "silenciosa"],
-    )
-
-    bloco_nicho = ""
-    if diretrizes_nicho:
-        bloco_nicho += f"\nDIRETRIZES ESPECÍFICAS DESTE CANAL:\n{diretrizes_nicho}\n"
-    if exemplos_titulo:
-        ex_str = "\n".join(f"- {e}" for e in exemplos_titulo)
-        bloco_nicho += f"\nESTILOS DE TÍTULO QUE FUNCIONAM BEM NESTE CANAL (use como inspiração de formato, nunca copie):\n{ex_str}\n"
-
-    if eh_short:
-        regras_tamanho = (
-            "Formato: YouTube Shorts (30 a 42 segundos de fala).\n"
-            "Escreva entre 75 e 105 palavras na narração.\n"
-            "Abra nos primeiros 2 segundos com uma frase direta, concreta e impossível de ignorar."
-        )
-    else:
-        regras_tamanho = (
-            "Formato: Vídeo longo de YouTube (3 a 5 minutos de fala).\n"
-            "Escreva entre 480 e 720 palavras na narração, dividido em: gancho forte, "
-            "3 blocos de desenvolvimento com exemplos concretos/reais e fechamento memorável."
-        )
+        lista = "\n".join(f"- {t}" for t in titulos_ja_usados[-35:])
+        evitar = f"\nNÃO repita nem crie variações parecidas com estes títulos já publicados:\n{lista}\n"
 
     return (
-        f"Você é roteirista sênior de canais dark de altíssima retenção no YouTube Brasil.\n"
-        f"Canal: {canal_nome}\n"
-        f"Nicho: {nicho}\n"
-        f"Idioma: Português do Brasil impecável (use acentuação correta sempre, tom natural, zero clichês robóticos).\n"
-        f"{regras_tamanho}\n"
-        f"{bloco_nicho}"
+        "Você é roteirista chefe do canal brasileiro 'Subsolo Financeiro' "
+        "(estilo investigativo de finanças pessoais no Brasil, inspirado em Elementar, Investidor Sardinha e Me Poupe!).\n"
+        f"Pilar obrigatório deste episódio: {pilar}.\n"
+        f"{instrucao_duracao}\n"
         f"{evitar}\n"
-        f"REGRAS OBRIGATÓRIAS DE QUALIDADE:\n"
-        f"- EVITE usar palavras gastas no título como: {', '.join(palavras_evitar)}. Prefira títulos específicos, concretos e curiosos.\n"
-        f"- O título deve ter no máximo 72 caracteres, acentuação perfeita, sem aspas, sem hashtags e sem símbolos < ou >.\n"
-        f"- A descrição deve ter 2 a 3 frases originais de SEO resumindo o assunto exato deste vídeo (sem < ou >).\n"
-        f"- O campo 'texto_thumb' deve ter EXATAMENTE 2 a 4 palavras curtas em MAIÚSCULAS para capa de vídeo (ex: 'PERDA DE R$ 1.800' ou 'SALMO 91 HOJE').\n"
-        f"- A narração deve ser texto corrido pronto para voz em áudio (sem [corte], sem asteriscos, sem emojis, sem listas numeradas).\n"
-        f"- Responda APENAS com um JSON válido neste formato exato:\n"
-        f'{{"titulo": "...", "descricao": "...", "texto_thumb": "...", "narracao": "..."}}'
+        "REGRAS OBRIGATÓRIAS DE TÍTULO E ROTEIRO:\n"
+        "- TÍTULO: máximo 48 caracteres (para não cortar no celular), sem hashtags, sem aspas, sem < ou >. "
+        "PROIBIDO começar com 'Quanto custa', 'O custo real', 'Quanto R$' ou 'Como funciona'. "
+        "Use tensão, inimigo ou choque real (ex: 'O Botão do Cartão Que Triplica Sua Dívida', "
+        "'Por Que o Banco Ama Quem Paga o Mínimo', 'Você Paga 2 Carros e Só Leva 1').\n"
+        "- TEXTO DA CAPA (texto_thumb): 2 a 4 palavras impactantes em MAIÚSCULAS.\n"
+        "- DESCRIÇÃO: 2 frases curtas em PT-BR com gancho para comentários.\n"
+        "- DADOS VISUAIS (dados_visuais): números reais e coerentes em Reais (R$) com o roteiro para gerar "
+        "contador animado, card de fatura, gráfico comparativo (4 pontos) e split-card.\n"
+        "Responda APENAS com JSON válido exatamente neste esquema:\n"
+        "{\n"
+        '  "titulo": "...",\n'
+        '  "texto_thumb": "BANCO LUCRA",\n'
+        '  "descricao": "...",\n'
+        '  "roteiro": "...",\n'
+        '  "dados_visuais": {\n'
+        '    "valor_inicial": 5000,\n'
+        '    "valor_final": 18420,\n'
+        '    "eh_perda": true,\n'
+        '    "rotulo_topo": "ROTATIVO EM 12 MESES",\n'
+        '    "rotulo_base": "O que o banco cobra quando você paga só o mínimo",\n'
+        '    "fatura_cabecalho": "BANCO CENTRAL · JUROS ROTATIVOS",\n'
+        '    "fatura_manchete": "Sua dívida dobra antes do fim do ano sem você perceber",\n'
+        '    "fatura_destaque": "430% AO ANO",\n'
+        '    "grafico": {\n'
+        '      "titulo": "ROTATIVO VS. TESOURO SELIC",\n'
+        '      "labels": ["Mês 1", "Mês 4", "Mês 8", "Mês 12"],\n'
+        '      "serie_ruim_nome": "Rotativo",\n'
+        '      "serie_ruim": [5000, 8200, 13100, 18420],\n'
+        '      "serie_boa_nome": "Selic",\n'
+        '      "serie_boa": [5000, 5180, 5370, 5580]\n'
+        '    },\n'
+        '    "split_card": {\n'
+        '      "ruim_titulo": "O BANCO LEVA",\n'
+        '      "ruim_valor": "R$ 13.420",\n'
+        '      "bom_titulo": "SUA COMPRA",\n'
+        '      "bom_valor": "R$ 5.000"\n'
+        '    }\n'
+        '  }\n'
+        "}"
     )
 
 
-def _validar_resposta(dados: dict) -> tuple[str | None, str | None, str | None, str | None]:
-    titulo = str(dados.get("titulo", "")).strip().strip('"').strip("'")
-    narracao = str(dados.get("narracao", "")).strip()
-    descricao = str(dados.get("descricao", "")).strip()
-    texto_thumb = str(dados.get("texto_thumb", "")).strip().upper()
-
-    if not titulo or len(narracao.split()) < 40:
-        return None, None, None, None
-    if not texto_thumb:
-        texto_thumb = " ".join(titulo.split()[:3]).upper()
-    return titulo, narracao, descricao or None, texto_thumb[:32]
-
-
-def _chamar_gemini(prompt: str) -> tuple[str | None, str | None, str | None, str | None]:
+def _chamar_gemini(prompt: str) -> dict[str, Any] | None:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
-        return None, None, None, None
-
+        return None
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.9,
-            "responseMimeType": "application/json",
-        },
+        "generationConfig": {"temperature": 0.85, "responseMimeType": "application/json"},
     }
-
-    for modelo in _obter_modelos_gemini():
+    for modelo in MODELOS_GEMINI:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
         for tentativa in range(1, 4):
             try:
                 resp = requests.post(url, params={"key": api_key}, json=payload, timeout=50)
                 if resp.status_code == 404:
-                    print(f"    [AVISO Gemini] Modelo {modelo} indisponível (404). Testando próximo...")
                     break
                 if resp.status_code in (429, 500, 503):
-                    espera = 6 * tentativa
-                    print(f"    [AVISO Gemini] {modelo} HTTP {resp.status_code} (tentativa {tentativa}/3). Aguardando {espera}s...")
-                    time.sleep(espera)
+                    time.sleep(5 * tentativa)
                     continue
                 if resp.status_code != 200:
-                    print(f"    [AVISO Gemini] {modelo} HTTP {resp.status_code}: {resp.text[:160]}")
                     break
-
-                cand = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                res = _validar_resposta(_extrair_json(cand))
-                if res[0]:
-                    print(f"    [OK] Roteiro único gerado via Gemini ({modelo}).")
-                    return res
-            except Exception as e:
-                print(f"    [AVISO Gemini] Erro em {modelo} (tentativa {tentativa}/3): {e}")
-                time.sleep(4 * tentativa)
-
-    return None, None, None, None
+                txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                dados = _extrair_json(txt)
+                if dados.get("titulo") and dados.get("roteiro"):
+                    print(f"    [OK] Pacote roteiro + infográficos gerado via Gemini ({modelo}).")
+                    return dados
+            except Exception:
+                time.sleep(3 * tentativa)
+    return None
 
 
-def _chamar_groq(prompt: str) -> tuple[str | None, str | None, str | None, str | None]:
+def _chamar_groq(prompt: str) -> dict[str, Any] | None:
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
-        return None, None, None, None
-
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-    }
-
+        return None
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     for modelo in MODELOS_GROQ:
         payload = {
             "model": modelo,
-            "temperature": 0.85,
+            "temperature": 0.8,
             "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": "Você responde estritamente com JSON válido em Português do Brasil."},
+                {"role": "system", "content": "Responda apenas com JSON válido em Português do Brasil."},
                 {"role": "user", "content": prompt},
             ],
         }
@@ -178,37 +173,51 @@ def _chamar_groq(prompt: str) -> tuple[str | None, str | None, str | None, str |
                 timeout=40,
             )
             if resp.status_code != 200:
-                print(f"    [AVISO Groq] {modelo} HTTP {resp.status_code}: {resp.text[:160]}")
                 continue
-            conteudo = resp.json()["choices"][0]["message"]["content"]
-            res = _validar_resposta(_extrair_json(conteudo))
-            if res[0]:
-                print(f"    [OK] Roteiro único gerado via Groq fallback ({modelo}).")
-                return res
-        except Exception as e:
-            print(f"    [AVISO Groq] Erro em {modelo}: {e}")
+            dados = _extrair_json(resp.json()["choices"][0]["message"]["content"])
+            if dados.get("titulo") and dados.get("roteiro"):
+                print(f"    [OK] Pacote roteiro + infográficos gerado via Groq ({modelo}).")
+                return dados
+        except Exception:
+            continue
+    return None
 
-    return None, None, None, None
+
+def gerar_pacote_infografico_v3(
+    cfg: dict[str, Any],
+    formato: str = "shorts",
+    titulos_ja_usados: list[str] | None = None,
+) -> dict[str, Any] | None:
+    """Retorna dicionário completo com título, roteiro, descrição, thumb e dados_visuais."""
+    prompt = _montar_prompt_v3(cfg, formato=formato, titulos_ja_usados=titulos_ja_usados or [])
+    dados = _chamar_gemini(prompt) or _chamar_groq(prompt)
+    if not dados:
+        return None
+    titulo = str(dados.get("titulo", "")).strip().strip('"').strip("'")[:60]
+    roteiro = str(dados.get("roteiro", "")).strip()
+    if not titulo or not roteiro:
+        return None
+    dados["titulo"] = titulo
+    dados["roteiro"] = roteiro
+    dados["descricao"] = str(dados.get("descricao", "")).strip()
+    dados["texto_thumb"] = str(dados.get("texto_thumb", "")).strip() or " ".join(titulo.split()[:3]).upper()
+    if not isinstance(dados.get("dados_visuais"), dict):
+        dados["dados_visuais"] = {}
+    return dados
 
 
 def gerar_roteiro_automatico(
-    cfg: dict,
+    cfg: dict[str, Any],
     formato: str = "shorts",
     titulos_ja_usados: list[str] | None = None,
 ) -> tuple[str | None, str | None, str | None, str | None]:
-    """
-    Gera (titulo, narracao, descricao_unica, texto_thumb) via Gemini,
-    com fallback automático para Groq (Llama 3.3) se o Gemini der 503/timeout.
-    """
-    prompt = _montar_prompt(cfg, formato, titulos_ja_usados)
-
-    res = _chamar_gemini(prompt)
-    if res[0]:
-        return res
-
-    print("    [INFO] Gemini indisponível nesta execução; acionando fallback Groq...")
-    res_groq = _chamar_groq(prompt)
-    if res_groq[0]:
-        return res_groq
-
-    return None, None, None, None
+    """Compatibilidade direta com chamadas antigas do motor v2."""
+    pacote = gerar_pacote_infografico_v3(cfg, formato=formato, titulos_ja_usados=titulos_ja_usados)
+    if not pacote:
+        return None, None, None, None
+    return (
+        pacote["titulo"],
+        pacote["roteiro"],
+        pacote["descricao"],
+        pacote["texto_thumb"],
+    )
