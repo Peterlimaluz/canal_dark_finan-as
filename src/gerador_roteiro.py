@@ -1,10 +1,11 @@
 """
-Gerador de roteiro e dados visuais v3 para o Subsolo Financeiro (Gemini + fallback Groq).
+Gerador de roteiro e dados visuais v3.1 — Subsolo Financeiro (Fatos Reais Brasil · Dez/2026).
 
-Espelhado nos formatos de alta retenção de Elementar, Investidor Sardinha e Me Poupe!:
-- Títulos curtos (≤48 caracteres) com inimigo, aversão à perda ou contraste (zero tom de calculadora).
-- Shorts enxutos de 55–85 palavras (~22–34 segundos) com loop verbal no final.
-- Entrega JSON estruturado com `dados_visuais` para o Motor v3 Infográfico Noir.
+Destaques desta atualização:
+- Injeta dados oficiais reais do Brasil (Banco Central, Receita Federal, Serasa, IBGE/Focus)
+  nos roteiros e no catálogo de fallback para acabar com vídeos repetitivos de "financiar imóvel/carro".
+- Bloqueia temas batidos/duplicados (ex.: 3x imóvel de R$ 300 mil) e qualquer sobra de estoicismo.
+- Entrega JSON estruturado com `dados_visuais` compatível com `src/gerador_infografico.py` (v3).
 """
 
 from __future__ import annotations
@@ -13,22 +14,226 @@ import json
 import os
 import random
 import re
-import time
 from typing import Any
 
 import requests
 
 MODELOS_GEMINI = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.5-flash",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite",
+    "gemini-3.5-flash-lite",
 ]
 
 MODELOS_GROQ = [
     "llama-3.3-70b-versatile",
     "llama-3.1-8b-instant",
 ]
+
+# Fatos reais verificados (fontes oficiais: Banco Central, Receita Federal/gov.br, Serasa, IBGE/Focus — Dez/2026)
+FATOS_REAIS_BRASIL_2026: list[str] = [
+    "Taxa Selic em 13,75% ao ano (mantida pelo Copom em 09/12/2026, após cair de 15,00% no início de 2026).",
+    "IPCA acumulado de jan a nov/2026 em 4,47% (novembro +0,36%), dólar Focus em R$ 5,68 e PIB do 3T26 em -0,4%.",
+    "83,9 milhões de brasileiros inadimplentes segundo a Serasa (50,5% mulheres; alta de 7 p.p. entre maiores de 60 anos em 10 anos).",
+    "9,47 milhões de empresas (CNPJs) negativadas no Brasil em out/2026, somando R$ 254,2 bilhões (média de R$ 26,8 mil por empresa).",
+    "Juros reais do rotativo do cartão no Banco Central (25/11 a 01/12/2026): BB 319,70% a.a., Nubank 349,01% a.a., Bradesco 375,63% a.a., Itaú 382,74% a.a. e até 443,67% a.a.",
+    "Nova Tabela do IR 2026 (Receita Federal): isenção total até R$ 5.000/mês (economia de até R$ 312,89/mês), desconto parcial até R$ 7.350/mês e IRPF Mínimo de até 10% acima de R$ 600 mil/ano.",
+]
+
+TERMOS_BANIDOS_DUPLICADOS = [
+    "marco aurélio",
+    "marco aurelio",
+    "epicteto",
+    "sêneca",
+    "seneca",
+    "estoic",
+    "regra dos 5 segundos",
+]
+
+# Catálogo pronto de fallback com dados reais do Brasil (para nunca cair em tema vazio ou repetido)
+CATALOGO_FALLBACK_BRASIL_SHORTS: list[dict[str, Any]] = [
+    {
+        "titulo": "Itaú 382%, Nubank 349%: o rotativo real no BC",
+        "texto_thumb": "382% AO ANO",
+        "descricao": (
+            "Dados oficiais do Banco Central (25/11 a 01/12/2026) sobre as taxas anuais do rotativo do cartão "
+            "de crédito nos principais bancos do Brasil. Comente qual banco cobra mais caro no seu app."
+        ),
+        "roteiro": (
+            "O Banco Central divulgou quanto os maiores bancos cobram no rotativo do cartão agora no fim de 2026. "
+            "Banco do Brasil em trezentos e dezenove por cento ao ano. Nubank em trezentos e quarenta e nove. "
+            "Bradesco em trezentos e setenta e cinco. Itaú em trezentos e oitenta e dois por cento ao ano. "
+            "Quando você paga só o mínimo, o juro vira uma bola de neve. "
+            "Você já conferiu a taxa do seu cartão?"
+        ),
+        "dados_visuais": {
+            "valor_inicial": 1000,
+            "valor_final": 4827,
+            "rotulo_topo": "BANCO CENTRAL · DEZ/2026",
+            "rotulo_base": "R$ 1.000 a 382,74% a.a. (sem teto)",
+            "eh_perda": True,
+            "fatura_cabecalho": "ROTATIVO DO CARTÃO · BCB",
+            "fatura_manchete": "Itaú 382,74% · Bradesco 375,63% · Nubank 349,01%",
+            "fatura_destaque": "ATÉ 443% A.A.",
+            "grafico": {
+                "titulo": "ROTATIVO NO BRASIL (A.A.)",
+                "labels": ["BB", "Nubank", "Bradesco", "Itaú"],
+                "serie_ruim_nome": "Taxa Rotativo (% a.a.)",
+                "serie_ruim": [319.7, 349.0, 375.6, 382.7],
+                "serie_boa_nome": "Selic (% a.a.)",
+                "serie_boa": [13.75, 13.75, 13.75, 13.75],
+            },
+            "split_card": {
+                "ruim_titulo": "ROTATIVO ITAÚ",
+                "ruim_valor": "382,74% a.a.",
+                "bom_titulo": "TAXA SELIC",
+                "bom_valor": "13,75% a.a.",
+            },
+        },
+    },
+    {
+        "titulo": "83,9 milhões no vermelho: o choque da Serasa",
+        "texto_thumb": "83,9 MILHÕES",
+        "descricao": (
+            "Levantamento da Serasa em 2026 mostra recorde de inadimplência no Brasil e mudança de perfil "
+            "entre mulheres e maiores de 60 anos. Conteúdo educativo baseado em dados públicos."
+        ),
+        "roteiro": (
+            "Oitenta e três vírgula nove milhões de brasileiros estão negativados. "
+            "Mas o dado que quase ninguém comenta da Serasa em 2026 é quem mais entrou nessa conta: "
+            "as mulheres passaram a ser maioria, com cinquenta vírgula cinco por cento, e a fatia de pessoas "
+            "acima de sessenta anos saltou sete pontos percentuais em dez anos. "
+            "Com Selic em treze vírgula setenta e cinco por cento, crédito virou complemento de salário. "
+            "Qual conta mais pesa hoje?"
+        ),
+        "dados_visuais": {
+            "valor_inicial": 60,
+            "valor_final": 83.9,
+            "rotulo_topo": "SERASA BRASIL · 2026",
+            "rotulo_base": "Milhões de brasileiros negativados",
+            "eh_perda": True,
+            "fatura_cabecalho": "MAPA DA INADIMPLÊNCIA",
+            "fatura_manchete": "42% dos endividados já estavam nessa há 10 anos",
+            "fatura_destaque": "83,9 MILHÕES",
+            "grafico": {
+                "titulo": "EMPRESAS NEGATIVADAS (BI R$)",
+                "labels": ["Out/25", "Fev/26", "Jun/26", "Out/26"],
+                "serie_ruim_nome": "Dívidas CNPJs (R$ bi)",
+                "serie_ruim": [204.8, 221.0, 238.5, 254.2],
+                "serie_boa_nome": "Referência Base",
+                "serie_boa": [204.8, 204.8, 204.8, 204.8],
+            },
+            "split_card": {
+                "ruim_titulo": "PESSOAS NEGAT.",
+                "ruim_valor": "83,9 milhões",
+                "bom_titulo": "MÉDIA POR CNPJ",
+                "bom_valor": "R$ 26,8 mil",
+            },
+        },
+    },
+    {
+        "titulo": "IR zero até R$ 5 mil: quem sobra com mais",
+        "texto_thumb": "ISENÇÃO R$ 5 MIL",
+        "descricao": (
+            "Como funciona a nova tabela do Imposto de Renda de 2026 segundo a Receita Federal: "
+            "isenção total até R$ 5.000 e desconto parcial até R$ 7.350 por mês."
+        ),
+        "roteiro": (
+            "Com a nova tabela do Imposto de Renda em 2026, quem ganha até cinco mil reais por mês "
+            "ficou totalmente isento — uma economia de até trezentos e doze reais e oitenta e nove centavos por mês. "
+            "Entre cinco mil e sete mil trezentos e cinquenta, existe desconto parcial. "
+            "Em um ano, isso passa de dois mil e seiscentos reais livres. "
+            "Você usaria esse dinheiro para sair das dívidas ou investir?"
+        ),
+        "dados_visuais": {
+            "valor_inicial": 0,
+            "valor_final": 2694,
+            "rotulo_topo": "RECEITA FEDERAL · IR 2026",
+            "rotulo_base": "Economia anual até R$ 5 mil/mês",
+            "eh_perda": False,
+            "fatura_cabecalho": "NOVA TABELA DO IR 2026",
+            "fatura_manchete": "Isenção total até R$ 5.000 e desconto até R$ 7.350",
+            "fatura_destaque": "R$ 312,89/MÊS",
+            "grafico": {
+                "titulo": "ECONOMIA ACUMULADA (R$)",
+                "labels": ["Mês 3", "Mês 6", "Mês 9", "Mês 12"],
+                "serie_ruim_nome": "Imposto Antigo",
+                "serie_ruim": [938, 1877, 2816, 3754],
+                "serie_boa_nome": "Novo IR (Isento)",
+                "serie_boa": [0, 0, 0, 0],
+            },
+            "split_card": {
+                "ruim_titulo": "ANTES (LIMITE)",
+                "ruim_valor": "R$ 2.428",
+                "bom_titulo": "AGORA (2026)",
+                "bom_valor": "R$ 5.000",
+            },
+        },
+    },
+]
+
+CATALOGO_FALLBACK_BRASIL_LONGO: list[dict[str, Any]] = [
+    {
+        "titulo": "A armadilha real dos juros de 13,75% no Brasil",
+        "texto_thumb": "SELIC 13,75%",
+        "descricao": (
+            "Mini-documentário sobre o impacto real da Selic em 13,75% a.a. (Copom dez/2026), "
+            "a dívida recorde de 83,9 milhões de brasileiros e 9,47 milhões de CNPJs, e as taxas "
+            "oficiais do rotativo divulgadas pelo Banco Central."
+        ),
+        "roteiro": (
+            "Em dezembro de 2026, o Banco Central manteve a taxa Selic em treze vírgula setenta e cinco por cento ao ano. "
+            "Para muita gente, isso parece apenas um número frio de jornal. Mas na prática ele explica por que "
+            "oitenta e três vírgula nove milhões de brasileiros e nove vírgula quarenta e sete milhões de empresas "
+            "terminaram o ano negativados. "
+            "Quando o juro básico fica perto de quatorze por cento ao ano, o crédito comercial explode. "
+            "Os dados oficiais do Banco Central publicados no fim de novembro de 2026 mostram o rotativo do cartão "
+            "em trezentos e dezenove vírgula sete por cento ao ano no Banco do Brasil, trezentos e quarenta e nove "
+            "no Nubank, trezentos e setenta e cinco no Bradesco e trezentos e oitenta e dois vírgula setenta e quatro "
+            "no Itaú — chegando a mais de quatrocentos e quarenta e três por cento em financeiras menores. "
+            "Enquanto isso, a inflação oficial acumulada entre janeiro e novembro de 2026 marcou quatro vírgula "
+            "quarenta e sete por cento, o dólar projetado no Focus ficou em cinco reais e sessenta e oito centavos "
+            "e o PIB do terceiro trimestre recuou zero vírgula quatro por cento. "
+            "É esse choque entre renda apertada e juro altíssimo que faz quarenta e dois por cento dos inadimplentes "
+            "atuais já terem passado pela mesma situação dez anos atrás, segundo a Serasa. "
+            "No lado das empresas, a dívida média por CNPJ chegou a vinte e seis mil e oitocentos reais, somando "
+            "duzentos e cinquenta e quatro vírgula dois bilhões de reais em aberto. "
+            "E onde está o alívio real em 2026? A nova tabela do Imposto de Renda isentou quem ganha até cinco mil "
+            "reais por mês, liberando até trezentos e doze reais e oitenta e nove centavos por mês no orçamento — "
+            "um dinheiro que, usado para quitar dívida cara primeiro ou montar reserva acima da inflação, muda "
+            "completamente o jogo em doze meses. "
+            "Antes de assumir qualquer parcelamento longo em 2027, olhe sempre o Custo Efetivo Total e compare "
+            "com a Selic em treze vírgula setenta e cinco por cento."
+        ),
+        "dados_visuais": {
+            "valor_inicial": 13.75,
+            "valor_final": 382.74,
+            "rotulo_topo": "SELIC VS ROTATIVO · DEZ/2026",
+            "rotulo_base": "Diferença real no Banco Central",
+            "eh_perda": True,
+            "fatura_cabecalho": "CENÁRIO BRASIL · DEZ/2026",
+            "fatura_manchete": "83,9 mi negativados e 9,47 mi de CNPJs no vermelho",
+            "fatura_destaque": "R$ 254,2 BI",
+            "grafico": {
+                "titulo": "DÍVIDAS DE EMPRESAS (R$ BI)",
+                "labels": ["Out/25", "Fev/26", "Jun/26", "Out/26"],
+                "serie_ruim_nome": "Total Negativado (R$ bi)",
+                "serie_ruim": [204.8, 221.0, 238.5, 254.2],
+                "serie_boa_nome": "Estabilidade (Base)",
+                "serie_boa": [204.8, 204.8, 204.8, 204.8],
+            },
+            "split_card": {
+                "ruim_titulo": "ROTATIVO MÉDIO",
+                "ruim_valor": "15,18% a.m.",
+                "bom_titulo": "IPCA JAN–NOV/26",
+                "bom_valor": "4,47%",
+            },
+        },
+    }
+]
+
+
+def _as_dict(valor: Any) -> dict[str, Any]:
+    return valor if isinstance(valor, dict) else {}
 
 
 def _extrair_json(texto: str) -> dict[str, Any]:
@@ -44,143 +249,160 @@ def _extrair_json(texto: str) -> dict[str, Any]:
     return dados if isinstance(dados, dict) else {}
 
 
+def _titulo_proibido(titulo: str, titulos_ja_usados: list[str]) -> bool:
+    lower = titulo.lower()
+    if any(t in lower for t in TERMOS_BANIDOS_DUPLICADOS):
+        return True
+    palavras_novas = {p for p in re.findall(r"[a-zà-ú0-9]+", lower) if len(p) >= 4}
+    for antigo in titulos_ja_usados[-25:]:
+        palavras_antigas = {p for p in re.findall(r"[a-zà-ú0-9]+", antigo.lower()) if len(p) >= 4}
+        if palavras_novas and palavras_antigas:
+            inter = len(palavras_novas & palavras_antigas) / max(len(palavras_novas), 1)
+            if inter >= 0.70:
+                return True
+    return False
+
+
 def _montar_prompt_v3(cfg: dict[str, Any], formato: str, titulos_ja_usados: list[str]) -> str:
-    rot_cfg = cfg.get("roteiro", {})
-    pilares = rot_cfg.get("pilares") or ["armadilha_bancos_cartoes", "duelo_rendimentos_brasil"]
+    rot_cfg = _as_dict(cfg.get("roteiro"))
+    raw_pilares = rot_cfg.get("pilares")
+    pilares = [str(p) for p in raw_pilares] if isinstance(raw_pilares, list) and raw_pilares else [
+        "dados_reais_banco_central",
+        "inadimplencia_e_credito_brasil",
+        "nova_tabela_ir_2026",
+        "economia_real_vs_bancos",
+    ]
     pilar = random.choice(pilares)
+    fatos_str = "\n".join(f"- {f}" for f in FATOS_REAIS_BRASIL_2026)
 
     if formato == "shorts":
         min_p = int(rot_cfg.get("palavras_short_min", 55))
         max_p = int(rot_cfg.get("palavras_short_max", 85))
         instrucao_duracao = (
-            f"Roteiro CURTO e elétrico de {min_p} a {max_p} palavras (duração alvo: 22 a 34 segundos). "
-            "Primeira frase precisa ser um choque financeiro imediato com número em R$ (zero saudação). "
-            "Feche com uma pergunta curta e polarizadora para gerar comentários."
+            f"Roteiro CURTO de {min_p} a {max_p} palavras (22 a 34 segundos). "
+            "Abra direto com um número real do Brasil em 2026 (zero saudação). "
+            "Feche com pergunta curta para comentários."
         )
     else:
-        min_p = int(rot_cfg.get("palavras_longo_min", 520))
-        max_p = int(rot_cfg.get("palavras_longo_max", 750))
+        min_p = int(rot_cfg.get("palavras_longo_min", 580))
+        max_p = int(rot_cfg.get("palavras_longo_max", 820))
         instrucao_duracao = (
             f"Roteiro investigativo de {min_p} a {max_p} palavras estilo mini-documentário "
-            "(como Elementar e How Money Works): gancho de tensão, mecanismo oculto dos bancos/juros, "
-            "contas reais em R$ e ação prática."
+            "(inspirado em Elementar e How Money Works): gancho forte nos primeiros 10s, "
+            "explicação dos números reais do Brasil em 2026, impacto no bolso e ação prática."
         )
 
     evitar = ""
     if titulos_ja_usados:
         lista = "\n".join(f"- {t}" for t in titulos_ja_usados[-35:])
-        evitar = f"\nNÃO repita nem crie variações parecidas com estes títulos já publicados:\n{lista}\n"
+        evitar = (
+            "\nNÃO repita nem faça variações parecidas (especialmente 'financiar imóvel 300 mil' ou "
+            "'carro 80 mil') com estes títulos já publicados:\n"
+            f"{lista}\n"
+        )
 
     return (
         "Você é roteirista chefe do canal brasileiro 'Subsolo Financeiro' "
-        "(estilo investigativo de finanças pessoais no Brasil, inspirado em Elementar, Investidor Sardinha e Me Poupe!).\n"
-        f"Pilar obrigatório deste episódio: {pilar}.\n"
+        "(finanças pessoais investigativas focadas no Brasil).\n"
+        f"Pilar obrigatório: {pilar}.\n"
         f"{instrucao_duracao}\n"
+        f"\nUSE APENAS ESTES FATOS REAIS DO BRASIL (DEZ/2026) — NÃO INVENTE DADOS:\n{fatos_str}\n"
         f"{evitar}\n"
-        "REGRAS OBRIGATÓRIAS DE TÍTULO E ROTEIRO:\n"
-        "- TÍTULO: máximo 48 caracteres (para não cortar no celular), sem hashtags, sem aspas, sem < ou >. "
-        "PROIBIDO começar com 'Quanto custa', 'O custo real', 'Quanto R$' ou 'Como funciona'. "
-        "Use tensão, inimigo ou choque real (ex: 'O Botão do Cartão Que Triplica Sua Dívida', "
-        "'Por Que o Banco Ama Quem Paga o Mínimo', 'Você Paga 2 Carros e Só Leva 1').\n"
-        "- TEXTO DA CAPA (texto_thumb): 2 a 4 palavras impactantes em MAIÚSCULAS.\n"
-        "- DESCRIÇÃO: 2 frases curtas em PT-BR com gancho para comentários.\n"
-        "- DADOS VISUAIS (dados_visuais): números reais e coerentes em Reais (R$) com o roteiro para gerar "
-        "contador animado, card de fatura, gráfico comparativo (4 pontos) e split-card.\n"
-        "Responda APENAS com JSON válido exatamente neste esquema:\n"
+        "PROIBIDO: temas de estoicismo (Marco Aurélio, Epicteto, Sêneca) ou títulos genéricos de calculadora.\n"
+        "Retorne APENAS um JSON válido com as chaves:\n"
         "{\n"
-        '  "titulo": "...",\n'
-        '  "texto_thumb": "BANCO LUCRA",\n'
-        '  "descricao": "...",\n'
-        '  "roteiro": "...",\n'
+        '  "titulo": "Título curto (<= 52 caracteres) com número real e tensão",\n'
+        '  "texto_thumb": "MAX 3 PALAVRAS EM CAIXA ALTA",\n'
+        '  "descricao": "Descrição curta citando a fonte oficial (BCB, Serasa ou Receita Federal)",\n'
+        '  "roteiro": "Texto falado natural em PT-BR",\n'
         '  "dados_visuais": {\n'
-        '    "valor_inicial": 5000,\n'
-        '    "valor_final": 18420,\n'
+        '    "valor_inicial": 1000,\n'
+        '    "valor_final": 4827,\n'
+        '    "rotulo_topo": "FONTE · DEZ/2026",\n'
+        '    "rotulo_base": "Resumo curto da comparação",\n'
         '    "eh_perda": true,\n'
-        '    "rotulo_topo": "ROTATIVO EM 12 MESES",\n'
-        '    "rotulo_base": "O que o banco cobra quando você paga só o mínimo",\n'
-        '    "fatura_cabecalho": "BANCO CENTRAL · JUROS ROTATIVOS",\n'
-        '    "fatura_manchete": "Sua dívida dobra antes do fim do ano sem você perceber",\n'
-        '    "fatura_destaque": "430% AO ANO",\n'
+        '    "fatura_cabecalho": "RELATÓRIO OFICIAL · BRASIL",\n'
+        '    "fatura_manchete": "Frase curta de impacto com dados reais",\n'
+        '    "fatura_destaque": "NÚMERO PRINCIPAL",\n'
         '    "grafico": {\n'
-        '      "titulo": "ROTATIVO VS. TESOURO SELIC",\n'
-        '      "labels": ["Mês 1", "Mês 4", "Mês 8", "Mês 12"],\n'
-        '      "serie_ruim_nome": "Rotativo",\n'
-        '      "serie_ruim": [5000, 8200, 13100, 18420],\n'
-        '      "serie_boa_nome": "Selic",\n'
-        '      "serie_boa": [5000, 5180, 5370, 5580]\n'
-        '    },\n'
+        '      "titulo": "TITULO CURTO DO GRAFICO",\n'
+        '      "labels": ["A", "B", "C", "D"],\n'
+        '      "serie_ruim_nome": "Série Principal",\n'
+        '      "serie_ruim": [10, 20, 30, 40],\n'
+        '      "serie_boa_nome": "Referência",\n'
+        '      "serie_boa": [5, 5, 5, 5]\n'
+        "    },\n"
         '    "split_card": {\n'
-        '      "ruim_titulo": "O BANCO LEVA",\n'
-        '      "ruim_valor": "R$ 13.420",\n'
-        '      "bom_titulo": "SUA COMPRA",\n'
-        '      "bom_valor": "R$ 5.000"\n'
-        '    }\n'
-        '  }\n'
+        '      "ruim_titulo": "LADO RUIM",\n'
+        '      "ruim_valor": "VALOR 1",\n'
+        '      "bom_titulo": "LADO BOM",\n'
+        '      "bom_valor": "VALOR 2"\n'
+        "    }\n"
+        "  }\n"
         "}"
     )
 
 
 def _chamar_gemini(prompt: str) -> dict[str, Any] | None:
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return None
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.85, "responseMimeType": "application/json"},
-    }
     for modelo in MODELOS_GEMINI:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
-        for tentativa in range(1, 4):
-            try:
-                resp = requests.post(url, params={"key": api_key}, json=payload, timeout=50)
-                if resp.status_code == 404:
-                    break
-                if resp.status_code in (429, 500, 503):
-                    time.sleep(5 * tentativa)
-                    continue
-                if resp.status_code != 200:
-                    break
-                txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                dados = _extrair_json(txt)
-                if dados.get("titulo") and dados.get("roteiro"):
-                    print(f"    [OK] Pacote roteiro + infográficos gerado via Gemini ({modelo}).")
-                    return dados
-            except Exception:
-                time.sleep(3 * tentativa)
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.65, "responseMimeType": "application/json"},
+        }
+        try:
+            resp = requests.post(url, json=payload, timeout=45)
+            if resp.status_code != 200:
+                continue
+            texto = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+            dados = _extrair_json(texto)
+            if dados.get("titulo") and dados.get("roteiro"):
+                print(f"    [OK] Pacote v3.1 Brasil gerado via Gemini ({modelo}).")
+                return dados
+        except Exception:
+            continue
     return None
 
 
 def _chamar_groq(prompt: str) -> dict[str, Any] | None:
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key:
         return None
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     for modelo in MODELOS_GROQ:
         payload = {
             "model": modelo,
-            "temperature": 0.8,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.65,
             "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": "Responda apenas com JSON válido em Português do Brasil."},
-                {"role": "user", "content": prompt},
-            ],
         }
         try:
             resp = requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
                 headers=headers,
                 json=payload,
-                timeout=40,
+                timeout=45,
             )
             if resp.status_code != 200:
                 continue
             dados = _extrair_json(resp.json()["choices"][0]["message"]["content"])
             if dados.get("titulo") and dados.get("roteiro"):
-                print(f"    [OK] Pacote roteiro + infográficos gerado via Groq ({modelo}).")
+                print(f"    [OK] Pacote v3.1 Brasil gerado via Groq ({modelo}).")
                 return dados
         except Exception:
             continue
     return None
+
+
+def _escolher_fallback_brasil(formato: str, titulos_ja_usados: list[str]) -> dict[str, Any]:
+    lista = CATALOGO_FALLBACK_BRASIL_SHORTS if formato == "shorts" else CATALOGO_FALLBACK_BRASIL_LONGO
+    candidatos = [item for item in lista if not _titulo_proibido(str(item["titulo"]), titulos_ja_usados)]
+    escolhido = dict(random.choice(candidatos if candidatos else lista))
+    print(f"    [OK] Usando pauta real verificada (fallback Brasil): {escolhido['titulo']}")
+    return escolhido
 
 
 def gerar_pacote_infografico_v3(
@@ -189,10 +411,18 @@ def gerar_pacote_infografico_v3(
     titulos_ja_usados: list[str] | None = None,
 ) -> dict[str, Any] | None:
     """Retorna dicionário completo com título, roteiro, descrição, thumb e dados_visuais."""
-    prompt = _montar_prompt_v3(cfg, formato=formato, titulos_ja_usados=titulos_ja_usados or [])
+    usados = titulos_ja_usados or []
+    prompt = _montar_prompt_v3(cfg, formato=formato, titulos_ja_usados=usados)
     dados = _chamar_gemini(prompt) or _chamar_groq(prompt)
-    if not dados:
-        return None
+
+    if dados:
+        titulo_cand = str(dados.get("titulo", "")).strip().strip('"').strip("'")[:60]
+        if not titulo_cand or _titulo_proibido(titulo_cand, usados):
+            print("    [AVISO] Título repetido ou fora do nicho bloqueado; usando pauta real Brasil.")
+            dados = _escolher_fallback_brasil(formato, usados)
+    else:
+        dados = _escolher_fallback_brasil(formato, usados)
+
     titulo = str(dados.get("titulo", "")).strip().strip('"').strip("'")[:60]
     roteiro = str(dados.get("roteiro", "")).strip()
     if not titulo or not roteiro:
