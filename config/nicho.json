@@ -2,36 +2,22 @@
   "canal": {
     "nome": "Subsolo Financeiro",
     "nicho": "financas_pessoais_brasil_investigativo",
+    "categoria_youtube": "27",
     "idioma": "pt-BR",
+    "privacidade_padrao": "public",
     "estilo_visual": "infografico_noir_v3"
   },
   "limites": {
     "max_longos_dia": 1,
     "max_shorts_dia": 1,
+    "max_uploads_por_execucao": 1,
     "intervalo_minimo_horas": 6
   },
-  "narracao": {
-    "voz_edge_tts": "pt-BR-AntonioNeural",
-    "taxa_velocidade_short": "+12%",
-    "taxa_velocidade_longo": "+4%",
-    "pasta_roteiros": "content/roteiros"
-  },
-  "edicao": {
-    "usar_infografico_v3": true,
-    "duracao_corte_short_seg": 3.5,
-    "duracao_corte_longo_seg": 7.0,
-    "fator_velocidade": 1.0,
-    "filtro_noir_broll": true,
-    "volume_musica_com_voz": 0.11,
-    "pasta_musicas": "assets/musicas",
-    "cor_destaque_legenda": "#F59E0B",
-    "cor_primaria_legenda": "#FFFFFF",
-    "cor_fundo_noir": "#0B0F17",
-    "cor_perda": "#EF4444",
-    "cor_ganho": "#10B981",
-    "cor_alerta": "#F59E0B"
-  },
-  "midia": {
+  "captura": {
+    "fontes": [
+      "pixabay",
+      "pexels"
+    ],
     "queries_short": [
       "dark city night rain neon",
       "credit card dark table close up",
@@ -43,9 +29,13 @@
       "dark financial district night",
       "stock market screen dark room",
       "city skyline dusk moody",
-      "person working laptop night dark"
+      "person working laptop night dark",
+      "corporate building glass night",
+      "counting money cash dark"
     ],
-    "tags_bloqueadas": [
+    "duracao_min_clipe_seg": 5,
+    "largura_min_px": 720,
+    "tags_bloqueadas_extras": [
       "dollar",
       "usd",
       "us dollar",
@@ -56,6 +46,7 @@
       "flower",
       "soccer",
       "football",
+      "skateboard",
       "statue",
       "ruins",
       "ancient",
@@ -69,6 +60,48 @@
       "dog",
       "cat"
     ]
+  },
+  "narracao": {
+    "ativar_edge_tts": true,
+    "voz_edge_tts": "pt-BR-AntonioNeural",
+    "taxa_velocidade_short": "+12%",
+    "taxa_velocidade_longo": "-8%",
+    "pasta_roteiros": "content/roteiros"
+  },
+  "edicao": {
+    "fps": 30,
+    "usar_infografico_v3": true,
+    "duracao_corte_short_seg": 3.5,
+    "qtd_clipes_short": 8,
+    "duracao_corte_longo_seg": 7,
+    "qtd_clipes_longo": 14,
+    "filtro_cor": "eq=contrast=1.10:brightness=-0.03:saturation=0.80",
+    "aplicar_vinheta": true,
+    "fator_velocidade": 1,
+    "filtro_noir_broll": true,
+    "marca_dagua": "assets/logo.png",
+    "pasta_musicas": "assets/musicas",
+    "volume_musica_com_voz": 0.11,
+    "volume_musica_sem_voz": 0.45,
+    "cor_destaque_legenda": "#F59E0B",
+    "cor_primaria_legenda": "#FFFFFF",
+    "cor_fundo_noir": "#0B0F17",
+    "cor_perda": "#EF4444",
+    "cor_ganho": "#10B981",
+    "cor_alerta": "#F59E0B"
+  },
+  "legendas": {
+    "ativar": true,
+    "fonte": "DejaVu Sans",
+    "tamanho_short": 62,
+    "tamanho_longo": 48,
+    "max_palavras_short": 4,
+    "max_palavras_longo": 6,
+    "caixa_alta_short": true,
+    "cor_primaria": "&H00FFFFFF",
+    "cor_contorno": "&H00000000",
+    "margem_inferior_short": 280,
+    "margem_inferior_longo": 70
   },
   "roteiro": {
     "palavras_short_min": 55,
@@ -92,6 +125,8 @@
   },
   "metadados": {
     "categoria_id": "27",
+    "titulo_padrao_longo": "O Que os Bancos Não Querem Que Você Saiba Sobre Seu Dinheiro",
+    "titulo_padrao_short": "A Armadilha Silenciosa Que Destrói Seu Patrimônio",
     "descricao_rodape": "Inscreva-se no Subsolo Financeiro para enxergar as regras que os bancos não colocam em letras grandes.\n\n#financas #dinheiro #cartaodecredito #investimentos #economia #shorts",
     "tags_base": [
       "finanças pessoais",
@@ -103,6 +138,12 @@
       "poupança",
       "tesouro selic",
       "subsolo financeiro"
+    ],
+    "hashtags_shorts": [
+      "#Shorts",
+      "#financas",
+      "#dinheiro",
+      "#investimentos"
     ]
   }
 }
