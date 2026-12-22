@@ -1,0 +1,18 @@
+{
+  "selo": "SUBSOLO FINANCEIRO",
+  "cor_destaque": "#F5B041",
+  "cor_badge": "#1B2631",
+  "voz": "pt-BR-AntonioNeural",
+  "rate_base": "-8%",
+  "pitch_base": "-3Hz",
+  "estilo_narrativo": "Jornalismo investigativo financeiro focado no Brasil real (estilo Elementar / How Money Works): juros do Banco Central, inadimplência Serasa, IR, bancos e armadilhas de crédito.",
+  "termos_bloqueados_visuais": [
+    "skateboard",
+    "soccer field",
+    "moon",
+    "dollars",
+    "ancient temple"
+  ],
+  "canal_chave": "subsolo_financeiro",
+  "usar_serif_capa": false
+}
