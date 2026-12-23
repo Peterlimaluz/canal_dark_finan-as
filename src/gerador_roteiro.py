@@ -1,5 +1,5 @@
 """
-Gerador de roteiro e dados visuais v3.1 — Subsolo Financeiro (Fatos Reais Brasil · Dez/2026).
+Gerador de roteiro e dados visuais v3.2 — Subsolo Financeiro (Quarentena Anti-Repetição) (Fatos Reais Brasil · Dez/2026).
 
 Destaques desta atualização:
 - Injeta dados oficiais reais do Brasil (Banco Central, Receita Federal, Serasa, IBGE/Focus)
@@ -249,18 +249,87 @@ def _extrair_json(texto: str) -> dict[str, Any]:
     return dados if isinstance(dados, dict) else {}
 
 
+
+TEMAS_QUARENTENA: dict[str, dict[str, Any]] = {
+    "rotativo_cartao": {
+        "palavras": ("rotativo", "cartão", "cartao", "itau", "itaú", "nubank", "bradesco", "382", "349", "375", "443", "mínimo", "minimo"),
+        "fato": "Juros reais do rotativo do cartão no Banco Central (25/11 a 01/12/2026): BB 319,70% a.a., Nubank 349,01% a.a., Bradesco 375,63% a.a., Itaú 382,74% a.a. e até 443,67% a.a.",
+    },
+    "selic_rendimentos": {
+        "palavras": ("selic", "13,75", "copom", "poupança", "poupanca", "tesouro", "cdb", "rendimento", "caderneta"),
+        "fato": "Taxa Selic em 13,75% ao ano (mantida pelo Copom em 09/12/2026, após cair de 15,00% no início de 2026), enquanto a poupança rende muito menos e perde força frente ao CDI/Tesouro Selic.",
+    },
+    "serasa_inadimplencia_pf": {
+        "palavras": ("serasa", "inadimpl", "negativad", "83,9", "nome sujo", "dívida", "divida", "idoso", "60+"),
+        "fato": "83,9 milhões de brasileiros inadimplentes segundo a Serasa (50,5% mulheres; 42% já estavam negativados há 10 anos; fatia de maiores de 60 anos subiu +7 p.p. na década).",
+    },
+    "empresas_cnpj_quebrando": {
+        "palavras": ("cnpj", "empresa", "empresas", "9,47", "254", "mei", "negócio", "negocio"),
+        "fato": "9,47 milhões de empresas (CNPJs) negativadas no Brasil em out/2026 (+9,5% em 1 ano), somando R$ 254,2 bilhões em dívidas (média de R$ 26,8 mil por CNPJ).",
+    },
+    "nova_tabela_ir_2026": {
+        "palavras": ("imposto", "receita", "isenção", "isencao", "5.000", "5 mil", "7.350", "irpf", "salário", "salario"),
+        "fato": "Nova Tabela do IR 2026 (Receita Federal): isenção total até R$ 5.000/mês (economia de até R$ 312,89/mês ou R$ 2.694,15/ano), desconto parcial até R$ 7.350/mês e IRPF Mínimo de até 10% acima de R$ 600 mil/ano.",
+    },
+    "inflacao_ipca_dolar": {
+        "palavras": ("ipca", "inflação", "inflacao", "dólar", "dolar", "5,68", "4,47", "mercado", "compras", "pib"),
+        "fato": "IPCA acumulado de jan a nov/2026 em 4,47% (novembro +0,36%), dólar Focus projetado em R$ 5,68 e PIB do 3T26 em -0,4%, comprimindo o poder de compra da classe média.",
+    },
+    "financiamento_imovel_carro": {
+        "palavras": ("imóvel", "imovel", "carro", "financiar", "financiamento", "parcelado", "300 mil", "400 mil", "80 mil"),
+        "fato": "Com Selic a 13,75% a.a., financiamentos longos de imóveis (30 anos) ou veículos (60 meses) fazem o comprador pagar perto do dobro do valor financiado em juros.",
+    },
+}
+
+
+def _detectar_tema(titulo: str) -> str | None:
+    t = (titulo or "").lower()
+    for tema_id, info in TEMAS_QUARENTENA.items():
+        if any(p in t for p in info["palavras"]):
+            return tema_id
+    return None
+
+
+def _tokens_titulo(titulo: str) -> set[str]:
+    limpo = re.sub(r"#\w+", "", (titulo or "").lower())
+    stopwords = {"para", "como", "mais", "menos", "sobre", "quem", "voce", "você", "pelo", "pela", "isso", "este", "esta", "esse", "essa", "cada", "todo", "toda", "seus", "suas", "pode", "fazer", "brasil"}
+    return {
+        p for p in re.findall(r"[a-zà-ú0-9]+", limpo)
+        if (len(p) >= 4 or (p.isdigit() and len(p) >= 2)) and p not in stopwords
+    }
+
+
 def _titulo_proibido(titulo: str, titulos_ja_usados: list[str]) -> bool:
-    lower = titulo.lower()
+    lower = (titulo or "").lower()
     if any(t in lower for t in TERMOS_BANIDOS_DUPLICADOS):
         return True
-    palavras_novas = {p for p in re.findall(r"[a-zà-ú0-9]+", lower) if len(p) >= 4}
+
+    # 1. Quarentena de tema: bloqueia repetir o MESMO assunto dos últimos 4 vídeos
+    tema_novo = _detectar_tema(titulo)
+    temas_recentes = {_detectar_tema(t) for t in titulos_ja_usados[-4:] if t}
+    temas_recentes.discard(None)
+    if tema_novo and tema_novo in temas_recentes:
+        return True
+
+    # 2. Similaridade lexical mais rigorosa (0.45) incluindo números como 382, 5000, 13
+    palavras_novas = _tokens_titulo(titulo)
     for antigo in titulos_ja_usados[-25:]:
-        palavras_antigas = {p for p in re.findall(r"[a-zà-ú0-9]+", antigo.lower()) if len(p) >= 4}
+        palavras_antigas = _tokens_titulo(antigo)
         if palavras_novas and palavras_antigas:
-            inter = len(palavras_novas & palavras_antigas) / max(len(palavras_novas), 1)
-            if inter >= 0.70:
+            inter = len(palavras_novas & palavras_antigas) / max(min(len(palavras_novas), len(palavras_antigas)), 1)
+            if inter >= 0.45:
                 return True
     return False
+
+
+def _escolher_tema_livre(titulos_ja_usados: list[str]) -> tuple[str, str]:
+    temas_recentes = {_detectar_tema(t) for t in titulos_ja_usados[-5:] if t}
+    temas_recentes.discard(None)
+    livres = [tid for tid in TEMAS_QUARENTENA if tid not in temas_recentes]
+    if not livres:
+        livres = list(TEMAS_QUARENTENA.keys())
+    escolhido = random.choice(livres)
+    return escolhido, str(TEMAS_QUARENTENA[escolhido]["fato"])
 
 
 def _montar_prompt_v3(cfg: dict[str, Any], formato: str, titulos_ja_usados: list[str]) -> str:
@@ -272,8 +341,9 @@ def _montar_prompt_v3(cfg: dict[str, Any], formato: str, titulos_ja_usados: list
         "nova_tabela_ir_2026",
         "economia_real_vs_bancos",
     ]
-    pilar = random.choice(pilares)
-    fatos_str = "\n".join(f"- {f}" for f in FATOS_REAIS_BRASIL_2026)
+    tema_sorteado, fato_unico = _escolher_tema_livre(titulos_ja_usados)
+    pilar = tema_sorteado
+    fatos_str = f"- FATO OBRIGATÓRIO DESTE VÍDEO ({tema_sorteado}): {fato_unico}"
 
     if formato == "shorts":
         min_p = int(rot_cfg.get("palavras_short_min", 55))
