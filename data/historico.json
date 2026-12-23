@@ -695,6 +695,35 @@
         "pixabay_209665"
       ],
       "atualizado_em": "2026-12-22T15:02:29.213301"
+    },
+    "longo_20261223_100352": {
+      "formato": "longo",
+      "titulo": "CNPJs Quebrando: 9,4 Milhões de Empresas no Vermelho",
+      "status": "postado",
+      "youtube_id": "2I8a2rtTnT4",
+      "url_youtube": "https://youtu.be/2I8a2rtTnT4",
+      "clipes_ids": [
+        "infografico_v3_contador",
+        "pixabay_7558",
+        "infografico_v3_fatura",
+        "infografico_v3_grafico",
+        "pixabay_303274",
+        "infografico_v3_split",
+        "pixabay_261423",
+        "pixabay_153860",
+        "pixabay_37697",
+        "pixabay_9151",
+        "pixabay_220283",
+        "pixabay_2145",
+        "pixabay_3741",
+        "infografico_v3_contador",
+        "pixabay_7558",
+        "infografico_v3_fatura",
+        "infografico_v3_grafico",
+        "pixabay_303274",
+        "infografico_v3_split"
+      ],
+      "atualizado_em": "2026-12-23T10:05:33.577289"
     }
   },
   "clipes_usados": {
@@ -3574,6 +3603,69 @@
       "query": "credit card dark table close up",
       "pagina_origem": "https://pixabay.com/videos/id-209665/",
       "usado_em": "2026-12-22T15:02:29.210553"
+    },
+    "pixabay_7558": {
+      "fonte": "pixabay",
+      "id": "7558",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-7558/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_303274": {
+      "fonte": "pixabay",
+      "id": "303274",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-303274/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_261423": {
+      "fonte": "pixabay",
+      "id": "261423",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-261423/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_153860": {
+      "fonte": "pixabay",
+      "id": "153860",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-153860/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_37697": {
+      "fonte": "pixabay",
+      "id": "37697",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-37697/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_9151": {
+      "fonte": "pixabay",
+      "id": "9151",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-9151/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_220283": {
+      "fonte": "pixabay",
+      "id": "220283",
+      "query": "stock market screen dark room",
+      "pagina_origem": "https://pixabay.com/videos/id-220283/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_2145": {
+      "fonte": "pixabay",
+      "id": "2145",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-2145/",
+      "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_3741": {
+      "fonte": "pixabay",
+      "id": "3741",
+      "query": "person working laptop night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-3741/",
+      "usado_em": "2026-12-23T10:05:33.574925"
     }
   },
   "roteiros_usados": [
