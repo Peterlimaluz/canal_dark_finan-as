@@ -724,6 +724,24 @@
         "infografico_v3_split"
       ],
       "atualizado_em": "2026-12-23T10:05:33.577289"
+    },
+    "shorts_20261223_101702": {
+      "formato": "shorts",
+      "titulo": "Isenção do IR 2026: Economize até R$ 2.694",
+      "status": "postado",
+      "youtube_id": "GX1GhiVq2BY",
+      "url_youtube": "https://youtu.be/GX1GhiVq2BY",
+      "clipes_ids": [
+        "infografico_v3_contador",
+        "pixabay_2294",
+        "infografico_v3_fatura",
+        "infografico_v3_grafico",
+        "pixabay_202222",
+        "infografico_v3_split",
+        "pixabay_8255",
+        "infografico_v3_contador"
+      ],
+      "atualizado_em": "2026-12-23T10:17:34.775602"
     }
   },
   "clipes_usados": {
@@ -3666,6 +3684,27 @@
       "query": "person working laptop night dark",
       "pagina_origem": "https://pixabay.com/videos/id-3741/",
       "usado_em": "2026-12-23T10:05:33.574925"
+    },
+    "pixabay_2294": {
+      "fonte": "pixabay",
+      "id": "2294",
+      "query": "smartphone banking app dark",
+      "pagina_origem": "https://pixabay.com/videos/id-2294/",
+      "usado_em": "2026-12-23T10:17:34.772523"
+    },
+    "pixabay_202222": {
+      "fonte": "pixabay",
+      "id": "202222",
+      "query": "credit card dark table close up",
+      "pagina_origem": "https://pixabay.com/videos/id-202222/",
+      "usado_em": "2026-12-23T10:17:34.772523"
+    },
+    "pixabay_8255": {
+      "fonte": "pixabay",
+      "id": "8255",
+      "query": "smartphone banking app dark",
+      "pagina_origem": "https://pixabay.com/videos/id-8255/",
+      "usado_em": "2026-12-23T10:17:34.772523"
     }
   },
   "roteiros_usados": [
