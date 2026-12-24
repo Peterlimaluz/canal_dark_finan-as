@@ -280,7 +280,7 @@ def montar_cenas_infografico_v3(
 
     # Abre sempre com o Card 1 (Hook Numérico Tela Cheia!) e alterna com B-roll
     for idx, mp4 in enumerate(cards_mp4):
-        cenas.append({"caminho_local": str(mp4), "fonte": "infografico_v4"})
+        cenas.append({"caminho_local": str(mp4), "fonte": "infografico_v4", "id": f"card_{idx:02d}_{mp4.stem}"})
         if idx < len(clipes_broll) and isinstance(clipes_broll[idx], dict):
             cenas.append(clipes_broll[idx])
 
