@@ -432,3 +432,23 @@ REGRAS OBRIGATÓRIAS:
     parsed["hashtags"] = [h for h in tema_info["hashtags"] if h.lower() != "#shorts"]
     parsed["tema_id"] = tema_id
     return parsed
+
+
+def gerar_pacote_infografico_v3(
+    cfg: dict[str, Any],
+    formato: str = "shorts",
+    titulos_ja_usados: list[str] | None = None,
+) -> dict[str, Any]:
+    """
+    Função principal importada pelo `main.py` do Subsolo Financeiro.
+    Garante compatibilidade total das chaves: `titulo`, `roteiro`, `narracao`,
+    `descricao`, `texto_thumb`, `texto_capa`, `dados_visuais` e `hashtags`.
+    """
+    pacote = gerar_pacote_v3(cfg=cfg, formato=formato, titulos_ja_usados=titulos_ja_usados)
+    narracao = str(pacote.get("narracao") or pacote.get("roteiro") or "").strip()
+    texto_thumb = str(pacote.get("texto_thumb") or pacote.get("texto_capa") or "SUBSOLO FINANCEIRO").strip()
+    pacote["roteiro"] = narracao
+    pacote["narracao"] = narracao
+    pacote["texto_thumb"] = texto_thumb
+    pacote["texto_capa"] = texto_thumb
+    return pacote
