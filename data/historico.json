@@ -742,6 +742,33 @@
         "infografico_v3_contador"
       ],
       "atualizado_em": "2026-12-23T10:17:34.775602"
+    },
+    "longo_20261224_104726": {
+      "formato": "longo",
+      "titulo": "Como Organizar Um Salário de R$ 3.000 Sem Passar Apertos",
+      "status": "postado",
+      "youtube_id": "Bh0TAQoMTD0",
+      "url_youtube": "https://youtu.be/Bh0TAQoMTD0",
+      "clipes_ids": [
+        "infografico_v4_card_00_card_01_hook",
+        "pixabay_242060",
+        "infografico_v4_card_01_card_02_comp",
+        "pixabay_258130",
+        "infografico_v4_card_02_card_03_passos",
+        "pixabay_218016",
+        "pixabay_157352",
+        "pixabay_85348",
+        "pixabay_43559",
+        "pixabay_46637",
+        "pixabay_141481",
+        "pixabay_214888",
+        "pixabay_4731",
+        "pixabay_285511",
+        "pixabay_296296",
+        "pixabay_5624",
+        "pixabay_98177"
+      ],
+      "atualizado_em": "2026-12-24T10:50:40.453649"
     }
   },
   "clipes_usados": {
@@ -3705,6 +3732,104 @@
       "query": "smartphone banking app dark",
       "pagina_origem": "https://pixabay.com/videos/id-8255/",
       "usado_em": "2026-12-23T10:17:34.772523"
+    },
+    "pixabay_242060": {
+      "fonte": "pixabay",
+      "id": "242060",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-242060/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_258130": {
+      "fonte": "pixabay",
+      "id": "258130",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-258130/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_218016": {
+      "fonte": "pixabay",
+      "id": "218016",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-218016/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_157352": {
+      "fonte": "pixabay",
+      "id": "157352",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-157352/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_85348": {
+      "fonte": "pixabay",
+      "id": "85348",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-85348/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_43559": {
+      "fonte": "pixabay",
+      "id": "43559",
+      "query": "person working laptop night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-43559/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_46637": {
+      "fonte": "pixabay",
+      "id": "46637",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-46637/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_141481": {
+      "fonte": "pixabay",
+      "id": "141481",
+      "query": "person working laptop night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-141481/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_214888": {
+      "fonte": "pixabay",
+      "id": "214888",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-214888/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_4731": {
+      "fonte": "pixabay",
+      "id": "4731",
+      "query": "person working laptop night dark",
+      "pagina_origem": "https://pixabay.com/videos/id-4731/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_285511": {
+      "fonte": "pixabay",
+      "id": "285511",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-285511/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_296296": {
+      "fonte": "pixabay",
+      "id": "296296",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-296296/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_5624": {
+      "fonte": "pixabay",
+      "id": "5624",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-5624/",
+      "usado_em": "2026-12-24T10:50:40.450178"
+    },
+    "pixabay_98177": {
+      "fonte": "pixabay",
+      "id": "98177",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-98177/",
+      "usado_em": "2026-12-24T10:50:40.450178"
     }
   },
   "roteiros_usados": [
