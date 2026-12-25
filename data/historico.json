@@ -785,6 +785,23 @@
         "pixabay_7954"
       ],
       "atualizado_em": "2026-12-24T15:01:58.985671"
+    },
+    "longo_20261225_101202": {
+      "formato": "longo",
+      "titulo": "Ranking do Banco Central: Os Cartões Mais Caros do Brasil 💳😱",
+      "status": "postado",
+      "youtube_id": "Lu61-CGhJvY",
+      "url_youtube": "https://youtu.be/Lu61-CGhJvY",
+      "clipes_ids": [
+        "infografico_v4_card_00_card_01_hook",
+        "pixabay_214695",
+        "infografico_v4_card_01_card_02_comp",
+        "pixabay_220941",
+        "infografico_v4_card_02_card_03_passos",
+        "pixabay_205561",
+        "pixabay_258132"
+      ],
+      "atualizado_em": "2026-12-25T10:13:04.032545"
     }
   },
   "clipes_usados": {
@@ -3867,6 +3884,34 @@
       "query": "credit card dark table close up",
       "pagina_origem": "https://pixabay.com/videos/id-7954/",
       "usado_em": "2026-12-24T15:01:58.982318"
+    },
+    "pixabay_214695": {
+      "fonte": "pixabay",
+      "id": "214695",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-214695/",
+      "usado_em": "2026-12-25T10:13:04.029026"
+    },
+    "pixabay_220941": {
+      "fonte": "pixabay",
+      "id": "220941",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-220941/",
+      "usado_em": "2026-12-25T10:13:04.029026"
+    },
+    "pixabay_205561": {
+      "fonte": "pixabay",
+      "id": "205561",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-205561/",
+      "usado_em": "2026-12-25T10:13:04.029026"
+    },
+    "pixabay_258132": {
+      "fonte": "pixabay",
+      "id": "258132",
+      "query": "dark financial district night",
+      "pagina_origem": "https://pixabay.com/videos/id-258132/",
+      "usado_em": "2026-12-25T10:13:04.029026"
     }
   },
   "roteiros_usados": [
