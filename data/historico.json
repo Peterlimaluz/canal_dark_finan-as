@@ -818,6 +818,23 @@
         "pixabay_218013"
       ],
       "atualizado_em": "2026-12-25T10:17:05.490529"
+    },
+    "longo_20261226_100420": {
+      "formato": "longo",
+      "titulo": "3 Passos Para Sair das Dívidas Mesmo Ganhando Pouco 📉",
+      "status": "postado",
+      "youtube_id": "Q6PBHOWymOw",
+      "url_youtube": "https://youtu.be/Q6PBHOWymOw",
+      "clipes_ids": [
+        "infografico_v4_card_00_card_01_hook",
+        "pixabay_4723",
+        "infografico_v4_card_01_card_02_comp",
+        "pixabay_123945",
+        "infografico_v4_card_02_card_03_passos",
+        "pixabay_21118",
+        "pixabay_15810"
+      ],
+      "atualizado_em": "2026-12-26T10:05:08.307779"
     }
   },
   "clipes_usados": {
@@ -3949,6 +3966,34 @@
       "query": "night traffic city lights moody",
       "pagina_origem": "https://pixabay.com/videos/id-218013/",
       "usado_em": "2026-12-25T10:17:05.486376"
+    },
+    "pixabay_4723": {
+      "fonte": "pixabay",
+      "id": "4723",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-4723/",
+      "usado_em": "2026-12-26T10:05:08.304268"
+    },
+    "pixabay_123945": {
+      "fonte": "pixabay",
+      "id": "123945",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-123945/",
+      "usado_em": "2026-12-26T10:05:08.304268"
+    },
+    "pixabay_21118": {
+      "fonte": "pixabay",
+      "id": "21118",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-21118/",
+      "usado_em": "2026-12-26T10:05:08.304268"
+    },
+    "pixabay_15810": {
+      "fonte": "pixabay",
+      "id": "15810",
+      "query": "corporate building glass night",
+      "pagina_origem": "https://pixabay.com/videos/id-15810/",
+      "usado_em": "2026-12-26T10:05:08.304268"
     }
   },
   "roteiros_usados": [
