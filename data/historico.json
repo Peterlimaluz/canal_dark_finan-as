@@ -818,6 +818,23 @@
         "pixabay_218013"
       ],
       "atualizado_em": "2026-12-25T10:17:05.490529"
+    },
+    "longo_20261226_100147": {
+      "formato": "longo",
+      "titulo": "Como Juntar R$ 10.000 em 12 Meses Começando do Zero 💰",
+      "status": "postado",
+      "youtube_id": "6MH1Nw5KIrA",
+      "url_youtube": "https://youtu.be/6MH1Nw5KIrA",
+      "clipes_ids": [
+        "infografico_v4_card_00_card_01_hook",
+        "pixabay_18386",
+        "infografico_v4_card_01_card_02_comp",
+        "pixabay_21113",
+        "infografico_v4_card_02_card_03_passos",
+        "pixabay_326898",
+        "pixabay_31956"
+      ],
+      "atualizado_em": "2026-12-26T10:03:00.482385"
     }
   },
   "clipes_usados": {
@@ -3949,6 +3966,34 @@
       "query": "night traffic city lights moody",
       "pagina_origem": "https://pixabay.com/videos/id-218013/",
       "usado_em": "2026-12-25T10:17:05.486376"
+    },
+    "pixabay_18386": {
+      "fonte": "pixabay",
+      "id": "18386",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-18386/",
+      "usado_em": "2026-12-26T10:03:00.478270"
+    },
+    "pixabay_21113": {
+      "fonte": "pixabay",
+      "id": "21113",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-21113/",
+      "usado_em": "2026-12-26T10:03:00.478270"
+    },
+    "pixabay_326898": {
+      "fonte": "pixabay",
+      "id": "326898",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-326898/",
+      "usado_em": "2026-12-26T10:03:00.478270"
+    },
+    "pixabay_31956": {
+      "fonte": "pixabay",
+      "id": "31956",
+      "query": "city skyline dusk moody",
+      "pagina_origem": "https://pixabay.com/videos/id-31956/",
+      "usado_em": "2026-12-26T10:03:00.478270"
     }
   },
   "roteiros_usados": [
