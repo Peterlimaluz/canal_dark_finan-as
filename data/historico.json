@@ -881,6 +881,23 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-27T11:40:42.751312"
+    },
+    "shorts_20261227_150423": {
+      "formato": "shorts",
+      "titulo": "O Que Quem Enriquece Faz no Dia do Pagamento (E Quase Ninguém Faz) 💡 #shorts",
+      "status": "postado",
+      "youtube_id": "u5O4zo30mzg",
+      "url_youtube": "https://youtu.be/u5O4zo30mzg",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_264476",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_337951",
+        "infografico_v5_card_02_card_03_passos",
+        "pixabay_28236",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-27T15:05:01.022954"
     }
   },
   "clipes_usados": {
@@ -4173,6 +4190,27 @@
       "query": "business office night window",
       "pagina_origem": "https://pixabay.com/videos/id-141482/",
       "usado_em": "2026-12-27T11:40:42.746945"
+    },
+    "pixabay_264476": {
+      "fonte": "pixabay",
+      "id": "264476",
+      "query": "financial district skyline night",
+      "pagina_origem": "https://pixabay.com/videos/id-264476/",
+      "usado_em": "2026-12-27T15:05:01.019813"
+    },
+    "pixabay_337951": {
+      "fonte": "pixabay",
+      "id": "337951",
+      "query": "financial district skyline night",
+      "pagina_origem": "https://pixabay.com/videos/id-337951/",
+      "usado_em": "2026-12-27T15:05:01.019813"
+    },
+    "pixabay_28236": {
+      "fonte": "pixabay",
+      "id": "28236",
+      "query": "counting money bills dark moody",
+      "pagina_origem": "https://pixabay.com/videos/id-28236/",
+      "usado_em": "2026-12-27T15:05:01.019813"
     }
   },
   "roteiros_usados": [
