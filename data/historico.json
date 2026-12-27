@@ -898,6 +898,23 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-27T15:05:01.022954"
+    },
+    "shorts_20261227_151613": {
+      "formato": "shorts",
+      "titulo": "Como Juntar R$ 10.000 em 12 Meses Começando do Zero em 2027 🎯 #shorts",
+      "status": "postado",
+      "youtube_id": "YQYbTsibBmU",
+      "url_youtube": "https://youtu.be/YQYbTsibBmU",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_163784",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_219338",
+        "infografico_v5_card_02_card_03_passos",
+        "pixabay_219130",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-27T15:17:00.288855"
     }
   },
   "clipes_usados": {
@@ -4211,6 +4228,27 @@
       "query": "counting money bills dark moody",
       "pagina_origem": "https://pixabay.com/videos/id-28236/",
       "usado_em": "2026-12-27T15:05:01.019813"
+    },
+    "pixabay_163784": {
+      "fonte": "pixabay",
+      "id": "163784",
+      "query": "financial district skyline night",
+      "pagina_origem": "https://pixabay.com/videos/id-163784/",
+      "usado_em": "2026-12-27T15:17:00.285353"
+    },
+    "pixabay_219338": {
+      "fonte": "pixabay",
+      "id": "219338",
+      "query": "financial district skyline night",
+      "pagina_origem": "https://pixabay.com/videos/id-219338/",
+      "usado_em": "2026-12-27T15:17:00.285353"
+    },
+    "pixabay_219130": {
+      "fonte": "pixabay",
+      "id": "219130",
+      "query": "financial district skyline night",
+      "pagina_origem": "https://pixabay.com/videos/id-219130/",
+      "usado_em": "2026-12-27T15:17:00.285353"
     }
   },
   "roteiros_usados": [
