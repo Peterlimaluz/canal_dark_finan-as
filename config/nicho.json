@@ -12,9 +12,31 @@
     "max_uploads_por_execucao": 1
   },
   "captura": {
+    "fontes": [
+      "pexels",
+      "pixabay"
+    ],
     "provedores": [
       "pexels",
       "pixabay"
+    ],
+    "queries_longo": [
+      "stock market charts dark screen",
+      "counting money bills dark moody",
+      "financial district night skyline",
+      "calculator budget notebook desk",
+      "gold coins finance closeup",
+      "business office night window",
+      "bank building modern architecture night",
+      "credit card payment closeup dark"
+    ],
+    "queries_short": [
+      "counting money bills dark moody",
+      "stock market chart screen dark",
+      "gold coins closeup dark",
+      "financial district skyline night",
+      "credit card dark background",
+      "calculator desk budget"
     ],
     "queries_base": [
       "stock market charts dark screen",
@@ -24,6 +46,54 @@
       "gold coins finance closeup",
       "business office night window"
     ],
+    "tags_obrigatorias": [
+      "money",
+      "cash",
+      "finance",
+      "financial",
+      "bank",
+      "chart",
+      "stock",
+      "economy",
+      "business",
+      "office",
+      "city",
+      "skyline",
+      "coin",
+      "gold",
+      "calculator",
+      "card",
+      "credit",
+      "investment",
+      "dollar",
+      "currency"
+    ],
+    "tags_bloqueadas_extras": [
+      "green screen",
+      "chroma key",
+      "chroma",
+      "mockup",
+      "template",
+      "dog",
+      "cat",
+      "beach",
+      "party",
+      "wedding",
+      "cartoon",
+      "anime",
+      "smiling",
+      "laughing",
+      "couple",
+      "family",
+      "cooking",
+      "food",
+      "nature",
+      "forest",
+      "flower",
+      "park",
+      "kids",
+      "baby"
+    ],
     "queries_proibidas": [
       "green screen",
       "chroma key",
@@ -32,8 +102,10 @@
       "cat",
       "beach"
     ],
+    "duracao_min_clipe_seg": 5,
     "duracao_min_seg": 5,
     "duracao_max_seg": 25,
+    "largura_min_px": 720,
     "largura_minima": 720
   },
   "narracao": {
@@ -45,14 +117,28 @@
   },
   "legendas": {
     "ativar": true,
+    "fonte": "DejaVu Sans",
+    "tamanho_short": 82,
+    "tamanho_longo": 56,
+    "tamanho_fonte_short": 82,
+    "tamanho_fonte_longo": 56,
+    "max_palavras_short": 3,
+    "max_palavras_longo": 5,
+    "caixa_alta_short": true,
+    "karaoke_short": true,
+    "karaoke_longo": true,
     "destaque_palavra_ativa": true,
-    "cor_destaque": "#FFD400",
+    "cor_primaria": "&H00FFFFFF",
+    "cor_destaque": "&H0000D4FF",
+    "cor_contorno": "&H00000000",
     "cor_base": "#FFFFFF",
-    "tamanho_fonte_short": 70,
-    "tamanho_fonte_longo": 54
+    "margem_inferior_short": 600,
+    "margem_inferior_longo": 88
   },
   "edicao": {
     "fps": 30,
+    "duracao_corte_longo_seg": 6,
+    "duracao_corte_short_seg": 3.5,
     "qtd_clipes_short": 4,
     "qtd_clipes_longo": 14,
     "resolucao_short": [
@@ -63,16 +149,15 @@
       1920,
       1080
     ],
+    "filtro_cor": "eq=contrast=1.18:brightness=-0.04:saturation=1.12",
+    "aplicar_vinheta": true,
+    "fator_velocidade": 1,
     "pasta_musicas": "assets/musicas",
     "volume_musica": 0.12,
-    "cor_destaque_legenda": "#FFD400",
-    "marca_dagua": "assets/marca_dagua.png",
-    "duracao_corte_longo_seg": 6.0,
-    "duracao_corte_short_seg": 3.5,
     "volume_musica_com_voz": 0.12,
     "volume_musica_sem_voz": 0.38,
-    "fator_velocidade": 1.0,
-    "aplicar_vinheta": true
+    "cor_destaque_legenda": "#FFD400",
+    "marca_dagua": "assets/logo.png"
   },
   "metadados": {
     "descricao_rodape": "Inscreva-se no Subsolo Financeiro para simulações reais com a Selic a 13,75%, estratégias práticas para sair das dívidas e fazer seu dinheiro render no Brasil.\n\nAviso: conteúdo educativo com base em dados públicos do Banco Central, Receita Federal e Serasa. Não constitui recomendação individual de investimento.",
@@ -94,5 +179,10 @@
       "#investimentos",
       "#rendafixa"
     ]
+  },
+  "thumbnail": {
+    "cor_destaque": "#00E676",
+    "cor_alerta": "#FFD400",
+    "selo": "SUBSOLO FINANCEIRO"
   }
 }
