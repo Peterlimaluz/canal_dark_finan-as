@@ -66,7 +66,13 @@
     "pasta_musicas": "assets/musicas",
     "volume_musica": 0.12,
     "cor_destaque_legenda": "#FFD400",
-    "marca_dagua": "assets/marca_dagua.png"
+    "marca_dagua": "assets/marca_dagua.png",
+    "duracao_corte_longo_seg": 6.0,
+    "duracao_corte_short_seg": 3.5,
+    "volume_musica_com_voz": 0.12,
+    "volume_musica_sem_voz": 0.38,
+    "fator_velocidade": 1.0,
+    "aplicar_vinheta": true
   },
   "metadados": {
     "descricao_rodape": "Inscreva-se no Subsolo Financeiro para simulações reais com a Selic a 13,75%, estratégias práticas para sair das dívidas e fazer seu dinheiro render no Brasil.\n\nAviso: conteúdo educativo com base em dados públicos do Banco Central, Receita Federal e Serasa. Não constitui recomendação individual de investimento.",
