@@ -1,149 +1,92 @@
 {
   "canal": {
     "nome": "Subsolo Financeiro",
-    "nicho": "financas_pessoais_brasil_investigativo",
+    "nicho": "financas_pessoais_bolso_real_brasil",
     "categoria_youtube": "27",
     "idioma": "pt-BR",
-    "privacidade_padrao": "public",
-    "estilo_visual": "infografico_noir_v3"
+    "privacidade_padrao": "public"
   },
   "limites": {
     "max_longos_dia": 1,
-    "max_shorts_dia": 1,
-    "max_uploads_por_execucao": 1,
-    "intervalo_minimo_horas": 6
+    "max_shorts_dia": 2,
+    "max_uploads_por_execucao": 1
   },
   "captura": {
-    "fontes": [
-      "pixabay",
-      "pexels"
+    "provedores": [
+      "pexels",
+      "pixabay"
     ],
-    "queries_short": [
-      "dark city night rain neon",
-      "credit card dark table close up",
-      "stock market chart dark screen",
-      "smartphone banking app dark",
-      "night traffic city lights moody"
+    "queries_base": [
+      "stock market charts dark screen",
+      "counting money bills dark moody",
+      "financial district night skyline",
+      "calculator budget notebook desk",
+      "gold coins finance closeup",
+      "business office night window"
     ],
-    "queries_longo": [
-      "dark financial district night",
-      "stock market screen dark room",
-      "city skyline dusk moody",
-      "person working laptop night dark",
-      "corporate building glass night",
-      "counting money cash dark"
-    ],
-    "duracao_min_clipe_seg": 5,
-    "largura_min_px": 720,
-    "tags_bloqueadas_extras": [
-      "dollar",
-      "usd",
-      "us dollar",
-      "wedding",
-      "bride",
-      "groom",
-      "butterfly",
-      "flower",
-      "soccer",
-      "football",
-      "skateboard",
-      "statue",
-      "ruins",
-      "ancient",
-      "beach",
-      "party",
-      "halloween",
-      "pumpkin",
-      "smiling",
-      "happy family",
-      "cow",
+    "queries_proibidas": [
+      "green screen",
+      "chroma key",
+      "mockup",
       "dog",
-      "cat"
-    ]
+      "cat",
+      "beach"
+    ],
+    "duracao_min_seg": 5,
+    "duracao_max_seg": 25,
+    "largura_minima": 720
   },
   "narracao": {
     "ativar_edge_tts": true,
     "voz_edge_tts": "pt-BR-AntonioNeural",
-    "taxa_velocidade_short": "+12%",
-    "taxa_velocidade_longo": "-8%",
-    "pasta_roteiros": "content/roteiros"
-  },
-  "edicao": {
-    "fps": 30,
-    "usar_infografico_v3": true,
-    "duracao_corte_short_seg": 3.5,
-    "qtd_clipes_short": 8,
-    "duracao_corte_longo_seg": 7.0,
-    "qtd_clipes_longo": 14,
-    "filtro_cor": "eq=contrast=1.10:brightness=-0.03:saturation=0.80",
-    "aplicar_vinheta": true,
-    "fator_velocidade": 1.0,
-    "filtro_noir_broll": true,
-    "marca_dagua": "assets/logo.png",
-    "pasta_musicas": "assets/musicas",
-    "volume_musica_com_voz": 0.11,
-    "volume_musica_sem_voz": 0.45,
-    "cor_destaque_legenda": "#F59E0B",
-    "cor_primaria_legenda": "#FFFFFF",
-    "cor_fundo_noir": "#0B0F17",
-    "cor_perda": "#EF4444",
-    "cor_ganho": "#10B981",
-    "cor_alerta": "#F59E0B"
+    "rate_short": "+10%",
+    "rate_longo": "-3%",
+    "pitch_longo": "-2Hz"
   },
   "legendas": {
     "ativar": true,
-    "fonte": "DejaVu Sans",
-    "tamanho_short": 62,
-    "tamanho_longo": 48,
-    "max_palavras_short": 4,
-    "max_palavras_longo": 6,
-    "caixa_alta_short": true,
-    "cor_primaria": "&H00FFFFFF",
-    "cor_contorno": "&H00000000",
-    "margem_inferior_short": 280,
-    "margem_inferior_longo": 70
+    "destaque_palavra_ativa": true,
+    "cor_destaque": "#FFD400",
+    "cor_base": "#FFFFFF",
+    "tamanho_fonte_short": 70,
+    "tamanho_fonte_longo": 54
   },
-  "roteiro": {
-    "palavras_short_min": 55,
-    "palavras_short_max": 85,
-    "palavras_longo_min": 520,
-    "palavras_longo_max": 750,
-    "pilares": [
-      "armadilha_bancos_cartoes",
-      "duelo_rendimentos_brasil",
-      "inflacao_invisivel_salario",
-      "erros_classe_media_financiamento",
-      "sistema_juros_compostos_real"
+  "edicao": {
+    "fps": 30,
+    "qtd_clipes_short": 4,
+    "qtd_clipes_longo": 14,
+    "resolucao_short": [
+      1080,
+      1920
     ],
-    "titulos_proibidos_prefixos": [
-      "quanto custa",
-      "o custo real",
-      "quanto r$",
-      "como funciona",
-      "dicas de finanças"
-    ]
+    "resolucao_longo": [
+      1920,
+      1080
+    ],
+    "pasta_musicas": "assets/musicas",
+    "volume_musica": 0.12,
+    "cor_destaque_legenda": "#FFD400",
+    "marca_dagua": "assets/marca_dagua.png"
   },
   "metadados": {
-    "categoria_id": "27",
-    "titulo_padrao_longo": "O Que os Bancos Não Querem Que Você Saiba Sobre Seu Dinheiro",
-    "titulo_padrao_short": "A Armadilha Silenciosa Que Destrói Seu Patrimônio",
-    "descricao_rodape": "Inscreva-se no Subsolo Financeiro para enxergar as regras que os bancos não colocam em letras grandes.\n\n#financas #dinheiro #cartaodecredito #investimentos #economia #shorts",
+    "descricao_rodape": "Inscreva-se no Subsolo Financeiro para simulações reais com a Selic a 13,75%, estratégias práticas para sair das dívidas e fazer seu dinheiro render no Brasil.\n\nAviso: conteúdo educativo com base em dados públicos do Banco Central, Receita Federal e Serasa. Não constitui recomendação individual de investimento.",
     "tags_base": [
       "finanças pessoais",
       "educação financeira",
-      "dinheiro",
-      "cartão de crédito",
-      "bancos",
-      "juros compostos",
-      "poupança",
+      "como juntar dinheiro",
       "tesouro selic",
+      "nubank",
+      "sair das dívidas",
+      "renda fixa",
+      "selic 13,75",
       "subsolo financeiro"
     ],
     "hashtags_shorts": [
-      "#Shorts",
+      "#shorts",
       "#financas",
       "#dinheiro",
-      "#investimentos"
+      "#investimentos",
+      "#rendafixa"
     ]
   }
 }

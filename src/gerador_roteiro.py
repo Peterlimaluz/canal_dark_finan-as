@@ -1,13 +1,14 @@
 """
-Gerador de Roteiros e Dados Visuais v4 — Subsolo Financeiro ("Bolso Real Brasil").
+Gerador de Roteiros Financeiros v5 ("Raio-X do Dinheiro Real — 2027") — Subsolo Financeiro.
 
-Estratégia baseada no que realmente gera busca e retenção em finanças no YouTube Brasil:
-- Sai manchete jornalística fria ("Retrato da Dívida"); entram simulações diretas com valores
-  reais em R$, nomes de bancos/produtos (Nubank, Poupança, Tesouro Selic 13,75%, IR R$ 5.000)
-  e passo a passo prático de salário e dívidas.
-- Quarentena de tema (nunca repete assunto nos últimos 5 vídeos).
-- Retorna `hashtags_tema` cirúrgicas (5 hashtags relevantes, sem spam) + `dados_visuais` completos
-  para o `gerador_infografico.py` (v4 tela cheia) e `texto_capa` para thumbnail 1280x720.
+Correções críticas da v5:
+- ELIMINA o bug de vídeos longos saindo com 32-35 segundos: agora possui catálogo próprio
+  de Longos profundos (750-980 palavras = 5 a 7 minutos reais) e rejeita qualquer resposta
+  de LLM com menos de 450 palavras no modo 'longo'.
+- ELIMINA duplicações no mesmo dia: quarentena persistente de 8 temas em
+  `data/historico_temas_financeiro.json` + filtro de sobreposição de tokens.
+- Mantém 100% de compatibilidade com `gerar_pacote_infografico_v3` e `gerar_pacote_v3`
+  esperados pelo `main.py`.
 """
 
 from __future__ import annotations
@@ -16,281 +17,545 @@ import json
 import os
 import random
 import re
+from pathlib import Path
 from typing import Any
 
 import requests
 
-MODELOS_GEMINI = (
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
-    "gemini-3.5-flash-lite",
-    "gemini-2.0-flash",
-)
+ARQUIVO_QUARENTENA = Path("data/historico_temas_financeiro.json")
+MODELOS_GEMINI = ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
 MODELOS_GROQ = ("llama-3.3-70b-versatile", "llama-3.1-8b-instant")
 
-TEMAS_BOLSO_REAL: dict[str, dict[str, Any]] = {
-    "nubank_vs_poupanca_5k": {
-        "palavras": ("5.000", "5 mil", "nubank", "caixinha", "poupanca", "poupança"),
-        "hashtags": ["#shorts", "#dinheiro", "#nubank", "#poupanca", "#investimentos"],
-        "fato": "Com Selic a 13,75% a.a. (Copom dez/2026), R$ 5.000 na Poupança rendem ~R$ 308/ano (6,17% + TR), enquanto em 100% do CDI (Nubank/Tesouro Selic) rendem ~R$ 560 líquidos/ano — quase o dobro com a mesma segurança.",
-        "short_pronto": {
-            "titulo": "R$ 5.000 no Nubank vs Poupança: A Diferença Choca 💰 #shorts",
-            "texto_capa": "R$ 5 MIL NO NUBANK",
-            "descricao": "Simulação real com a Selic a 13,75% ao ano: veja quanto R$ 5.000 rendem em 12 meses na Poupança contra 100% do CDI (Caixinha do Nubank / Tesouro Selic). Você ainda deixa dinheiro na poupança? Comenta!",
-            "narracao": (
-                "Se você deixar cinco mil reais na poupança hoje, em um ano seu dinheiro rende cerca de trezentos e oito reais. "
-                "Agora coloque exatamente os mesmos cinco mil reais na caixinha do Nubank ou no Tesouro Selic, com a Selic a treze vírgula setenta e cinco por cento ao ano. "
-                "Já descontando o Imposto de Renda, você recebe perto de quinhentos e sessenta reais — quase o dobro sem assumir risco extra. "
-                "Seu dinheiro hoje está na poupança ou no CDI? Comenta abaixo."
-            ),
-            "dados_visuais": {
-                "hook_topo": "R$ 5.000 EM 12 MESES",
-                "numero_destaque": "R$ 560 vs R$ 308",
-                "subtitulo_destaque": "Mesma segurança · Quase o DOBRO no CDI (Selic 13,75%)",
-                "comparacao": [
-                    {"label": "Poupança", "valor": 308, "texto": "R$ 308/ano", "cor": "#EF4444"},
-                    {"label": "Nubank / Selic (líq.)", "valor": 560, "texto": "R$ 560/ano", "cor": "#10B981"},
-                ],
-                "passos": [
-                    "1. Poupança perde força com Selic a 13,75%",
-                    "2. 100% do CDI tem liquidez diária",
-                    "3. Diferença passa de R$ 250 todo ano",
-                ],
-            },
+# ---------------------------------------------------------------------------
+# CATÁLOGO DE SHORTS VIRAIS v5 (42 a 55 segundos — ~115-135 palavras)
+# Estilo Investindo Inteligente (163k views) + Primo Pobre + Bolso Real BR
+# ---------------------------------------------------------------------------
+CATALOGO_SHORTS_V5: list[dict[str, Any]] = [
+    {
+        "tema_id": "short_1000_cada_banco_selic",
+        "titulo": "Quanto Rende R$ 1.000 em Cada Banco Hoje? (Selic 13,75%) 💰 #shorts",
+        "texto_capa": "R$ 1.000 EM CADA BANCO",
+        "selo_capa": "SELIC 13,75%",
+        "descricao": (
+            "Coloquei no papel quanto R$ 1.000 rendem em 12 meses na Poupança, no Nubank, "
+            "no CDB 100% CDI e no Tesouro Selic com a taxa em 13,75% ao ano."
+        ),
+        "hashtags": ["#shorts", "#financas", "#nubank", "#tesouroselic", "#dinheiro"],
+        "narracao": (
+            "Onde mil reais rendem mais hoje no Brasil com a Selic em treze vírgula setenta e cinco por cento? "
+            "Na poupança tradicional, depois de um ano inteiro, seus mil reais viram cerca de mil e setenta e oito reais. "
+            "Já nas caixinhas do Nubank ou num CDB de liquidez diária pagando cem por cento do CDI, "
+            "mesmo já descontando o Imposto de Renda, o valor líquido sobe para cerca de mil cento e quatorze reais. "
+            "E no Tesouro Selic, com a segurança do governo federal, o resultado líquido fica na mesma casa dos mil cento e treze reais. "
+            "Num único ano, deixar na poupança faz você perder quase metade do ganho real que poderia ter no mesmo nível de risco. "
+            "E você: em qual banco deixa sua reserva de emergência hoje? Comenta aqui."
+        ),
+        "dados_visuais": {
+            "selo": "SELIC 13,75% A.A.",
+            "hook_topo": "QUANTO RENDE R$ 1.000 EM 1 ANO?",
+            "numero_destaque": "R$ 1.114",
+            "subtitulo_destaque": "Líquido em CDB 100% CDI vs R$ 1.078 na Poupança",
+            "comparacao": [
+                {"label": "Poupança", "valor": 78, "texto": "+R$ 78", "cor": "#EF4444"},
+                {"label": "Tesouro Selic", "valor": 113, "texto": "+R$ 113", "cor": "#38BDF8"},
+                {"label": "Nubank / CDB 100%", "valor": 114, "texto": "+R$ 114", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Tire o dinheiro parado da Poupança hoje",
+                "2. Use CDB 100% CDI com liquidez diária ou Tesouro Selic",
+                "3. Reinvista todo mês para acelerar os juros compostos",
+            ],
+            "pergunta_final": "Em qual banco você deixa sua reserva hoje? Comenta!",
         },
     },
-    "salario_minimo_caixinha": {
-        "palavras": ("salário mínimo", "salario minimo", "1.518", "1518", "todo mês", "todo mes"),
-        "hashtags": ["#shorts", "#dinheiro", "#salariominimo", "#rendafixa", "#educacaofinanceira"],
-        "fato": "Guardando R$ 300 por mês em renda fixa a 100% do CDI (Selic 13,75% a.a.), em 1 ano você acumula ~R$ 3.830 e em 3 anos passa de R$ 13.000 graças aos juros compostos.",
-        "short_pronto": {
-            "titulo": "Guardar R$ 300 Por Mês na Selic a 13,75%: Quanto Vira? 📈 #shorts",
-            "texto_capa": "R$ 300 POR MÊS",
-            "descricao": "Quanto acumula quem guarda R$ 300 todos os meses com a Selic em 13,75% ao ano em 1, 3 e 5 anos? Veja a conta real dos juros compostos!",
-            "narracao": (
-                "Muita gente acha que trezentos reais por mês não mudam nada, até fazer a conta com a Selic a treze vírgula setenta e cinco por cento. "
-                "Em doze meses, você junta mais de três mil e oitocentos reais. Em três anos, o saldo passa de treze mil reais. "
-                "E em cinco anos, os juros compostos empurram esse valor para perto de vinte e cinco mil reais, sem precisar investir em nada arriscado. "
-                "Você consegue separar trezentos reais por mês? Comenta SIM ou NÃO."
-            ),
-            "dados_visuais": {
-                "hook_topo": "R$ 300/MÊS A 13,75% A.A.",
-                "numero_destaque": "R$ 24.900",
-                "subtitulo_destaque": "Acumulado estimado em 5 anos no Tesouro Selic / CDI",
-                "comparacao": [
-                    {"label": "1 Ano", "valor": 3830, "texto": "R$ 3.830", "cor": "#F59E0B"},
-                    {"label": "3 Anos", "valor": 13050, "texto": "R$ 13.050", "cor": "#38BDF8"},
-                    {"label": "5 Anos", "valor": 24900, "texto": "R$ 24.900", "cor": "#10B981"},
-                ],
-                "passos": [
-                    "1. Transfira no dia em que o salário cair",
-                    "2. Use CDB 100% CDI ou Tesouro Selic",
-                    "3. Juros trabalham todo mês para você",
-                ],
-            },
+    {
+        "tema_id": "short_100k_renda_mensal_selic",
+        "titulo": "Quanto Rende R$ 100.000 Por Mês na Selic a 13,75%? 💸 #shorts",
+        "texto_capa": "R$ 100 MIL POR MÊS",
+        "selo_capa": "RENDA PASSIVA",
+        "descricao": (
+            "Veja quanto R$ 100.000 pagam por mês livres de imposto no Tesouro Selic, "
+            "no CDB 100% CDI e na Poupança com a Selic em 13,75% ao ano."
+        ),
+        "hashtags": ["#shorts", "#rendapassiva", "#tesouroselic", "#investimentos", "#dinheiro"],
+        "narracao": (
+            "Se você acordasse hoje com cem mil reais na conta, já daria para viver de renda? "
+            "Com a Selic em treze vírgula setenta e cinco por cento ao ano, olha a conta real no bolso. "
+            "Na poupança, cem mil reais entregam cerca de seiscentos e trinta reais por mês. "
+            "Já no Tesouro Selic ou em um CDB de cem por cento do CDI, o rendimento bruto passa de mil e setenta reais por mês — "
+            "e mesmo depois do Imposto de Renda, caem cerca de oitocentos e noventa a novecentos e vinte reais líquidos todo mês, sem trabalhar uma hora extra. "
+            "Não paga todas as contas de uma família ainda, mas já quita um aluguel pequeno ou quase toda a conta do mercado. "
+            "Quanto por mês de renda passiva mudaria a sua vida hoje? Comenta o valor."
+        ),
+        "dados_visuais": {
+            "selo": "SIMULAÇÃO REAL",
+            "hook_topo": "R$ 100.000 NA SELIC A 13,75%",
+            "numero_destaque": "R$ 915 / MÊS",
+            "subtitulo_destaque": "Rendimento líquido estimado em CDB 100% CDI / Selic",
+            "comparacao": [
+                {"label": "Poupança", "valor": 630, "texto": "R$ 630/mês", "cor": "#EF4444"},
+                {"label": "Tesouro Selic (líq.)", "valor": 910, "texto": "R$ 910/mês", "cor": "#38BDF8"},
+                {"label": "CDB 100% CDI (líq.)", "valor": 915, "texto": "R$ 915/mês", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Nunca gaste 100% do rendimento: proteja contra a inflação",
+                "2. Acima de 2 anos, o IR cai para a alíquota mínima de 15%",
+                "3. Reinvestir juros dobra o patrimônio em cerca de 6 anos",
+            ],
+            "pergunta_final": "Qual renda passiva mensal mudaria sua vida hoje?",
         },
     },
-    "dividir_salario_3000": {
-        "palavras": ("dividir", "salário de", "salario de", "3.000", "3 mil", "sobrar dinheiro"),
-        "hashtags": ["#shorts", "#dinheiro", "#salario", "#financas", "#organizacaofinanceira"],
-        "fato": "Regra prática 50-30-20 adaptada para um salário de R$ 3.000 no Brasil: R$ 1.800 (60%) custos essenciais, R$ 600 (20%) lazer/variáveis e R$ 600 (20%) reserva/investimentos.",
-        "short_pronto": {
-            "titulo": "Como Dividir um Salário de R$ 3.000 Para Sobrar Todo Mês 💸 #shorts",
-            "texto_capa": "SALÁRIO DE R$ 3.000",
-            "descricao": "Ganha perto de R$ 3.000 e o dinheiro some antes do dia 20? Veja a divisão prática 60/20/20 para pagar as contas e montar sua reserva.",
-            "narracao": (
-                "Se você ganha três mil reais e o dinheiro desaparece antes do dia vinte, o problema não é só o valor: é o salário sem destino. "
-                "Teste a divisão sessenta, vinte, vinte. Assim que o dinheiro cair, separe seiscentos reais — vinte por cento — direto para a sua reserva. "
-                "Use até mil e oitocentos reais para contas fixas da casa e deixe seiscentos reais livres para lazer sem culpa. "
-                "Em um ano, só esse ajuste coloca mais de sete mil e quinhentos reais no seu bolso. Salva esse vídeo para montar o seu mês."
-            ),
-            "dados_visuais": {
-                "hook_topo": "SALÁRIO DE R$ 3.000 NA PRÁTICA",
-                "numero_destaque": "60% · 20% · 20%",
-                "subtitulo_destaque": "O mapa simples para sobrar mais de R$ 7.500 em 1 ano",
-                "comparacao": [
-                    {"label": "Contas Fixas (60%)", "valor": 1800, "texto": "R$ 1.800", "cor": "#F59E0B"},
-                    {"label": "Lazer Livre (20%)", "valor": 600, "texto": "R$ 600", "cor": "#38BDF8"},
-                    {"label": "Reserva/CDI (20%)", "valor": 600, "texto": "R$ 600", "cor": "#10B981"},
-                ],
-                "passos": [
-                    "1. Pague sua reserva no 1º dia do mês",
-                    "2. Separe o lazer numa conta à parte",
-                    "3. Em 12 meses: +R$ 7.500 guardados",
-                ],
-            },
+    {
+        "tema_id": "short_isencao_ir_5000_bolso",
+        "titulo": "Isenção do IR Até R$ 5.000: Quanto Sobra no Seu Bolso? 🇧🇷 #shorts",
+        "texto_capa": "ATÉ R$ 2.694 NO BOLSO",
+        "selo_capa": "NOVO IR 2026",
+        "descricao": (
+            "Com a nova tabela do Imposto de Renda isentando quem ganha até R$ 5.000 por mês, "
+            "veja quanto dinheiro volta para o seu bolso no ano inteiro."
+        ),
+        "hashtags": ["#shorts", "#impostoderenda", "#salario", "#financas", "#brasil"],
+        "narracao": (
+            "Quem ganha até cinco mil reais por mês finalmente saiu da mordida do Imposto de Renda — "
+            "mas quase ninguém fez a conta de quanto isso vira se você não torrar esse dinheiro. "
+            "Pela tabela oficial da Receita Federal, a economia chega a trezentos e doze reais por mês, "
+            "o que soma dois mil seiscentos e noventa e quatro reais livres no ano. "
+            "Se você deixar esse valor sumir no delivery e no cartão, nada muda na sua vida. "
+            "Mas se jogar esses mesmos trezentos e doze reais todo mês num investimento atrelado à Selic de treze vírgula setenta e cinco por cento, "
+            "em cinco anos você acumula mais de vinte e cinco mil reais sem precisar de aumento de salário. "
+            "Você vai investir essa folga ou pagar contas atrasadas? Comenta abaixo."
+        ),
+        "dados_visuais": {
+            "selo": "RECEITA FEDERAL",
+            "hook_topo": "ISENÇÃO DO IR ATÉ R$ 5.000",
+            "numero_destaque": "+R$ 2.694/ANO",
+            "subtitulo_destaque": "Economia anual de até R$ 312,89/mês no salário",
+            "comparacao": [
+                {"label": "1 Ano Guardado", "valor": 3980, "texto": "R$ 3.980", "cor": "#38BDF8"},
+                {"label": "3 Anos (Selic)", "valor": 13500, "texto": "R$ 13.500", "cor": "#F59E0B"},
+                {"label": "5 Anos (Selic)", "valor": 25400, "texto": "R$ 25.400", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Confira no holerite o valor exato que deixou de ser descontado",
+                "2. Programe transferência automática no dia do pagamento",
+                "3. Trate esse dinheiro como sua nova reserva blindada",
+            ],
+            "pergunta_final": "Você vai investir essa economia ou quitar dívidas?",
         },
     },
-    "ir_2026_isencao_5000": {
-        "palavras": ("imposto", "receita", "isenção", "isencao", "5.000", "2.694", "irpf", "ir 2026"),
-        "hashtags": ["#shorts", "#impostoderenda", "#salario", "#dinheiro", "#brasil"],
-        "fato": "Nova Tabela do IR 2026 (Receita Federal): isenção total para quem ganha até R$ 5.000/mês (economia de até R$ 312,89/mês ou R$ 2.694,15/ano) e desconto parcial até R$ 7.350/mês.",
-        "short_pronto": {
-            "titulo": "Isenção do IR Até R$ 5.000: Quanto Sobra no Seu Bolso? 🇧🇷 #shorts",
-            "texto_capa": "IR ZERO ATÉ 5 MIL",
-            "descricao": "Nova tabela do Imposto de Renda 2026: veja quanto sobra no salário de quem ganha até R$ 5.000 e como transformar essa economia em reserva.",
-            "narracao": (
-                "Com a nova tabela do Imposto de Renda, quem ganha até cinco mil reais por mês passou a ter isenção total — uma economia que chega a trezentos e doze reais por mês, ou quase dois mil e setecentos reais no ano. "
-                "E quem ganha até sete mil trezentos e cinquenta reais também recebeu desconto progressivo. "
-                "O erro de noventa por cento das pessoas é deixar esse dinheiro sumir no dia a dia. Se você investir essa economia todo mês, em cinco anos ela passa de vinte e quatro mil reais. "
-                "Você entrou na faixa de isenção? Comenta SIM ou NÃO."
-            ),
-            "dados_visuais": {
-                "hook_topo": "NOVA TABELA DO IR 2026",
-                "numero_destaque": "+R$ 2.694/ANO",
-                "subtitulo_destaque": "Isenção total até R$ 5.000/mês · Desconto até R$ 7.350",
-                "comparacao": [
-                    {"label": "Economia/Mês", "valor": 313, "texto": "R$ 312,89", "cor": "#38BDF8"},
-                    {"label": "Economia/Ano", "valor": 2694, "texto": "R$ 2.694", "cor": "#10B981"},
-                ],
-                "passos": [
-                    "1. Até R$ 5.000/mês: IR zerado",
-                    "2. R$ 5.000 a R$ 7.350: desconto parcial",
-                    "3. Invista a diferença antes de gastar",
-                ],
-            },
+    {
+        "tema_id": "short_rotativo_cartao_armadilha",
+        "titulo": "Pagar o Mínimo do Cartão Pode Custar 382% ao Ano 💳🚨 #shorts",
+        "texto_capa": "382% NO CARTÃO",
+        "selo_capa": "ALERTA BCB",
+        "descricao": (
+            "Dados oficiais do Banco Central mostram o juro anual do rotativo no BB, Nubank, "
+            "Bradesco e Itaú. Entenda por que pagar o mínimo destrói seu salário."
+        ),
+        "hashtags": ["#shorts", "#cartaodecredito", "#dividas", "#financas", "#bancos"],
+        "narracao": (
+            "Pagar só o valor mínimo da fatura do cartão de crédito é a armadilha financeira mais cara do Brasil. "
+            "Segundo dados oficiais do Banco Central, o juro anual do rotativo passa de trezentos e dezenove por cento no Banco do Brasil, "
+            "trezentos e quarenta e nove por cento no Nubank, trezentos e setenta e cinco no Bradesco e trezentos e oitenta e dois por cento no Itaú. "
+            "Mesmo com o teto legal limitando o juro a cem por cento da dívida original, uma fatura simples de dois mil reais "
+            "vira quatro mil reais num piscar de olhos se você rolar o saldo. "
+            "Se a fatura apertou, nunca pague o mínimo: parcele direto no app com taxa menor ou negocie antes do vencimento. "
+            "Você já caiu no rotativo alguma vez? Conta aqui nos comentários."
+        ),
+        "dados_visuais": {
+            "selo": "BANCO CENTRAL",
+            "hook_topo": "JUROS DO ROTATIVO NO BRASIL",
+            "numero_destaque": "382% A.A.",
+            "subtitulo_destaque": "Taxas anuais oficiais do crédito rotativo (BCB)",
+            "comparacao": [
+                {"label": "Banco do Brasil", "valor": 319, "texto": "319% a.a.", "cor": "#F59E0B"},
+                {"label": "Nubank", "valor": 349, "texto": "349% a.a.", "cor": "#A855F7"},
+                {"label": "Bradesco", "valor": 375, "texto": "375% a.a.", "cor": "#FB7185"},
+                {"label": "Itaú", "valor": 382, "texto": "382% a.a.", "cor": "#EF4444"},
+            ],
+            "passos": [
+                "1. Jamais pague apenas o mínimo da fatura",
+                "2. Compare parcelamento de fatura vs empréstimo mais barato",
+                "3. Reduza o limite do cartão para caber no seu salário real",
+            ],
+            "pergunta_final": "Você já caiu nos juros do rotativo? Conta aqui!",
         },
     },
-    "juntar_10mil_12_meses": {
-        "palavras": ("juntar", "10.000", "10 mil", "desafio", "12 meses"),
-        "hashtags": ["#shorts", "#juntardinheiro", "#dinheiro", "#metas", "#financas"],
-        "fato": "Para juntar R$ 10.000 em 12 meses rendendo 100% do CDI (Selic 13,75% a.a.), basta aportar cerca de R$ 790/mês — os juros completam os últimos R$ 520.",
-        "short_pronto": {
-            "titulo": "Como Juntar R$ 10.000 em 12 Meses Começando do Zero 💰 #shorts",
-            "texto_capa": "R$ 10 MIL EM 1 ANO",
-            "descricao": "O plano exato com a Selic a 13,75% para fechar os próximos 12 meses com R$ 10.000 na conta. Em casal fica menos de R$ 400 para cada!",
-            "narracao": (
-                "Quer fechar os próximos doze meses com dez mil reais na conta começando do zero? "
-                "Sem investir, você precisaria guardar oitocentos e trinta e três reais por mês. "
-                "Mas aplicando em renda fixa a cem por cento do CDI com a Selic a treze vírgula setenta e cinco por cento, você precisa de cerca de setecentos e noventa reais mensais — e os juros pagam mais de quinhentos reais por você. "
-                "Se for em casal, dá menos de quatrocentos reais para cada um. Topa esse desafio este ano? Comenta EU TOPO."
-            ),
-            "dados_visuais": {
-                "hook_topo": "DESAFIO R$ 10.000 EM 12 MESES",
-                "numero_destaque": "R$ 790 / MÊS",
-                "subtitulo_destaque": "Em casal: apenas R$ 395 por pessoa em 100% do CDI",
-                "comparacao": [
-                    {"label": "Seu Aporte (12x)", "valor": 9480, "texto": "R$ 9.480", "cor": "#38BDF8"},
-                    {"label": "Juros Pagos", "valor": 520, "texto": "+R$ 520", "cor": "#10B981"},
-                    {"label": "Total Final", "valor": 10000, "texto": "R$ 10.000", "cor": "#F59E0B"},
-                ],
-                "passos": [
-                    "1. Individual: R$ 790/mês no CDI",
-                    "2. Em casal: R$ 395 cada um",
-                    "3. Juros completam +R$ 520 no fim do ano",
-                ],
-            },
+    {
+        "tema_id": "short_rico_vs_pobre_salario",
+        "titulo": "O Que Quem Enriquece Faz no Dia do Pagamento (E Quase Ninguém Faz) 💡 #shorts",
+        "texto_capa": "DIA DO PAGAMENTO",
+        "selo_capa": "PSICOLOGIA REAL",
+        "descricao": (
+            "A diferença entre quem termina o mês no cheque especial e quem constrói patrimônio "
+            "acontece nos primeiros 10 minutos depois que o salário cai na conta."
+        ),
+        "hashtags": ["#shorts", "#educacaofinanceira", "#salario", "#dinheiro", "#riqueza"],
+        "narracao": (
+            "A maior diferença entre quem sempre fica sem dinheiro no dia vinte e quem constrói patrimônio "
+            "não é o tamanho do salário — é o que acontece nos primeiros dez minutos depois do pagamento cair. "
+            "A maioria recebe, paga boletos, gasta o resto durante o mês e promete guardar o que sobrar. "
+            "Spoiler: nunca sobra nada. "
+            "Quem enriquece inverte a ordem: no instante em que o salário cai, separa primeiro dez ou quinze por cento "
+            "e manda para uma conta separada rendendo cem por cento do CDI. "
+            "Só depois paga as contas e vive com o que restou. "
+            "Parece simples demais, mas mudar essa única ordem quebra o ciclo de viver zerado todo mês. "
+            "Você guarda antes de gastar ou tenta guardar o que sobra? Comenta."
+        ),
+        "dados_visuais": {
+            "selo": "HÁBITO DE OURO",
+            "hook_topo": "OS 10 MINUTOS DO PAGAMENTO",
+            "numero_destaque": "PAGUE-SE 1º",
+            "subtitulo_destaque": "Separe 10% a 15% assim que o salário cair na conta",
+            "comparacao": [
+                {"label": "Guardar o que sobra", "valor": 15, "texto": "R$ 0/mês", "cor": "#EF4444"},
+                {"label": "Separar 10% antes", "valor": 100, "texto": "Patrimônio real", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Salário caiu -> transfira 10% na mesma hora",
+                "2. Deixe em outro banco fora do app do dia a dia",
+                "3. Adapte os gastos ao restante, nunca o contrário",
+            ],
+            "pergunta_final": "Você guarda primeiro ou tenta guardar o que sobra?",
         },
     },
-    "rotativo_cartao_bancos": {
-        "palavras": ("rotativo", "cartão", "cartao", "itau", "itaú", "nubank 349", "bradesco", "382", "mínimo", "minimo"),
-        "hashtags": ["#shorts", "#cartaodecredito", "#dividas", "#dinheiro", "#bancos"],
-        "fato": "Ranking oficial do Banco Central (nov/dez 2026) no rotativo do cartão: BB 319,70% a.a., Nubank 349,01% a.a., Bradesco 375,63% a.a. e Itaú 382,74% a.a.",
-        "short_pronto": {
-            "titulo": "Ranking do Banco Central: Os Cartões Mais Caros do Brasil 💳😱 #shorts",
-            "texto_capa": "382% NO CARTÃO!",
-            "descricao": "Dados oficiais do Banco Central: compare os juros anuais do rotativo no Banco do Brasil, Nubank, Bradesco e Itaú antes de pagar o mínimo da fatura.",
-            "narracao": (
-                "Olha o ranking oficial do Banco Central para quem paga o mínimo da fatura do cartão. "
-                "No Banco do Brasil, o rotativo passa de trezentos e dezenove por cento ao ano. No Nubank, trezentos e quarenta e nove por cento. "
-                "No Bradesco, trezentos e setenta e cinco por cento. E no Itaú, bate trezentos e oitenta e dois por cento ao ano. "
-                "Na prática, pagar o mínimo dobra sua dívida em poucos meses. Se apertou, negocie o parcelamento antes do vencimento. Qual cartão você usa hoje?"
-            ),
-            "dados_visuais": {
-                "hook_topo": "RANKING OFICIAL · BANCO CENTRAL",
-                "numero_destaque": "382,7% A.A.",
-                "subtitulo_destaque": "Juros anuais do rotativo nos maiores bancos do Brasil",
-                "comparacao": [
-                    {"label": "Banco do Brasil", "valor": 320, "texto": "319,7%", "cor": "#F59E0B"},
-                    {"label": "Nubank", "valor": 349, "texto": "349,0%", "cor": "#A855F7"},
-                    {"label": "Bradesco", "valor": 376, "texto": "375,6%", "cor": "#F97316"},
-                    {"label": "Itaú", "valor": 383, "texto": "382,7%", "cor": "#EF4444"},
-                ],
-                "passos": [
-                    "1. Nunca pague apenas o mínimo",
-                    "2. Parcele a fatura antes do vencimento",
-                    "3. Troque dívida cara por taxa menor",
-                ],
-            },
+    {
+        "tema_id": "short_juntar_10mil_12meses",
+        "titulo": "Como Juntar R$ 10.000 em 12 Meses Começando do Zero em 2027 🎯 #shorts",
+        "texto_capa": "R$ 10 MIL EM 1 ANO",
+        "selo_capa": "META 2027",
+        "descricao": (
+            "Veja quanto precisa guardar por mês (sozinho ou em casal) na Selic a 13,75% "
+            "para fechar 12 meses com R$ 10.000 na conta."
+        ),
+        "hashtags": ["#shorts", "#juntardinheiro", "#meta2027", "#financas", "#investimentos"],
+        "narracao": (
+            "Juntar dez mil reais em doze meses parece impossível quando você olha o número fechado — "
+            "mas fica muito mais real quando você quebra a conta com juros compostos. "
+            "Com a Selic em treze vírgula setenta e cinco por cento ao ano, você não precisa tirar dez mil inteiros do próprio bolso. "
+            "Guardando cerca de setecentos e oitenta e cinco reais por mês num CDB de liquidez diária, "
+            "os juros colocam mais de quinhentos e oitenta reais extras e você fecha o ano com dez mil reais líquidos. "
+            "Se for um desafio em casal, são menos de trezentos e noventa e cinco reais para cada um por mês. "
+            "E se você ganha menos, começar com duzentos reais por mês já te coloca na frente de mais de oitenta por cento dos brasileiros. "
+            "Você topa o desafio dos dez mil em 2027? Comenta EU TOPO."
+        ),
+        "dados_visuais": {
+            "selo": "PLANO 2027",
+            "hook_topo": "COMO JUNTAR R$ 10.000 EM 12 MESES",
+            "numero_destaque": "R$ 785 / MÊS",
+            "subtitulo_destaque": "Ou R$ 393 por pessoa em casal (Selic 13,75%)",
+            "comparacao": [
+                {"label": "Mês 4", "valor": 3200, "texto": "R$ 3.200", "cor": "#38BDF8"},
+                {"label": "Mês 8", "valor": 6540, "texto": "R$ 6.540", "cor": "#F59E0B"},
+                {"label": "Mês 12", "valor": 10020, "texto": "R$ 10.020", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Crie uma caixinha com nome 'Meta R$ 10 Mil'",
+                "2. Aporte fixo no dia do salário + 50% do 13º",
+                "3. Corte 2 gastos invisíveis (assinaturas + delivery)",
+            ],
+            "pergunta_final": "Topa o desafio dos R$ 10 mil em 2027? Comenta!",
         },
     },
-    "sair_dividas_serasa": {
-        "palavras": ("serasa", "inadimpl", "nome sujo", "sair das dívidas", "sair das dividas", "83,9"),
-        "hashtags": ["#shorts", "#dividas", "#serasa", "#dinheiro", "#financas"],
-        "fato": "83,9 milhões de brasileiros estão no vermelho segundo a Serasa (2026). A estratégia bola de neve / juros maiores + negociação à vista no Feirão reduz dívidas em até 90%.",
-        "short_pronto": {
-            "titulo": "3 Passos Para Sair das Dívidas Mesmo Ganhando Pouco 📉 #shorts",
-            "texto_capa": "SAIA DAS DÍVIDAS",
-            "descricao": "Mais de 83 milhões de brasileiros estão negativados na Serasa. Veja os 3 passos práticos para negociar sem cair em novas parcelas impagáveis.",
-            "narracao": (
-                "Oitenta e três milhões de brasileiros estão com o nome no vermelho hoje, e quase metade repete o mesmo erro na hora de negociar. "
-                "Primeiro: nunca parcele uma dívida velha se a parcela não couber com folga no mês — senão você quebra de novo em sessenta dias. "
-                "Segundo: ataque primeiro a dívida com o maior juro, quase sempre cartão ou cheque especial. "
-                "Terceiro: junte dinheiro em separado para quitar à vista com desconto real no feirão. Salva esse passo a passo para aplicar hoje."
-            ),
-            "dados_visuais": {
-                "hook_topo": "83,9 MILHÕES NO VERMELHO",
-                "numero_destaque": "3 PASSOS REAIS",
-                "subtitulo_destaque": "Como quitar dívidas sem cair em nova bola de neve",
-                "comparacao": [
-                    {"label": "Endividados BR", "valor": 84, "texto": "83,9 Mi", "cor": "#EF4444"},
-                    {"label": "Reincidentes", "valor": 42, "texto": "42% em 10 anos", "cor": "#F59E0B"},
-                ],
-                "passos": [
-                    "1. Liste os juros do maior para o menor",
-                    "2. Não aceite parcela que aperte o mês",
-                    "3. Junte para quitar à vista com desconto",
-                ],
-            },
+]
+
+# ---------------------------------------------------------------------------
+# CATÁLOGO DE LONGOS PROFUNDOS v5 (5 a 7 minutos reais = ~780-950 palavras!)
+# NUNCA MAIS vídeos horizontais de 32 segundos!
+# ---------------------------------------------------------------------------
+CATALOGO_LONGOS_V5: list[dict[str, Any]] = [
+    {
+        "tema_id": "longo_sair_sufoco_2027_plano_12m",
+        "titulo": "Como Sair do Sufoco em 2027 Ganhando Pouco (Plano Real de 12 Meses)",
+        "texto_capa": "SAIA DO SUFOCO EM 2027",
+        "selo_capa": "PLANO 12 MESES",
+        "descricao": (
+            "Um plano prático, pé no chão e sem fórmulas mágicas para quem ganha até R$ 3.000 "
+            "sair das dívidas, montar reserva de emergência e fechar 2027 com dinheiro rendendo "
+            "na Selic a 13,75% ao ano.\n\n"
+            "CAPÍTULOS:\n"
+            "00:00 - A verdade sobre viver no limite\n"
+            "01:05 - Passo 1: Estancar o vazamento invisível\n"
+            "02:20 - Passo 2: A ordem certa para matar dívidas caras\n"
+            "03:40 - Passo 3: Montar sua primeira reserva de R$ 3.000\n"
+            "04:55 - Passo 4: Fazer a Selic a 13,75% trabalhar por você"
+        ),
+        "hashtags": ["#financas", "#educacaofinanceira", "#sairdasdividas", "#dinheiro"],
+        "narracao": (
+            "Se você trabalha o mês inteiro, vê o salário cair na conta e, antes mesmo do dia quinze, "
+            "já está fazendo conta para saber qual boleto vai atrasar, respira fundo: o problema quase nunca é falta de esforço. "
+            "Hoje mais de oitenta e três vírgula nove milhões de brasileiros estão com o nome negativado segundo dados da Serasa. "
+            "Isso prova que o sistema financeiro foi desenhado para te manter girando no parcelamento, no rotativo e na falta de reserva. "
+            "Mas existe uma saída concreta — e neste guia direto do Subsolo Financeiro você vai ver o plano exato de doze meses "
+            "para sair do sufoco em 2027 mesmo ganhando pouco.\n\n"
+            "Primeiro, precisamos encarar o vazamento invisível. A maioria das pessoas acha que o dinheiro some em grandes compras, "
+            "mas quando você abre o extrato dos últimos trinta dias, descobre que entre trezentos e seiscentos reais desaparecem "
+            "em taxas de entrega, compras por impulso no Pix, assinaturas esquecidas e tarifas bancárias que não precisavam existir. "
+            "Nos primeiros trinta dias do plano, sua única missão é fazer um raio-x brutal: anote cada real que sai durante uma semana "
+            "e corte imediatamente tudo o que não afeta sua saúde, moradia ou trabalho. "
+            "Se você ganha três mil reais e corta quatrocentos reais de vazamento, acabou de criar um aumento salarial líquido de treze por cento sem depender de chefe.\n\n"
+            "O segundo passo é atacar as dívidas na ordem matemática certa — e não na ordem de quem grita mais alto no telefone. "
+            "No Brasil, os juros do rotativo do cartão de crédito passam de trezentos e dezenove a trezentos e oitenta e dois por cento ao ano segundo o Banco Central. "
+            "Cheque especial e empréstimo pessoal sem garantia vêm logo atrás. "
+            "Enquanto você paga uma dívida que cresce a trezentos por cento ao ano, qualquer investimento que rende treze vírgula setenta e cinco por cento perde feio. "
+            "A regra é clara: dívida atrasada antiga no Serasa você não parcela no desespero. "
+            "Você junta dinheiro à vista numa conta separada e espera os feirões de negociação, onde os descontos chegam a setenta, oitenta e até noventa por cento. "
+            "Já a dívida ativa do mês — como cartão de crédito — você estanca hoje: zere o parcelamento novo e negocie a fatura inteira por uma taxa menor antes de entrar no rotativo.\n\n"
+            "Terceiro passo: construir o seu escudo de paz, a reserva de emergência. "
+            "Muita gente trava porque ouve que precisa juntar seis meses de salário logo de cara — e desiste antes de começar. "
+            "Esqueça o número perfeito no início e foque na primeira meta real: mil reais, depois três mil reais. "
+            "Por que mil reais mudam a sua vida? Porque quando o pneu fura, o remédio aparece ou o gás acaba, você não precisa mais recorrer ao cartão de crédito. "
+            "Você quebra a raiz que cria novas dívidas. E onde guardar essa reserva? Jamais na poupança. "
+            "Coloque em um CDB de liquidez diária de banco sólido pagando cem por cento do CDI ou no Tesouro Selic, "
+            "onde seu dinheiro rende perto de treze vírgula setenta e cinco por cento ao ano e pode ser resgatado no mesmo dia.\n\n"
+            "Quarto passo: aproveitar a nova regra do Imposto de Renda e o poder do aporte automático. "
+            "Para quem ganha até cinco mil reais por mês, a isenção do IR deixa até trezentos e doze reais extras no bolso todo mês — "
+            "quase dois mil e setecentos reais no ano. "
+            "Some essa folga ao dinheiro que você resgatou dos cortes invisíveis e programe uma transferência automática no exato dia em que o salário cai. "
+            "Se você conseguir direcionar quinhentos reais por mês durante doze meses na Selic atual, fecha o primeiro ano com mais de seis mil e trezentos reais líquidos. "
+            "Em três anos, mantendo a constância, passa de vinte e um mil reais. Em cinco anos, ultrapassa quarenta mil reais.\n\n"
+            "Sair da pobreza ou do aperto não acontece com um golpe de sorte — acontece quando você para de financiar banco com juros abusivos "
+            "e coloca os juros compostos para trabalhar do seu lado todos os meses. "
+            "Se você quer virar o jogo financeiro em 2027, inscreva-se no Subsolo Financeiro e comenta abaixo: "
+            "qual é a sua maior meta financeira para os próximos doze meses?"
+        ),
+        "dados_visuais": {
+            "selo": "PLANO 2027",
+            "hook_topo": "SAIA DO SUFOCO EM 12 MESES",
+            "numero_destaque": "R$ 6.380",
+            "subtitulo_destaque": "Em 1 ano guardando R$ 500/mês na Selic a 13,75%",
+            "comparacao": [
+                {"label": "Mês 3 (Escudo)", "valor": 1520, "texto": "R$ 1.520", "cor": "#38BDF8"},
+                {"label": "Mês 6 (Reserva)", "valor": 3100, "texto": "R$ 3.100", "cor": "#F59E0B"},
+                {"label": "Mês 12 (Virada)", "valor": 6380, "texto": "R$ 6.380", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Corte R$ 300-400 de vazamentos invisíveis no extrato",
+                "2. Estanque o rotativo (382% a.a.) e negocie à vista no Serasa",
+                "3. Automatize seu aporte em CDB 100% CDI no dia do pagamento",
+            ],
+            "pergunta_final": "Qual é a sua maior meta financeira para 2027? Comenta!",
         },
     },
-    "tesouro_selic_100k": {
-        "palavras": ("100 mil", "100.000", "tesouro selic", "renda passiva", "reserva de emergência", "reserva de emergencia"),
-        "hashtags": ["#shorts", "#tesouroselic", "#rendapassiva", "#investimentos", "#dinheiro"],
-        "fato": "Com Selic a 13,75% a.a., R$ 100.000 no Tesouro Selic rendem cerca de R$ 930 a R$ 980 líquidos por mês (já descontando IR).",
-        "short_pronto": {
-            "titulo": "Quanto Rende R$ 100.000 no Tesouro Selic Hoje? (13,75%) 💰 #shorts",
-            "texto_capa": "R$ 100 MIL NA SELIC",
-            "descricao": "Simulação atualizada com a Selic em 13,75% ao ano: veja quanto R$ 100 mil pagam por mês livres de Imposto de Renda no Tesouro Selic.",
-            "narracao": (
-                "Com a taxa Selic em treze vírgula setenta e cinco por cento ao ano, quanto rende cem mil reais parados no Tesouro Selic hoje? "
-                "No bruto, são cerca de mil e oitenta reais por mês. Já descontando o Imposto de Renda, sobram perto de novecentos e trinta reais líquidos todo mês — pingando sem você precisar trabalhar um minuto a mais. "
-                "Na poupança, esse mesmo valor renderia só quinhentos e quinze reais. "
-                "Você prefere renda fixa segura ou ações? Comenta abaixo."
-            ),
-            "dados_visuais": {
-                "hook_topo": "R$ 100.000 COM SELIC A 13,75%",
-                "numero_destaque": "R$ 930 / MÊS",
-                "subtitulo_destaque": "Rendimento mensal líquido estimado vs Poupança",
-                "comparacao": [
-                    {"label": "Poupança/Mês", "valor": 515, "texto": "R$ 515/mês", "cor": "#EF4444"},
-                    {"label": "Tesouro Selic (líq.)", "valor": 930, "texto": "R$ 930/mês", "cor": "#10B981"},
-                ],
-                "passos": [
-                    "1. Liquidez diária com segurança do Tesouro",
-                    "2. Quase R$ 415/mês a mais que a poupança",
-                    "3. Em 1 ano: +R$ 11.200 líquidos",
-                ],
-            },
+    {
+        "tema_id": "longo_psicologia_ricos_vs_classe_media",
+        "titulo": "O Que os Ricos Fazem Com o Salário Que a Classe Média Nunca Aprende",
+        "texto_capa": "RICOS VS CLASSE MÉDIA",
+        "selo_capa": "PSICOLOGIA REAL",
+        "descricao": (
+            "Por que pessoas com salários altos continuam quebradas enquanto trabalhadores comuns "
+            "constroem patrimônio milionário? Veja as 5 diferenças de comportamento financeiro que mudam tudo.\n\n"
+            "CAPÍTULOS:\n"
+            "00:00 - Por que ganhar mais não resolve sozinho\n"
+            "01:15 - Regra 1: Ativos primeiro, estilo de vida depois\n"
+            "02:30 - Regra 2: O perigo invisível da inflação do estilo de vida\n"
+            "03:45 - Regra 3: Tempo vale mais que taxa milagrosa\n"
+            "05:00 - Regra 4: O custo real de parecer rico no Brasil"
+        ),
+        "hashtags": ["#psicologiadodinheiro", "#educacaofinanceira", "#riqueza", "#financas"],
+        "narracao": (
+            "Você provavelmente conhece alguém que ganha dez ou quinze mil reais por mês e vive pendurado no cheque especial, "
+            "enquanto outra pessoa que ganha metade disso tem casa quitada, reserva gorda e dorme tranquila toda noite. "
+            "Como isso é possível? Porque enriquecer tem muito menos a ver com inteligência matemática e muito mais a ver com comportamento. "
+            "No clássico A Psicologia Financeira, Morgan Housel mostra que finanças pessoais são o único campo do mundo "
+            "onde uma pessoa comum disciplinada vence facilmente um gênio impaciente. "
+            "Neste vídeo do Subsolo Financeiro, vamos destrinchar o que quem constrói riqueza faz com o salário — "
+            "e o que mantém a classe média presa na corrida dos ratos.\n\n"
+            "A primeira diferença brutal está na definição de riqueza. "
+            "A classe média confunde riqueza com renda aparente: carro financiado em sessenta vezes, celular parcelado do ano e roupas de marca. "
+            "Só que riqueza de verdade é exatamente o dinheiro que você NÃO vê — é o patrimônio investido que compra a sua liberdade de dizer não. "
+            "Quando alguém financia um carro de oitenta mil reais no Brasil com juros altos, paga quase dois carros ao banco "
+            "e ainda assume seguro, IPVA e manutenção que drenam mais de mil e quinhentos reais todo mês. "
+            "Quem enriquece faz o inverso: compra ativos geradores de renda primeiro — como Tesouro Selic, CDBs sólidos e bons fundos ou ações — "
+            "e só sobe o padrão de vida quando os rendimentos ajudam a pagar a conta.\n\n"
+            "A segunda armadilha é a inflação do estilo de vida. "
+            "A cada aumento de salário, promoção ou renda extra, o padrão de gastos sobe na mesma semana. "
+            "Troca de apartamento, aumenta o limite do cartão, pede mais comida fora. "
+            "O resultado? A pessoa passa dez anos crescendo na carreira, mas sua margem de sobra continua zero. "
+            "Quem constrói patrimônio adota a regra da metade: sempre que a renda sobe, pelo menos cinquenta por cento do aumento vai direto para investimentos "
+            "antes mesmo de entrar no orçamento mensal.\n\n"
+            "A terceira diferença é entender que tempo vence taxa. "
+            "A classe média costuma cair em promessas de lucro rápido, pirâmides e apostas porque começou tarde e quer recuperar o tempo perdido em dois meses. "
+            "Já quem acumula patrimônio de verdade respeita os juros compostos silenciosos. "
+            "Com a Selic em treze vírgula setenta e cinco por cento ao ano no Brasil, quinhentos reais investidos todo mês durante dez anos "
+            "somam sessenta mil reais saídos do seu bolso — mas viram mais de cento e vinte mil reais no total. "
+            "Nos primeiros anos parece devagar, quase chato. Mas depois do quinto ano, os juros mensais começam a superar o valor que você aporta do salário.\n\n"
+            "Por fim, existe o hábito número um de proteção: pagar a si mesmo primeiro e manter custo fixo baixo. "
+            "Quanto menor o seu custo fixo obrigatório — aluguel, financiamento, parcelas — maior é a sua margem de segurança contra demissões, crises e imprevistos. "
+            "Liberdade financeira não começa quando você vira milionário; ela começa no dia em que suas contas cabem com folga dentro do que você ganha "
+            "e o seu dinheiro trabalha no escuro vinte e quatro horas por dia.\n\n"
+            "Qual dessas armadilhas você já percebeu acontecendo na sua rotina? "
+            "Inscreva-se no Subsolo Financeiro e deixa seu comentário abaixo."
+        ),
+        "dados_visuais": {
+            "selo": "PSICOLOGIA DO DINHEIRO",
+            "hook_topo": "POR QUE GANHAR MAIS NÃO BASTA",
+            "numero_destaque": "2X MAIS",
+            "subtitulo_destaque": "R$ 500/mês por 10 anos viram +R$ 120 mil nos juros compostos",
+            "comparacao": [
+                {"label": "Seu Bolso (10 anos)", "valor": 60000, "texto": "R$ 60 mil", "cor": "#38BDF8"},
+                {"label": "Com Juros Compostos", "valor": 122000, "texto": "R$ 122 mil", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Compre ativos antes de subir o padrão de vida",
+                "2. Guarde 50% de todo aumento ou renda extra",
+                "3. Mantenha custos fixos abaixo de 50% do salário",
+            ],
+            "pergunta_final": "Qual dessas armadilhas mais trava o brasileiro hoje?",
         },
     },
-}
+    {
+        "tema_id": "longo_quanto_rende_1k_10k_100k_bancos",
+        "titulo": "Quanto Rende R$ 1.000, R$ 10.000 e R$ 100.000 Hoje (Selic a 13,75%)",
+        "texto_capa": "R$ 1K, 10K E 100K HOJE",
+        "selo_capa": "SELIC 13,75%",
+        "descricao": (
+            "Simulação completa e atualizada com a taxa Selic em 13,75% ao ano (Copom dez/2026): "
+            "compare Poupança, Nubank, CDB 100% CDI e Tesouro Selic em 1 mês e 1 ano.\n\n"
+            "CAPÍTULOS:\n"
+            "00:00 - O cenário real da Selic a 13,75%\n"
+            "01:10 - Simulação 1: R$ 1.000 investidos\n"
+            "02:25 - Simulação 2: R$ 10.000 investidos\n"
+            "03:45 - Simulação 3: R$ 100.000 investidos\n"
+            "05:00 - Onde colocar cada objetivo sem perder dinheiro"
+        ),
+        "hashtags": ["#tesouroselic", "#nubank", "#rendafixa", "#investimentos", "#selic"],
+        "narracao": (
+            "Com a taxa Selic definida pelo Banco Central em treze vírgula setenta e cinco por cento ao ano, "
+            "o Brasil continua oferecendo um dos maiores juros reais do planeta na renda fixa. "
+            "Mas na prática, quanto dinheiro pinga na conta de quem aplica mil reais, dez mil reais ou cem mil reais? "
+            "Hoje no Subsolo Financeiro vamos colocar lado a lado a Poupança, as Caixinhas do Nubank, "
+            "um CDB de cem por cento do CDI e o Tesouro Selic — já descontando o Imposto de Renda para você ver o valor real que vai para o bolso.\n\n"
+            "Começando por mil reais: na poupança, que rende perto de zero vírgula cinco por cento ao mês mais a Taxa Referencial, "
+            "mil reais geram cerca de seis reais e trinta centavos no primeiro mês e setenta e oito reais depois de um ano inteiro. "
+            "No Nubank ou num CDB de liquidez diária pagando cem por cento do CDI, mil reais entregam cerca de nove reais líquidos por mês "
+            "e chegam a mil cento e quatorze reais líquidos após doze meses. "
+            "No Tesouro Selic, o número é praticamente idêntico: mil cento e treze reais líquidos. "
+            "Parece pouco no começo, mas a diferença percentual é enorme: mais de quarenta por cento de ganho extra sobre a poupança.\n\n"
+            "Agora subindo para dez mil reais — o primeiro grande marco da reserva de emergência brasileira. "
+            "Na poupança, dez mil reais rendem cerca de sessenta e três reais por mês, somando setecentos e oitenta reais no ano. "
+            "Já no CDB cem por cento do CDI ou no Tesouro Selic, o rendimento líquido pula para cerca de noventa e um reais por mês, "
+            "totalizando mil cento e quarenta reais líquidos em doze meses. "
+            "Só por tirar dez mil reais da poupança e apertar dois botões para colocar no CDI, você ganha trezentos e sessenta reais extras no ano "
+            "sem assumir risco de bolsa.\n\n"
+            "E quando o patrimônio chega a cem mil reais, o jogo muda de patamar. "
+            "Na poupança, cem mil rendem cerca de seiscentos e trinta reais mensais — sete mil e oitocentos reais por ano. "
+            "No CDB cem por cento do CDI ou no Tesouro Selic, o rendimento bruto passa de mil e setenta reais por mês, "
+            "e o valor líquido livre de imposto fica em torno de novecentos e dez a novecentos e quinze reais todo santo mês — "
+            "ou mais de onze mil e quatrocentos reais no ano. "
+            "E tem um detalhe que poucos lembram: acima de dois anos sem resgatar, o Imposto de Renda cai da alíquota inicial de vinte e dois vírgula cinco por cento "
+            "para quinze por cento, aumentando ainda mais o valor que fica com você.\n\n"
+            "Mas atenção a dois cuidados fundamentais: primeiro, nunca gaste cem por cento do rendimento se quiser preservar seu poder de compra, "
+            "porque a inflação — o IPCA — corrói cerca de quatro vírgula cinco por cento ao ano. "
+            "Reinvista pelo menos um terço do rendimento. Segundo, respeite o limite de duzentos e cinquenta mil reais por instituição garantido pelo FGC em CDBs, "
+            "ou use o Tesouro Selic que tem garantia direta do Tesouro Nacional.\n\n"
+            "Em qual dessas três faixas você está hoje — rumo aos mil, aos dez mil ou aos cem mil reais? "
+            "Inscreva-se no Subsolo Financeiro e comenta abaixo qual simulação você quer ver no próximo vídeo."
+        ),
+        "dados_visuais": {
+            "selo": "SELIC 13,75% A.A.",
+            "hook_topo": "SIMULAÇÃO REAL EM 12 MESES",
+            "numero_destaque": "+R$ 11.400",
+            "subtitulo_destaque": "Rendimento líquido anual de R$ 100k no CDB 100% CDI",
+            "comparacao": [
+                {"label": "R$ 1.000 (1 ano)", "valor": 114, "texto": "+R$ 114 líq.", "cor": "#38BDF8"},
+                {"label": "R$ 10.000 (1 ano)", "valor": 1140, "texto": "+R$ 1.140 líq.", "cor": "#F59E0B"},
+                {"label": "R$ 100.000 (1 ano)", "valor": 11400, "texto": "+R$ 11.400 líq.", "cor": "#00E676"},
+            ],
+            "passos": [
+                "1. Troque Poupança por CDB 100% CDI ou Tesouro Selic",
+                "2. Deixe render +2 anos para pagar IR mínimo de 15%",
+                "3. Reinvista parte dos juros para vencer a inflação",
+            ],
+            "pergunta_final": "Qual faixa você quer atingir primeiro: 1k, 10k ou 100k?",
+        },
+    },
+    {
+        "tema_id": "longo_armadilhas_bancos_brasileiros",
+        "titulo": "7 Armadilhas Silenciosas dos Bancos Que Sugam Seu Salário Todo Mês",
+        "texto_capa": "7 ARMADILHAS DOS BANCOS",
+        "selo_capa": "ALERTA BANCOS",
+        "descricao": (
+            "Descubra os 7 produtos e cobranças embutidas que os bancos brasileiros empurram "
+            "todos os dias e como cancelar cada uma delas para sobrar mais dinheiro no mês.\n\n"
+            "CAPÍTULOS:\n"
+            "00:00 - Como os bancos lucram bilhões com desatenção\n"
+            "01:05 - Armadilhas 1 e 2: Rotativo e Cheque Especial\n"
+            "02:20 - Armadilhas 3 e 4: Título de Capitalização e Cesta de Tarifas\n"
+            "03:40 - Armadilhas 5 e 6: Seguro Prestamista e Poupança Automática\n"
+            "04:55 - Armadilha 7: Parcelamento 'sem juros' com desconto escondido"
+        ),
+        "hashtags": ["#bancos", "#financas", "#dinheiro", "#cartaodecredito", "#educacaofinanceira"],
+        "narracao": (
+            "Os bancos brasileiros batem recordes de lucro ano após ano, e grande parte desse dinheiro não vem de grandes investidores — "
+            "vem de pequenas armadilhas silenciosas espalhadas na conta corrente do trabalhador comum. "
+            "Hoje no Subsolo Financeiro vamos abrir a caixa-preta das sete cobranças e produtos que mais drenam o seu salário sem você perceber.\n\n"
+            "Armadilha número um: o rotativo do cartão de crédito. "
+            "Quando o aplicativo oferece a opção de pagar apenas o mínimo com um botão verde bem chamativo, ele não está te ajudando. "
+            "Segundo o Banco Central, as taxas anuais do rotativo chegam a trezentos e oitenta e dois por cento ao ano. "
+            "Armadilha número dois: o cheque especial aprovado automaticamente na conta. "
+            "Muitos aplicativos misturam o limite do cheque especial com o seu saldo disponível na tela inicial, fazendo parecer que você tem dinheiro sobrando "
+            "quando na verdade está entrando num juro de até oito por cento ao mês.\n\n"
+            "Armadilha número três: o famoso título de capitalização. "
+            "O gerente vende como se fosse uma forma de guardar dinheiro concorrendo a prêmios. "
+            "Na realidade, ele rende menos que a poupança, perde feio para a inflação e se você precisar sacar antes do prazo, recebe menos do que colocou. "
+            "Se quiser guardar dinheiro, use Tesouro Selic ou CDB de liquidez diária; se quiser apostar, compre um bilhete separado com troco.\n\n"
+            "Armadilha número quatro: pacote de tarifas de conta corrente. "
+            "Pela resolução do Banco Central, todo banco no Brasil é obrigado a oferecer o pacote de Serviços Essenciais totalmente gratuito. "
+            "Mesmo assim, milhões de brasileiros ainda pagam quarenta, sessenta ou oitenta reais por mês de tarifa — quase mil reais jogados fora por ano. "
+            "Basta abrir o chat do banco e exigir a migração para Serviços Essenciais gratuitos.\n\n"
+            "Armadilha número cinco: seguro prestamista e venda casada em empréstimos. "
+            "Na hora de contratar um crédito ou financiamento, o banco embute seguros que aumentam a parcela sem explicar que eles são opcionais. "
+            "Você tem direito legal de cancelar seguros contratados sem consentimento claro e pedir o estorno.\n\n"
+            "Armadilha número seis: deixar dinheiro parado na conta corrente ou na poupança automática. "
+            "Enquanto seu dinheiro fica parado rendendo zero, o banco empresta esse mesmo recurso a juros altíssimos e fica com todo o spread.\n\n"
+            "E armadilha número sete: o parcelamento dito sem juros. "
+            "No Brasil, o juro já vem embutido no preço à vista para cobrir o custo de doze parcelas. "
+            "Quem pergunta o desconto no Pix consegue economizar de cinco a doze por cento na hora — um retorno instantâneo maior que meses de renda fixa.\n\n"
+            "Quantas dessas sete armadilhas já apareceram na sua conta? "
+            "Inscreva-se no Subsolo Financeiro e comenta abaixo qual delas você vai cancelar ainda hoje."
+        ),
+        "dados_visuais": {
+            "selo": "ALERTA BANCOS",
+            "hook_topo": "7 ARMADILHAS QUE SUGAM SEU SALÁRIO",
+            "numero_destaque": "R$ 960/ANO",
+            "subtitulo_destaque": "Só em tarifas de conta que deveriam ser GRATUITAS",
+            "comparacao": [
+                {"label": "Serviços Essenciais", "valor": 1, "texto": "R$ 0/mês", "cor": "#00E676"},
+                {"label": "Pacote Bancário", "valor": 80, "texto": "R$ 80/mês", "cor": "#EF4444"},
+            ],
+            "passos": [
+                "1. Exija Serviços Essenciais gratuitos no chat do banco",
+                "2. Cancele títulos de capitalização e seguros embutidos",
+                "3. Desative o cheque especial misturado ao saldo",
+            ],
+            "pergunta_final": "Qual dessas 7 armadilhas você já viu no seu banco?",
+        },
+    },
+]
 
 
-def _as_dict(val: Any) -> dict[str, Any]:
-    return val if isinstance(val, dict) else {}
+def _carregar_quarentena() -> list[str]:
+    if not ARQUIVO_QUARENTENA.exists():
+        return []
+    try:
+        dados = json.loads(ARQUIVO_QUARENTENA.read_text(encoding="utf-8"))
+        if isinstance(dados, list):
+            return [str(x) for x in dados][-20:]
+    except (OSError, json.JSONDecodeError):
+        pass
+    return []
 
 
-def _detectar_tema(titulo: str) -> str | None:
-    t = (titulo or "").lower()
-    for tema_id, info in TEMAS_BOLSO_REAL.items():
-        if any(p in t for p in info["palavras"]):
-            return tema_id
-    return None
+def _registrar_quarentena(tema_id: str) -> None:
+    hist = _carregar_quarentena()
+    hist.append(tema_id)
+    ARQUIVO_QUARENTENA.parent.mkdir(parents=True, exist_ok=True)
+    ARQUIVO_QUARENTENA.write_text(json.dumps(hist[-20:], ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _tokens_titulo(titulo: str) -> set[str]:
-    limpo = re.sub(r"#\w+", "", (titulo or "").lower())
+def _tokens(texto: str) -> set[str]:
+    limpo = re.sub(r"#\w+", "", (texto or "").lower())
     stop = {"para", "como", "mais", "menos", "sobre", "quem", "voce", "você", "pelo", "pela", "isso", "brasil", "hoje"}
     return {
         p for p in re.findall(r"[a-zà-ú0-9]+", limpo)
@@ -298,69 +563,32 @@ def _tokens_titulo(titulo: str) -> set[str]:
     }
 
 
-def _titulo_proibido(titulo: str, titulos_ja_usados: list[str]) -> bool:
-    tema_novo = _detectar_tema(titulo)
-    temas_recentes = {_detectar_tema(t) for t in titulos_ja_usados[-5:] if t}
-    temas_recentes.discard(None)
-    if tema_novo and tema_novo in temas_recentes:
-        return True
-
-    novos = _tokens_titulo(titulo)
-    for antigo in titulos_ja_usados[-25:]:
-        antigos = _tokens_titulo(antigo)
+def _titulo_repetido(titulo: str, usados: list[str]) -> bool:
+    novos = _tokens(titulo)
+    for antigo in usados[-25:]:
+        antigos = _tokens(antigo)
         if novos and antigos:
             inter = len(novos & antigos) / max(min(len(novos), len(antigos)), 1)
-            if inter >= 0.45:
+            if inter >= 0.48:
                 return True
     return False
 
 
-def _escolher_tema_livre(titulos_ja_usados: list[str]) -> tuple[str, dict[str, Any]]:
-    temas_recentes = {_detectar_tema(t) for t in titulos_ja_usados[-5:] if t}
-    temas_recentes.discard(None)
-    livres = [tid for tid in TEMAS_BOLSO_REAL if tid not in temas_recentes]
+def _selecionar_catalogo(catalogo: list[dict[str, Any]], usados: list[str]) -> dict[str, Any]:
+    recentes = set(_carregar_quarentena()[-8:])
+    livres = [
+        item for item in catalogo
+        if str(item.get("tema_id", "")) not in recentes
+        and not _titulo_repetido(str(item.get("titulo", "")), usados)
+    ]
     if not livres:
-        livres = list(TEMAS_BOLSO_REAL.keys())
-    escolhido = random.choice(livres)
-    return escolhido, TEMAS_BOLSO_REAL[escolhido]
+        livres = [item for item in catalogo if str(item.get("tema_id", "")) not in recentes] or list(catalogo)
+    escolhido = json.loads(json.dumps(random.choice(livres), ensure_ascii=False))
+    _registrar_quarentena(str(escolhido.get("tema_id", "tema_generico")))
+    return escolhido
 
 
-def gerar_pacote_v3(
-    cfg: dict[str, Any],
-    formato: str = "shorts",
-    titulos_ja_usados: list[str] | None = None,
-) -> dict[str, Any]:
-    """
-    Gera pacote completo (compatível com `main.py` do Subsolo Financeiro):
-    - No modo 'shorts': prioriza os roteiros de alta busca ('Bolso Real Brasil') fora da quarentena
-      para garantir títulos magnéticos, hashtags cirúrgicas e infográficos 100% fiéis à conta falada.
-    - No modo 'longo': gera roteiro investigativo aprofundado via Gemini/Groq sobre 1 tema livre
-      com dados visuais completos + texto de capa 1280x720.
-    """
-    usados = list(titulos_ja_usados or [])
-    tema_id, tema_info = _escolher_tema_livre(usados)
-
-    if formato == "shorts":
-        pronto = json.loads(json.dumps(tema_info["short_pronto"], ensure_ascii=False))
-        hashtags = " ".join(tema_info["hashtags"])
-        pronto["descricao"] = f"{pronto['descricao']}\n\n{hashtags}"
-        pronto["hashtags"] = list(tema_info["hashtags"])
-        pronto["tema_id"] = tema_id
-        return pronto
-
-    # Para vídeos longos, usa LLM focado exclusivamente no tema livre sorteado (com fallback sólido)
-    gerado = _gerar_longo_llm(tema_id, tema_info, usados)
-    if gerado:
-        return gerado
-
-    base = json.loads(json.dumps(tema_info["short_pronto"], ensure_ascii=False))
-    base["titulo"] = base["titulo"].replace("#shorts", "").strip()
-    base["hashtags"] = [h for h in tema_info["hashtags"] if h.lower() != "#shorts"]
-    base["tema_id"] = tema_id
-    return base
-
-
-def _gerar_longo_llm(tema_id: str, tema_info: dict[str, Any], usados: list[str]) -> dict[str, Any] | None:
+def _gerar_longo_llm(base_tema: dict[str, Any], usados: list[str]) -> dict[str, Any] | None:
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if not gemini_key and not groq_key:
@@ -368,21 +596,20 @@ def _gerar_longo_llm(tema_id: str, tema_info: dict[str, Any], usados: list[str])
 
     evitar = "\n".join(f"- {t}" for t in usados[-15:])
     prompt = f"""
-Você é roteirista de finanças pessoais no YouTube Brasil (estilo prático e direto no bolso, como Primo Pobre / Me Poupe / Canal do Holder).
-Crie um vídeo longo (650 a 900 palavras) focado EXCLUSIVAMENTE neste tema real do Brasil:
-TEMA: {tema_id}
-FATO BASE REAL: {tema_info['fato']}
+Você é roteirista sênior de finanças pessoais no YouTube Brasil (estilo Primo Pobre + A Psicologia Financeira + Investindo Inteligente).
+Crie um roteiro de VÍDEO LONGO completo com 750 a 950 palavras (OBRIGATÓRIO >= 550 palavras para dar 5 a 7 minutos de vídeo!) inspirado neste tema real do Brasil (dezembro 2026 / 2027, Selic 13,75% a.a., isenção IR até R$ 5.000, Serasa 83,9 milhões):
+TEMA BASE: {base_tema['titulo']}
 
-NÃO repita estes títulos:
+NÃO repita nenhum destes títulos recentes:
 {evitar}
 
 REGRAS OBRIGATÓRIAS:
-- Título chamativo com valor em R$ ou número concreto (máximo 68 caracteres, sem linguagem acadêmica/jornalística).
-- 'texto_capa': 2 a 4 palavras em MAIÚSCULAS com número forte (ex.: 'R$ 100 MIL NA SELIC', 'SALÁRIO DE R$ 3.000').
-- 'narracao': texto corrido pronto para voz em português do Brasil, com simulações reais passo a passo.
-- 'dados_visuais': preencha exatamente com 'hook_topo', 'numero_destaque', 'subtitulo_destaque', 'comparacao' (2 a 4 barras com label/valor/texto/cor) e 'passos' (3 itens curtos).
-- Responda APENAS com JSON válido:
-{{"titulo": "...", "texto_capa": "...", "descricao": "...", "narracao": "...", "dados_visuais": {{"hook_topo": "...", "numero_destaque": "...", "subtitulo_destaque": "...", "comparacao": [{{"label": "...", "valor": 100, "texto": "R$ 100", "cor": "#10B981"}}], "passos": ["1. ...", "2. ...", "3. ..."]}}}}
+1. 'titulo': magnético com valor em R$ ou número concreto (máx 68 chars, sem #shorts).
+2. 'texto_capa': 2 a 4 palavras GIGANTES em maiúsculas (ex.: 'R$ 100 MIL NA SELIC').
+3. 'selo_capa': máx 2 palavras (ex.: 'SELIC 13,75%', 'PLANO 2027', 'ALERTA BANCOS').
+4. 'narracao': texto corrido pronto para narração em PT-BR com 750 a 950 palavras, simulações reais passo a passo e pergunta final.
+5. 'dados_visuais': preencha 'selo', 'hook_topo', 'numero_destaque', 'subtitulo_destaque', 'comparacao' (2 a 4 barras), 'passos' (3 itens) e 'pergunta_final'.
+Responda APENAS JSON válido.
 """.strip()
 
     raw = ""
@@ -394,7 +621,7 @@ REGRAS OBRIGATÓRIAS:
                     params={"key": gemini_key},
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"temperature": 0.75, "responseMimeType": "application/json"},
+                        "generationConfig": {"temperature": 0.78, "responseMimeType": "application/json"},
                     },
                     timeout=45,
                 )
@@ -409,7 +636,7 @@ REGRAS OBRIGATÓRIAS:
                 r = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-                    json={"model": modelo, "messages": [{"role": "user", "content": prompt}], "temperature": 0.75},
+                    json={"model": modelo, "messages": [{"role": "user", "content": prompt}], "temperature": 0.78},
                     timeout=45,
                 )
                 if r.status_code == 200:
@@ -425,13 +652,42 @@ REGRAS OBRIGATÓRIAS:
         parsed = json.loads(limpo)
     except Exception:
         return None
-    if not isinstance(parsed, dict) or not parsed.get("titulo") or not parsed.get("narracao"):
+    if not isinstance(parsed, dict):
         return None
-    if _titulo_proibido(str(parsed["titulo"]), usados):
+    narr = str(parsed.get("narracao") or "").strip()
+    # GUARDA ANTI-CURTO: jamais aceita longo com menos de 450 palavras!
+    if len(narr.split()) < 450:
         return None
-    parsed["hashtags"] = [h for h in tema_info["hashtags"] if h.lower() != "#shorts"]
-    parsed["tema_id"] = tema_id
+    if not parsed.get("titulo") or _titulo_repetido(str(parsed["titulo"]), usados):
+        return None
+    parsed["titulo"] = str(parsed["titulo"]).replace("#shorts", "").replace("#Shorts", "").strip()
+    parsed["hashtags"] = [h for h in base_tema.get("hashtags", []) if str(h).lower() != "#shorts"]
+    parsed["tema_id"] = base_tema.get("tema_id", "longo_llm")
     return parsed
+
+
+def gerar_pacote_v3(
+    cfg: dict[str, Any],
+    formato: str = "shorts",
+    titulos_ja_usados: list[str] | None = None,
+) -> dict[str, Any]:
+    _ = cfg
+    usados = list(titulos_ja_usados or [])
+    eh_short = str(formato).lower() in {"short", "shorts"}
+
+    if eh_short:
+        pronto = _selecionar_catalogo(CATALOGO_SHORTS_V5, usados)
+        tags_str = " ".join(pronto.get("hashtags", ["#shorts", "#financas"]))
+        pronto["descricao"] = f"{pronto['descricao']}\n\n{tags_str}"
+        return pronto
+
+    # MODO LONGO: prioriza catálogo curado de 5-7 min (70%) ou LLM com guarda >= 450 palavras (30%)
+    base_longo = _selecionar_catalogo(CATALOGO_LONGOS_V5, usados)
+    if random.random() < 0.30:
+        gerado = _gerar_longo_llm(base_longo, usados)
+        if gerado:
+            return gerado
+    return base_longo
 
 
 def gerar_pacote_infografico_v3(
@@ -440,13 +696,11 @@ def gerar_pacote_infografico_v3(
     titulos_ja_usados: list[str] | None = None,
 ) -> dict[str, Any]:
     """
-    Função principal importada pelo `main.py` do Subsolo Financeiro.
-    Garante compatibilidade total das chaves: `titulo`, `roteiro`, `narracao`,
-    `descricao`, `texto_thumb`, `texto_capa`, `dados_visuais` e `hashtags`.
+    Assinatura 100% compatível com o `main.py` do Subsolo Financeiro.
     """
     pacote = gerar_pacote_v3(cfg=cfg, formato=formato, titulos_ja_usados=titulos_ja_usados)
     narracao = str(pacote.get("narracao") or pacote.get("roteiro") or "").strip()
-    texto_thumb = str(pacote.get("texto_thumb") or pacote.get("texto_capa") or "SUBSOLO FINANCEIRO").strip()
+    texto_thumb = str(pacote.get("texto_thumb") or pacote.get("texto_capa") or "CONTA REAL BRASIL").strip()
     pacote["roteiro"] = narracao
     pacote["narracao"] = narracao
     pacote["texto_thumb"] = texto_thumb
