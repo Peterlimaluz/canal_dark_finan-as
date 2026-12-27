@@ -881,6 +881,23 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-27T11:40:42.751312"
+    },
+    "shorts_20261227_150146": {
+      "formato": "shorts",
+      "titulo": "Como Juntar R$ 10.000 em 12 Meses Começando do Zero em 2027 🎯 #shorts",
+      "status": "postado",
+      "youtube_id": "0HiIds5Z3hY",
+      "url_youtube": "https://youtu.be/0HiIds5Z3hY",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_219134",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_255864",
+        "infografico_v5_card_02_card_03_passos",
+        "pixabay_28236",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-27T15:02:32.699104"
     }
   },
   "clipes_usados": {
@@ -4173,6 +4190,27 @@
       "query": "business office night window",
       "pagina_origem": "https://pixabay.com/videos/id-141482/",
       "usado_em": "2026-12-27T11:40:42.746945"
+    },
+    "pixabay_219134": {
+      "fonte": "pixabay",
+      "id": "219134",
+      "query": "financial district skyline night",
+      "pagina_origem": "https://pixabay.com/videos/id-219134/",
+      "usado_em": "2026-12-27T15:02:32.695506"
+    },
+    "pixabay_255864": {
+      "fonte": "pixabay",
+      "id": "255864",
+      "query": "counting money bills dark moody",
+      "pagina_origem": "https://pixabay.com/videos/id-255864/",
+      "usado_em": "2026-12-27T15:02:32.695506"
+    },
+    "pixabay_28236": {
+      "fonte": "pixabay",
+      "id": "28236",
+      "query": "counting money bills dark moody",
+      "pagina_origem": "https://pixabay.com/videos/id-28236/",
+      "usado_em": "2026-12-27T15:02:32.695506"
     }
   },
   "roteiros_usados": [
