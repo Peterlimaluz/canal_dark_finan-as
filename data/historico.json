@@ -915,6 +915,38 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-27T15:17:00.288855"
+    },
+    "longo_20261228_100720": {
+      "formato": "longo",
+      "titulo": "O Que os Ricos Fazem Com o Salário Que a Classe Média Nunca Aprende",
+      "status": "postado",
+      "youtube_id": "isyF5fR-06k",
+      "url_youtube": "https://youtu.be/isyF5fR-06k",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_263195",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_260579",
+        "infografico_v5_card_02_card_03_passos",
+        "pixabay_127348",
+        "pixabay_131095",
+        "pixabay_243119",
+        "pixabay_22354",
+        "pixabay_219134",
+        "pixabay_272511",
+        "pixabay_15711",
+        "pixabay_28635",
+        "pixabay_130210",
+        "pixabay_117",
+        "pixabay_260581",
+        "pixabay_263198",
+        "pixabay_48504",
+        "pixabay_31782",
+        "pixabay_19258",
+        "pixabay_1057",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-28T10:12:43.385291"
     }
   },
   "clipes_usados": {
@@ -4249,6 +4281,132 @@
       "query": "financial district skyline night",
       "pagina_origem": "https://pixabay.com/videos/id-219130/",
       "usado_em": "2026-12-27T15:17:00.285353"
+    },
+    "pixabay_263195": {
+      "fonte": "pixabay",
+      "id": "263195",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-263195/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_260579": {
+      "fonte": "pixabay",
+      "id": "260579",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-260579/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_127348": {
+      "fonte": "pixabay",
+      "id": "127348",
+      "query": "gold coins finance closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-127348/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_131095": {
+      "fonte": "pixabay",
+      "id": "131095",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-131095/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_243119": {
+      "fonte": "pixabay",
+      "id": "243119",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-243119/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_22354": {
+      "fonte": "pixabay",
+      "id": "22354",
+      "query": "calculator budget notebook desk",
+      "pagina_origem": "https://pixabay.com/videos/id-22354/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_219134": {
+      "fonte": "pixabay",
+      "id": "219134",
+      "query": "financial district night skyline",
+      "pagina_origem": "https://pixabay.com/videos/id-219134/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_272511": {
+      "fonte": "pixabay",
+      "id": "272511",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-272511/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_15711": {
+      "fonte": "pixabay",
+      "id": "15711",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-15711/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_28635": {
+      "fonte": "pixabay",
+      "id": "28635",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-28635/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_130210": {
+      "fonte": "pixabay",
+      "id": "130210",
+      "query": "business office night window",
+      "pagina_origem": "https://pixabay.com/videos/id-130210/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_117": {
+      "fonte": "pixabay",
+      "id": "117",
+      "query": "calculator budget notebook desk",
+      "pagina_origem": "https://pixabay.com/videos/id-117/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_260581": {
+      "fonte": "pixabay",
+      "id": "260581",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-260581/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_263198": {
+      "fonte": "pixabay",
+      "id": "263198",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-263198/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_48504": {
+      "fonte": "pixabay",
+      "id": "48504",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-48504/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_31782": {
+      "fonte": "pixabay",
+      "id": "31782",
+      "query": "credit card payment closeup dark",
+      "pagina_origem": "https://pixabay.com/videos/id-31782/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_19258": {
+      "fonte": "pixabay",
+      "id": "19258",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-19258/",
+      "usado_em": "2026-12-28T10:12:43.380555"
+    },
+    "pixabay_1057": {
+      "fonte": "pixabay",
+      "id": "1057",
+      "query": "business office night window",
+      "pagina_origem": "https://pixabay.com/videos/id-1057/",
+      "usado_em": "2026-12-28T10:12:43.380555"
     }
   },
   "roteiros_usados": [
