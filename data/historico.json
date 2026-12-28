@@ -964,6 +964,23 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-28T10:17:05.871960"
+    },
+    "shorts_20261228_103146": {
+      "formato": "shorts",
+      "titulo": "Quanto Rende R$ 1.000 em Cada Banco Hoje? (Selic 13,75%) 💰 #shorts",
+      "status": "postado",
+      "youtube_id": "_AIsFyskhAo",
+      "url_youtube": "https://youtu.be/_AIsFyskhAo",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_86746",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_79395",
+        "infografico_v5_card_02_card_03_passos",
+        "pixabay_370344",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-28T10:32:36.986676"
     }
   },
   "clipes_usados": {
@@ -4445,6 +4462,27 @@
       "query": "stock market chart screen dark",
       "pagina_origem": "https://pixabay.com/videos/id-33517/",
       "usado_em": "2026-12-28T10:17:05.868335"
+    },
+    "pixabay_86746": {
+      "fonte": "pixabay",
+      "id": "86746",
+      "query": "counting money bills dark moody",
+      "pagina_origem": "https://pixabay.com/videos/id-86746/",
+      "usado_em": "2026-12-28T10:32:36.982911"
+    },
+    "pixabay_79395": {
+      "fonte": "pixabay",
+      "id": "79395",
+      "query": "counting money bills dark moody",
+      "pagina_origem": "https://pixabay.com/videos/id-79395/",
+      "usado_em": "2026-12-28T10:32:36.982911"
+    },
+    "pixabay_370344": {
+      "fonte": "pixabay",
+      "id": "370344",
+      "query": "credit card dark background",
+      "pagina_origem": "https://pixabay.com/videos/id-370344/",
+      "usado_em": "2026-12-28T10:32:36.982911"
     }
   },
   "roteiros_usados": [
