@@ -981,6 +981,37 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-28T10:32:36.986676"
+    },
+    "longo_20261229_100300": {
+      "formato": "longo",
+      "titulo": "Quanto Rende R$ 1.000, R$ 10.000 e R$ 100.000 Hoje (Selic a 13,75%)",
+      "status": "postado",
+      "youtube_id": "4tx3D_z2wZ4",
+      "url_youtube": "https://youtu.be/4tx3D_z2wZ4",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_23258",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_111538",
+        "infografico_v5_card_02_card_03_passos",
+        "pixabay_224415",
+        "pixabay_264514",
+        "pixabay_2860",
+        "pixabay_261422",
+        "pixabay_18386",
+        "pixabay_106340",
+        "pixabay_153986",
+        "pixabay_137186",
+        "pixabay_267743",
+        "pixabay_18388",
+        "pixabay_51722",
+        "pixabay_197",
+        "pixabay_94",
+        "pixabay_264522",
+        "pixabay_6389",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-29T10:07:28.870062"
     }
   },
   "clipes_usados": {
@@ -4483,6 +4514,125 @@
       "query": "credit card dark background",
       "pagina_origem": "https://pixabay.com/videos/id-370344/",
       "usado_em": "2026-12-28T10:32:36.982911"
+    },
+    "pixabay_23258": {
+      "fonte": "pixabay",
+      "id": "23258",
+      "query": "stock market charts dark screen",
+      "pagina_origem": "https://pixabay.com/videos/id-23258/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_111538": {
+      "fonte": "pixabay",
+      "id": "111538",
+      "query": "gold coins finance closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-111538/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_224415": {
+      "fonte": "pixabay",
+      "id": "224415",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-224415/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_264514": {
+      "fonte": "pixabay",
+      "id": "264514",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-264514/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_2860": {
+      "fonte": "pixabay",
+      "id": "2860",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-2860/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_261422": {
+      "fonte": "pixabay",
+      "id": "261422",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-261422/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_18386": {
+      "fonte": "pixabay",
+      "id": "18386",
+      "query": "financial district night skyline",
+      "pagina_origem": "https://pixabay.com/videos/id-18386/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_106340": {
+      "fonte": "pixabay",
+      "id": "106340",
+      "query": "business office night window",
+      "pagina_origem": "https://pixabay.com/videos/id-106340/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_153986": {
+      "fonte": "pixabay",
+      "id": "153986",
+      "query": "gold coins finance closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-153986/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_137186": {
+      "fonte": "pixabay",
+      "id": "137186",
+      "query": "business office night window",
+      "pagina_origem": "https://pixabay.com/videos/id-137186/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_267743": {
+      "fonte": "pixabay",
+      "id": "267743",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-267743/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_18388": {
+      "fonte": "pixabay",
+      "id": "18388",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-18388/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_51722": {
+      "fonte": "pixabay",
+      "id": "51722",
+      "query": "gold coins finance closeup",
+      "pagina_origem": "https://pixabay.com/videos/id-51722/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_197": {
+      "fonte": "pixabay",
+      "id": "197",
+      "query": "business office night window",
+      "pagina_origem": "https://pixabay.com/videos/id-197/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_94": {
+      "fonte": "pixabay",
+      "id": "94",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-94/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_264522": {
+      "fonte": "pixabay",
+      "id": "264522",
+      "query": "bank building modern architecture night",
+      "pagina_origem": "https://pixabay.com/videos/id-264522/",
+      "usado_em": "2026-12-29T10:07:28.865279"
+    },
+    "pixabay_6389": {
+      "fonte": "pixabay",
+      "id": "6389",
+      "query": "business office night window",
+      "pagina_origem": "https://pixabay.com/videos/id-6389/",
+      "usado_em": "2026-12-29T10:07:28.865279"
     }
   },
   "roteiros_usados": [
