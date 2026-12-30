@@ -1032,6 +1032,22 @@
         "infografico_v5_card_03_card_04_cta"
       ],
       "atualizado_em": "2026-12-29T10:32:34.675465"
+    },
+    "longo_20261230_101645": {
+      "formato": "longo",
+      "titulo": "Quanto Rende R$ 1.000, R$ 10.000 e R$ 100.000 Hoje (Selic a 13,75%)",
+      "status": "postado",
+      "youtube_id": "ZFxEQbwfiow",
+      "url_youtube": "https://youtu.be/ZFxEQbwfiow",
+      "clipes_ids": [
+        "infografico_v5_card_00_card_01_hook",
+        "pixabay_367684",
+        "infografico_v5_card_01_card_02_comp",
+        "pixabay_50355",
+        "infografico_v5_card_02_card_03_passos",
+        "infografico_v5_card_03_card_04_cta"
+      ],
+      "atualizado_em": "2026-12-30T10:18:44.572013"
     }
   },
   "clipes_usados": {
@@ -4695,6 +4711,20 @@
       "query": "gold coins closeup dark",
       "pagina_origem": "https://pixabay.com/videos/id-111279/",
       "usado_em": "2026-12-29T10:32:34.670723"
+    },
+    "pixabay_367684": {
+      "fonte": "pixabay",
+      "id": "367684",
+      "query": "counting money bills dark moody",
+      "pagina_origem": "https://pixabay.com/videos/id-367684/",
+      "usado_em": "2026-12-30T10:18:44.567994"
+    },
+    "pixabay_50355": {
+      "fonte": "pixabay",
+      "id": "50355",
+      "query": "financial district night skyline",
+      "pagina_origem": "https://pixabay.com/videos/id-50355/",
+      "usado_em": "2026-12-30T10:18:44.567994"
     }
   },
   "roteiros_usados": [
