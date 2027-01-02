@@ -574,43 +574,116 @@ def _titulo_repetido(titulo: str, usados: list[str]) -> bool:
     return False
 
 
-def _selecionar_catalogo(catalogo: list[dict[str, Any]], usados: list[str]) -> dict[str, Any]:
+PAUTAS_FINANCEIRAS_SHORTS: list[str] = [
+    "Quanto rende R$ 5.000 em 1 ano no Nubank vs Poupança vs Tesouro Selic",
+    "Quanto você precisa investir para ganhar R$ 500 por mês de renda passiva em 2027",
+    "Financiar um carro de R$ 60.000: quanto você realmente paga de juros no final",
+    "Vale a pena antecipar parcelas no cartão de crédito ou deixar o dinheiro no CDI?",
+    "3 sinais silenciosos de que o limite do cartão está destruindo seu patrimônio",
+    "Quanto rende o FGTS por ano vs Tesouro Selic: a diferença assusta",
+    "Aluguel de R$ 1.800 ou financiamento de 30 anos? A conta que o banco não mostra",
+    "Como montar uma reserva de emergência de 6 meses ganhando 2 salários mínimos",
+    "Quanto rende R$ 20.000 em Fundos Imobiliários (FIIs) por mês livres de IR",
+    "Pix no crédito: por que essa facilidade pode virar uma bola de neve",
+    "O erro número 1 de quem tenta investir com R$ 100 por mês",
+    "Quanto rende R$ 50.000 no Tesouro IPCA+ com juros reais acima da inflação",
+    "Consórcio sem juros existe mesmo? Veja a taxa de administração escondida",
+    "Por que 8 em cada 10 brasileiros não conseguem guardar R$ 300 no fim do mês",
+    "Regra 50-30-20 na prática para quem ganha R$ 3.000 líquidos no Brasil",
+    "Quanto tempo leva para dobrar R$ 10.000 com a Selic a 13,75% (Regra dos 72)",
+]
+
+PAUTAS_FINANCEIRAS_LONGOS: list[str] = [
+    "Aluguel vs Financiamento Imobiliário em 2027: a matemática real que ninguém te conta",
+    "Como Viver de Renda Passiva no Brasil: Quanto Precisa Para Ganhar R$ 2.000, R$ 5.000 e R$ 10.000 por Mês",
+    "Financiamento de Carro vs Consórcio vs Comprar à Vista: O Comparativo Definitivo em R$",
+    "Tesouro Selic vs CDB 100% CDI vs LCI/LCA vs Poupança: Onde Colocar R$ 10.000 em 2027",
+    "Aposentadoria pelo INSS vs Investir R$ 300 por Mês: A Diferença Brutal Depois de 25 Anos",
+    "Os 6 Erros Financeiros Que Mantêm a Classe Média Brasileira Endividada Até os 50 Anos",
+    "Como Quitar Dívidas no Cartão e Empréstimo Consignado Sem Cair em Novas Armadilhas",
+    "Fundos Imobiliários (FIIs) vs Renda Fixa com Selic Alta: Qual Paga Mais Todo Mês?",
+    "Guia Prático do Primeiro Milhão Começando com R$ 500 por Mês no Brasil",
+    "Como Organizar Um Salário de R$ 2.500 a R$ 4.000 Para Sobrar Dinheiro Todo Mês",
+    "FGTS Parado na Caixa vs Renda Fixa: Quanto Você Perde em 10 Anos Sem Perceber",
+    "Inflação Real no Supermercado vs Salário: Como Blindar Seu Poder de Compra em 2027",
+    "Reserva de Emergência Perfeita: Quanto Guardar, Onde Deixar e Quando Usar Sem Culpa",
+    "Os 5 Golpes Financeiros Mais Comuns no Pix e Bancos Digitais e Como Se Proteger",
+]
+
+
+def _selecionar_catalogo(catalogo: list[dict[str, Any]], usados: list[str]) -> tuple[dict[str, Any], bool]:
+    """Retorna (item, eh_inedito)."""
     recentes = set(_carregar_quarentena()[-8:])
-    livres = [
+    livres_ineditos = [
         item for item in catalogo
         if str(item.get("tema_id", "")) not in recentes
         and not _titulo_repetido(str(item.get("titulo", "")), usados)
     ]
-    if not livres:
-        livres = [item for item in catalogo if str(item.get("tema_id", "")) not in recentes] or list(catalogo)
-    escolhido = json.loads(json.dumps(random.choice(livres), ensure_ascii=False))
-    _registrar_quarentena(str(escolhido.get("tema_id", "tema_generico")))
-    return escolhido
+    if livres_ineditos:
+        escolhido = json.loads(json.dumps(random.choice(livres_ineditos), ensure_ascii=False))
+        _registrar_quarentena(str(escolhido.get("tema_id", "tema_generico")))
+        return escolhido, True
+
+    ineditos_qualquer = [
+        item for item in catalogo
+        if not _titulo_repetido(str(item.get("titulo", "")), usados)
+    ]
+    if ineditos_qualquer:
+        escolhido = json.loads(json.dumps(random.choice(ineditos_qualquer), ensure_ascii=False))
+        _registrar_quarentena(str(escolhido.get("tema_id", "tema_generico")))
+        return escolhido, True
+
+    escolhido = json.loads(json.dumps(random.choice(catalogo), ensure_ascii=False))
+    return escolhido, False
 
 
-def _gerar_longo_llm(base_tema: dict[str, Any], usados: list[str]) -> dict[str, Any] | None:
+def _normalizar_dados_visuais(raw: Any, fallback: dict[str, Any]) -> dict[str, Any]:
+    dv = raw if isinstance(raw, dict) else {}
+    fb = fallback if isinstance(fallback, dict) else {}
+
+    comp_raw = dv.get("comparacao")
+    comparacao: list[dict[str, Any]] = []
+    if isinstance(comp_raw, list):
+        cores = ("#EF4444", "#F59E0B", "#38BDF8", "#00E676")
+        for idx, item in enumerate(comp_raw[:4]):
+            if isinstance(item, dict) and item.get("label"):
+                try:
+                    val = float(item.get("valor", 50))
+                except (TypeError, ValueError):
+                    val = 50.0
+                comparacao.append(
+                    {
+                        "label": str(item.get("label"))[:28],
+                        "valor": max(1.0, val),
+                        "texto": str(item.get("texto") or f"{val:g}")[:24],
+                        "cor": str(item.get("cor") or cores[idx % len(cores)]),
+                    }
+                )
+    if len(comparacao) < 2:
+        comparacao = list(fb.get("comparacao", []))
+
+    passos_raw = dv.get("passos")
+    passos = [str(p).strip() for p in passos_raw[:3] if str(p).strip()] if isinstance(passos_raw, list) else []
+    if len(passos) < 2:
+        passos = list(fb.get("passos", []))
+
+    return {
+        "selo": str(dv.get("selo") or fb.get("selo") or "FINANÇAS 2027")[:28],
+        "hook_topo": str(dv.get("hook_topo") or fb.get("hook_topo") or "A CONTA REAL NO BRASIL")[:52],
+        "numero_destaque": str(dv.get("numero_destaque") or fb.get("numero_destaque") or "13,75%")[:24],
+        "subtitulo_destaque": str(dv.get("subtitulo_destaque") or fb.get("subtitulo_destaque") or "Simulação prática no bolso")[:72],
+        "comparacao": comparacao,
+        "passos": passos,
+        "pergunta_final": str(dv.get("pergunta_final") or fb.get("pergunta_final") or "Qual sua estratégia hoje? Comenta!")[:72],
+    }
+
+
+def _chamar_llm_json(prompt: str, temperatura: float = 0.85) -> dict[str, Any] | None:
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if not gemini_key and not groq_key:
+        print("    [AVISO] GEMINI_API_KEY e GROQ_API_KEY ausentes no ambiente.")
         return None
-
-    evitar = "\n".join(f"- {t}" for t in usados[-15:])
-    prompt = f"""
-Você é roteirista sênior de finanças pessoais no YouTube Brasil (estilo Primo Pobre + A Psicologia Financeira + Investindo Inteligente).
-Crie um roteiro de VÍDEO LONGO completo com 750 a 950 palavras (OBRIGATÓRIO >= 550 palavras para dar 5 a 7 minutos de vídeo!) inspirado neste tema real do Brasil (dezembro 2026 / 2027, Selic 13,75% a.a., isenção IR até R$ 5.000, Serasa 83,9 milhões):
-TEMA BASE: {base_tema['titulo']}
-
-NÃO repita nenhum destes títulos recentes:
-{evitar}
-
-REGRAS OBRIGATÓRIAS:
-1. 'titulo': magnético com valor em R$ ou número concreto (máx 68 chars, sem #shorts).
-2. 'texto_capa': 2 a 4 palavras GIGANTES em maiúsculas (ex.: 'R$ 100 MIL NA SELIC').
-3. 'selo_capa': máx 2 palavras (ex.: 'SELIC 13,75%', 'PLANO 2027', 'ALERTA BANCOS').
-4. 'narracao': texto corrido pronto para narração em PT-BR com 750 a 950 palavras, simulações reais passo a passo e pergunta final.
-5. 'dados_visuais': preencha 'selo', 'hook_topo', 'numero_destaque', 'subtitulo_destaque', 'comparacao' (2 a 4 barras), 'passos' (3 itens) e 'pergunta_final'.
-Responda APENAS JSON válido.
-""".strip()
 
     raw = ""
     if gemini_key:
@@ -621,49 +694,164 @@ Responda APENAS JSON válido.
                     params={"key": gemini_key},
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"temperature": 0.78, "responseMimeType": "application/json"},
+                        "generationConfig": {
+                            "temperature": temperatura,
+                            "responseMimeType": "application/json",
+                        },
                     },
-                    timeout=45,
+                    timeout=50,
                 )
                 if r.status_code == 200:
-                    raw = str(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+                    data = r.json()
+                    raw = str(data["candidates"][0]["content"]["parts"][0]["text"])
                     break
-            except Exception:
+                print(f"    [AVISO] Gemini ({modelo}) retornou HTTP {r.status_code}: {r.text[:160]}")
+            except Exception as exc:
+                print(f"    [AVISO] Falha Gemini ({modelo}): {exc}")
                 continue
+
     if not raw and groq_key:
         for modelo in MODELOS_GROQ:
             try:
                 r = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",
                     headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-                    json={"model": modelo, "messages": [{"role": "user", "content": prompt}], "temperature": 0.78},
-                    timeout=45,
+                    json={
+                        "model": modelo,
+                        "messages": [{"role": "user", "content": prompt}],
+                        "temperature": temperatura,
+                    },
+                    timeout=50,
                 )
                 if r.status_code == 200:
                     raw = str(r.json()["choices"][0]["message"]["content"])
                     break
-            except Exception:
+                print(f"    [AVISO] Groq ({modelo}) retornou HTTP {r.status_code}: {r.text[:160]}")
+            except Exception as exc:
+                print(f"    [AVISO] Falha Groq ({modelo}): {exc}")
                 continue
 
     if not raw:
         return None
+
     limpo = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
     try:
         parsed = json.loads(limpo)
-    except Exception:
+        return parsed if isinstance(parsed, dict) else None
+    except Exception as exc:
+        print(f"    [AVISO] JSON inválido retornado pelo LLM: {exc}")
         return None
-    if not isinstance(parsed, dict):
+
+
+def _gerar_short_llm(pauta: str, base_tema: dict[str, Any], usados: list[str], temperatura: float = 0.85) -> dict[str, Any] | None:
+    evitar = "\n".join(f"- {t}" for t in usados[-35:])
+    prompt = f"""
+Você é roteirista sênior de Shorts virais de finanças pessoais no YouTube Brasil (canal Subsolo Financeiro, estilo Primo Pobre + Investindo Inteligente).
+Crie um roteiro INÉDITO de YOUTUBE SHORT (40 a 52 segundos = 100 a 145 palavras) sobre esta pauta real do Brasil em 2027 (Selic 13,75% a.a., isenção IR até R$ 5.000):
+PAUTA: {pauta}
+
+NÃO repita nem faça título parecido com nenhum destes já publicados:
+{evitar}
+
+REGRAS OBRIGATÓRIAS (responda APENAS JSON válido):
+1. "titulo": título curto, magnético, com número ou valor em R$, terminando com "#shorts" (máx 75 chars).
+2. "texto_capa": 2 a 4 palavras em MAIÚSCULAS.
+3. "selo_capa": máx 2 palavras (ex.: "SELIC 13,75%", "BOLSO REAL", "ALERTA 2027").
+4. "descricao": 2 frases curtas resumindo o cálculo do vídeo (sem caracteres < ou >).
+5. "hashtags": lista com 4 a 5 hashtags começando por "#shorts".
+6. "narracao": texto corrido pronto para narração em PT-BR com 100 a 145 palavras, hook forte nos primeiros 3s, números concretos em reais e pergunta final para gerar comentários.
+7. "dados_visuais": objeto com "selo", "hook_topo", "numero_destaque", "subtitulo_destaque", "comparacao" (lista de 2 a 4 objetos com "label", "valor" numérico, "texto" e "cor" hex), "passos" (3 strings curtas) e "pergunta_final".
+""".strip()
+
+    parsed = _chamar_llm_json(prompt, temperatura=temperatura)
+    if not parsed:
         return None
     narr = str(parsed.get("narracao") or "").strip()
-    # GUARDA ANTI-CURTO: jamais aceita longo com menos de 450 palavras!
-    if len(narr.split()) < 450:
+    palavras = len(narr.split())
+    if palavras < 70 or palavras > 210:
+        print(f"    [AVISO] Short LLM descartado por tamanho ({palavras} palavras).")
         return None
-    if not parsed.get("titulo") or _titulo_repetido(str(parsed["titulo"]), usados):
+    titulo = str(parsed.get("titulo") or "").strip()
+    if not titulo:
         return None
-    parsed["titulo"] = str(parsed["titulo"]).replace("#shorts", "").replace("#Shorts", "").strip()
-    parsed["hashtags"] = [h for h in base_tema.get("hashtags", []) if str(h).lower() != "#shorts"]
-    parsed["tema_id"] = base_tema.get("tema_id", "longo_llm")
-    return parsed
+    if "#shorts" not in titulo.lower():
+        titulo = f"{titulo[:66].strip()} #shorts"
+    if _titulo_repetido(titulo, usados):
+        print(f"    [AVISO] Short LLM gerou título parecido ('{titulo}').")
+        return None
+
+    hashtags_raw = parsed.get("hashtags")
+    hashtags = [str(h).strip() for h in hashtags_raw if str(h).strip()] if isinstance(hashtags_raw, list) else ["#shorts", "#financas", "#dinheiro"]
+    if not any(h.lower() == "#shorts" for h in hashtags):
+        hashtags.insert(0, "#shorts")
+    descricao = str(parsed.get("descricao") or f"{titulo}. Simulação prática do Subsolo Financeiro.").strip()
+    tags_str = " ".join(hashtags)
+    if "#shorts" not in descricao.lower():
+        descricao = f"{descricao}\n\n{tags_str}"
+
+    return {
+        "tema_id": f"short_llm_{random.randint(1000, 9999)}",
+        "titulo": titulo,
+        "texto_capa": str(parsed.get("texto_capa") or "CONTA REAL 2027").strip()[:36],
+        "selo_capa": str(parsed.get("selo_capa") or "BOLSO REAL").strip()[:24],
+        "descricao": descricao,
+        "hashtags": hashtags[:6],
+        "narracao": narr,
+        "dados_visuais": _normalizar_dados_visuais(parsed.get("dados_visuais"), base_tema.get("dados_visuais", {})),
+    }
+
+
+def _gerar_longo_llm(pauta: str, base_tema: dict[str, Any], usados: list[str], temperatura: float = 0.82) -> dict[str, Any] | None:
+    evitar = "\n".join(f"- {t}" for t in usados[-35:])
+    prompt = f"""
+Você é roteirista sênior de finanças pessoais no YouTube Brasil (canal Subsolo Financeiro, estilo Primo Pobre + A Psicologia Financeira + Investindo Inteligente).
+Crie um roteiro INÉDITO de VÍDEO LONGO completo com 700 a 950 palavras (OBRIGATÓRIO >= 500 palavras para dar 5 a 7 minutos de vídeo!) sobre esta pauta real do Brasil em 2027 (Selic 13,75% a.a., isenção IR até R$ 5.000, Serasa 83,9 milhões):
+PAUTA: {pauta}
+
+NÃO repita nem faça título parecido com nenhum destes já publicados:
+{evitar}
+
+REGRAS OBRIGATÓRIAS (responda APENAS JSON válido):
+1. "titulo": magnético com valor em R$ ou número concreto (máx 72 chars, SEM #shorts).
+2. "texto_capa": 2 a 4 palavras GIGANTES em MAIÚSCULAS (ex.: "R$ 100 MIL NA SELIC").
+3. "selo_capa": máx 2 palavras (ex.: "SELIC 13,75%", "PLANO 2027", "ALERTA BANCOS").
+4. "descricao": resumo envolvente de 2 a 3 frases sobre o vídeo + lista de 4 capítulos com timestamps (00:00, 01:30, 03:20, 05:00), sem caracteres < ou >.
+5. "hashtags": lista de 4 hashtags de finanças (SEM #shorts).
+6. "narracao": texto corrido pronto para narração em PT-BR com 700 a 950 palavras, simulações reais passo a passo em reais e pergunta final.
+7. "dados_visuais": objeto com "selo", "hook_topo", "numero_destaque", "subtitulo_destaque", "comparacao" (lista de 2 a 4 objetos com "label", "valor" numérico, "texto" e "cor" hex), "passos" (3 strings curtas) e "pergunta_final".
+""".strip()
+
+    parsed = _chamar_llm_json(prompt, temperatura=temperatura)
+    if not parsed:
+        return None
+    narr = str(parsed.get("narracao") or "").strip()
+    palavras = len(narr.split())
+    if palavras < 450:
+        print(f"    [AVISO] Longo LLM descartado por ser curto ({palavras} palavras; mínimo 450).")
+        return None
+    titulo = str(parsed.get("titulo") or "").replace("#shorts", "").replace("#Shorts", "").strip()
+    if not titulo or _titulo_repetido(titulo, usados):
+        print(f"    [AVISO] Longo LLM gerou título parecido ('{titulo}').")
+        return None
+
+    hashtags_raw = parsed.get("hashtags")
+    hashtags = [
+        str(h).strip()
+        for h in (hashtags_raw if isinstance(hashtags_raw, list) else [])
+        if str(h).strip() and str(h).strip().lower() != "#shorts"
+    ] or ["#financas", "#educacaofinanceira", "#dinheiro", "#investimentos"]
+    descricao = str(parsed.get("descricao") or f"{titulo}. Análise completa e prática do canal Subsolo Financeiro.").strip()
+
+    return {
+        "tema_id": f"longo_llm_{random.randint(1000, 9999)}",
+        "titulo": titulo[:100],
+        "texto_capa": str(parsed.get("texto_capa") or "CONTA REAL 2027").strip()[:36],
+        "selo_capa": str(parsed.get("selo_capa") or "PLANO 2027").strip()[:24],
+        "descricao": descricao,
+        "hashtags": hashtags[:6],
+        "narracao": narr,
+        "dados_visuais": _normalizar_dados_visuais(parsed.get("dados_visuais"), base_tema.get("dados_visuais", {})),
+    }
 
 
 def gerar_pacote_v3(
@@ -676,17 +864,31 @@ def gerar_pacote_v3(
     eh_short = str(formato).lower() in {"short", "shorts"}
 
     if eh_short:
-        pronto = _selecionar_catalogo(CATALOGO_SHORTS_V5, usados)
-        tags_str = " ".join(pronto.get("hashtags", ["#shorts", "#financas"]))
-        pronto["descricao"] = f"{pronto['descricao']}\n\n{tags_str}"
-        return pronto
+        base_short, eh_inedito = _selecionar_catalogo(CATALOGO_SHORTS_V5, usados)
+        pautas = list(PAUTAS_FINANCEIRAS_SHORTS)
+        random.shuffle(pautas)
+        for tentativa, pauta in enumerate(pautas[:3]):
+            gerado = _gerar_short_llm(pauta, base_short, usados, temperatura=0.82 + 0.06 * tentativa)
+            if gerado:
+                return gerado
+        # Fallback curado se LLM estiver indisponível
+        tags_str = " ".join(base_short.get("hashtags", ["#shorts", "#financas"]))
+        if "#shorts" not in str(base_short.get("descricao", "")).lower():
+            base_short["descricao"] = f"{base_short['descricao']}\n\n{tags_str}"
+        if not eh_inedito:
+            print("    [AVISO] Catálogo fixo de Shorts esgotado e LLM indisponível.")
+        return base_short
 
-    # MODO LONGO: prioriza catálogo curado de 5-7 min (70%) ou LLM com guarda >= 450 palavras (30%)
-    base_longo = _selecionar_catalogo(CATALOGO_LONGOS_V5, usados)
-    if random.random() < 0.30:
-        gerado = _gerar_longo_llm(base_longo, usados)
+    # MODO LONGO: usa LLM (Gemini + fallback Groq) em 100% das execuções para nunca esgotar temas
+    base_longo, eh_inedito = _selecionar_catalogo(CATALOGO_LONGOS_V5, usados)
+    pautas_longo = list(PAUTAS_FINANCEIRAS_LONGOS)
+    random.shuffle(pautas_longo)
+    for tentativa, pauta in enumerate(pautas_longo[:3]):
+        gerado = _gerar_longo_llm(pauta, base_longo, usados, temperatura=0.80 + 0.06 * tentativa)
         if gerado:
             return gerado
+    if not eh_inedito:
+        print("    [AVISO] Catálogo fixo de Longos esgotado e LLM indisponível.")
     return base_longo
 
 
